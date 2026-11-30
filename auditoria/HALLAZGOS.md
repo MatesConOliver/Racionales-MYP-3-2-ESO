@@ -1,6 +1,6 @@
 # HALLAZGOS — Auditoría de «Level Up: Números racionales» (racionalesMYP3.html)
 
-**Estado:** Bloque 1 completado · Bloques 2+ pendientes.
+**Estado:** Bloque 1 completado · Bloque 2 (Conteo) recorrido con Playwright (hallazgos B2-01…B2-15) · Bloques 3+ pendientes.
 **Aviso importante sobre el formato:** el «documento de auditoría» que debía servir de instrucciones generales **no estaba entre los adjuntos, ni en `/mnt/project`, ni en `/mnt/user-data/uploads`**. Los campos, la escala de severidad y los IDs de abajo son **provisionales**. Cuando se reenvíe el documento se reformatearán sin repetir pruebas (el contenido de los hallazgos no depende del formato).
 
 **Escala provisional:** Alta = puede impedir entender/avanzar o induce a error · Media = fricción clara o señal engañosa · Baja = mejora de pulido o riesgo menor.
@@ -148,3 +148,31 @@
 
 ## B2-10 · El menú de clase pide justificar y analizar errores; la app solo pide números — **Media** [OBS]
 - Del menú de Conteo MYP 3, **análisis de un error** (6 equipos, «6×6=36») y **metacognición** (¿tabla o árbol?) quedan reducidos a respuesta numérica o elección múltiple. Solo en «Tabla o árbol» aparece «Explica tu estrategia (opcional)». (Seguimiento en el resto del bloque.)
+
+## B2-11 · Rectángulos: la pista y la solución usan métodos distintos — **Media** [OBS]
+- La pista 1 dice «cuenta por tamaños», pero la solución explica «elige dos de las 5 líneas verticales (10 parejas)…», método más abstracto que no se deduce de las pistas. (Menú #5, rectángulos en 3×3.)
+- **Recomendación (sin aplicar):** alinear pista y solución o mostrar ambos métodos.
+
+## B2-12 · Divisores: lección con jerga y solución sin método sistemático — **Media** [OBS]
+- La lección habla de «factorización prima… exponentes desde cero hasta el máximo» (nivel superior a 2.º ESO). La solución solo da «24 = 2³ × 3¹. Divisores: …», sin mostrar parejas (1×24, 2×12…) ni árbol, que es lo que pide el menú #2. Divisor que falta o sobra → feedback genérico (amplía B2-02).
+
+## B2-13 · Divisor repetido se rechaza sin explicación — **Media** [OBS]
+- Escribir un divisor repetido («… 24 2») se marca incorrecto con el mensaje genérico. Orden y comas sí se aceptan (positivo). Texto no interpretable → «Escribe los divisores separados por espacios» (buen mensaje específico).
+
+## B2-14 · Desafío del Objetivo 3: «tres ejercicios diferentes» con plantilla repetida — **Media** [OBS]
+- Son 3 preguntas: 1 de divisores y 2 de rectángulos (solo cambia el tamaño). n de divisores limitado a {12, 24, 36, 48, 72} (reproducido en varias cargas).
+
+## B2-15 · «Patrón de parejas»: la generalización se regala y repite Obj 2 — **Media** [OBS]
+- La lección da n(n−1)/2 antes de pedir «Predice el total para 7 personas»; el patrón no se descubre. Es la misma matemática que «Parejas únicas» (Obj 2), y la práctica carece de contexto de mundo. Objetivos n=7–16. Pista 1 («cada nueva persona saluda a las anteriores») es buena; errores (90, 100, 44) → feedback genérico (B2-02).
+- Desafío de Obj 4 (3 preguntas: 1 caminos + 2 parejas, otra vez plantilla repetida) → «Objetivo conseguido» funciona [AUT].
+
+## Ampliaciones de hallazgos previos
+- **B1-02 (táctil/desbordamiento):** en móvil 390 px el árbol con restricciones mide scrollWidth/clientWidth = 730/332; la rama tachada y hojas quedan recortadas. En iPad 820 px cabe sin scroll. [AUT]
+- **B1-09 (offline):** en este entorno las imágenes de Minecraft/Fortnite SÍ cargaron; revisar la suposición de «sin red» (la app depende de imágenes externas). [OBS]
+- **B1-03:** el marcador «12» reaparece en respuestas de conteo. [OBS, causa sin confirmar en código]
+- **Contextos:** «Real Zaragoza: diseñas un identificador de 2 símbolos», «equipos de un torneo del Real Zaragoza» son decorativos. «Colores de lana y patrones» de Minecraft [SOSP: la lana no tiene patrones; los estandartes sí].
+
+## Positivos Bloque 2
+- «Prefiero practicar» funciona (mantiene la pregunta, da pistas; la siguiente sigue siendo Desafío).
+- Pistas graduadas (2 niveles + «Ver solución»). Cuadrícula de caminos con acumulados en nodos («35 + 21 = 56»). Superíndices correctos. Sin errores de consola.
+- Exploración «Descubre el patrón de los saludos» bien diseñada: 3 preguntas conectadas (6 participantes → «persona nueva saluda a las anteriores» → elegir regla general entre n² y n(n−1)/2), con tabla visual. [AUT] (se completaron P1-P2 y se vio P3; no se terminó el resumen final.)

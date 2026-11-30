@@ -40,14 +40,14 @@ def tail(s, marker="Tu respuesta"):
         i = t.rfind(m)
         if i >= 0: return t[i:]
     return t
-def hints(s, maxn=6, label="Necesito una pista"):
+def hints(s, maxn=6, label="Necesito una pista", marker="Tu respuesta"):
     """Pulsa pistas hasta que el botón desaparezca; devuelve lista de textos nuevos."""
-    out = []; prev = tail(s)
+    out = []; prev = tail(s, marker)
     for _ in range(maxn):
         b = s.pg.get_by_role("button", name=label)
         if not b.count(): break
         b.first.click(); s.pg.wait_for_timeout(250)
-        cur = tail(s); out.append(cur.replace(prev, "").strip() or cur); prev = cur
+        cur = tail(s, marker); out.append(cur.replace(prev, "").strip() or cur); prev = cur
     return out
 def opcion(s, texto):
     s.pg.get_by_text(texto, exact=True).first.click(); s.pg.wait_for_timeout(200)

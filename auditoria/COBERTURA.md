@@ -34,10 +34,19 @@
 - **No se resolvió ningún ejercicio** en este bloque.
 - **Instrucciones de auditoría ausentes:** pendiente de reenviar el documento para alinear formato y escala.
 
+## BLOQUE 2 — Conteo (Espacio 1)
+Dispositivos: iPad 820×1180 principal; móvil 390 solo árbol restringido y B1-02; escritorio solo carga inicial. Mundos: Videojuegos + Deportes. Respuestas correctas calculadas por el auditor desde el enunciado; **no** se leyó código ni soluciones internas antes del recorrido.
+
+| Obj | Tipo / parte | Estado | Hallazgos | Script |
+|---|---|---|---|---|
+| 1 | Árbol, restricciones, Tabla o árbol: Aprender, Practicar, Desafío | Probado (iPad) | B2-01…07 | b2_o1.py |
+| 2 | Secuencias, Parejas únicas, Ida y vuelta | Probado (iPad) | B2-08, 09 | b2_o2.py |
+| 3 | Divisores, Rectángulos: Aprender, Practicar, Desafío | Probado (iPad) | B2-11…14 | b2_o3*.py |
+| 4 | Caminos, Patrón de parejas: Aprender, Practicar, Desafío 3/3 | Probado (iPad) | B2-15 | b2_o4.py, b2_o4c.py |
+| 4 | Exploración «saludos» | Parcial: P1-P2 y P3 visto; sin resumen final | positivo | b2_o4d.py |
+
+**Pendiente del Bloque 2:** móvil/escritorio completos para tablas y cuadrículas; versión inglesa; «Mi progreso» y recomendación de Home tras completar objetivos; «Nueva ronda»; fin de la exploración; confirmar causas en el código ([COD], sin hacer); menú #4 (error «6×6=36») y #6 (taquillas) sin equivalente claro.
+**Limitaciones:** táctil emulado, sin iPad físico ni lector de pantalla, contenido aleatorio, `audit_scripts/` previo no existía en el repo (scripts nuevos).
+
 ## Punto exacto desde el que continuar
-**Inicio del Bloque 2:** pantalla de la microlección «Árbol de elecciones» (Home → «Aprender con Nova»), con la pregunta aún **sin responder**.
-1. Estado de partida: `localStorage` limpio; mundos elegidos en la prueba principal: **Pokémon + Videojuegos** (si se quiere reproducir; los ejercicios son aleatorios).
-2. Primera acción pendiente: abrir «Ver un ejemplo resuelto diferente».
-3. Después: resolver la pregunta como alumno (contando en el diagrama, sin usar código), probar «Comprobar» con respuestas vacía/incorrecta/correcta, pedir pistas, leer el feedback y comprobar si el contador de progreso se mueve.
-4. Pendiente de bloques posteriores: Pokemáticos, Reiniciar/Exportar/Importar, Desafío global, Repasar, Espacios 2-6, teclado/lector de pantalla, red real.
-5. Scripts de apoyo en `audit_scripts/` (Playwright): `s2.py`–`s3.py` llevan a la lección; `s4.py` repite las sondas de B1-01/03/04; `s5.py` mide accesibilidad básica.
+Seguir en el Bloque 2 con los pendientes anteriores (empezar por móvil/escritorio y «Mi progreso»). No empezar el Bloque 3 sin indicación. Scripts: `auditoria/scripts/` (`python auditoria/scripts/b2_o4d.py` desde la raíz con `.venv`).
