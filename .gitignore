@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+*.tmp
+*.log
+.DS_Store
+*.swp
+# Las capturas en auditoria/capturas/ se versionan como evidencia
