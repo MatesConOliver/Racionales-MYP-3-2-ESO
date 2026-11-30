@@ -1,8 +1,10 @@
-# COBERTURA — Bloque 1 (primera entrada → primer objetivo recomendado)
+# COBERTURA — Auditoría de «Level Up: Números racionales»
 
-**Fecha:** 30/11/2026 · **Archivo auditado:** `racionalesMYP3.html` (copia en `/mnt/project/`)
-**Entorno:** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado, 2×) y escritorio 1280×800; `file://` **sin red**; locale es-ES.
-**Instrucciones de auditoría:** el documento no estaba disponible (ver aviso en HALLAZGOS.md). Formato provisional.
+**Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3+ pendientes.
+
+# BLOQUE 1 — primera entrada → primer objetivo recomendado
+**Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
 
 ## Matriz de cobertura
 | Elemento del bloque | Cómo se probó | Dispositivo | Resultado | Hallazgos | No cubierto |
@@ -25,28 +27,53 @@
 7. «Matemáticas directas»; recarga; «Inicio» en la primera pantalla; «Mis mundos»; Ajustes; cambio de idioma; ubicación de la fila secundaria.
 8. Tamaños táctiles (<44 px), desbordamiento horizontal, orden de Tab, foco tras navegar, botón Atrás.
 
-## Limitaciones
+## Limitaciones (históricas, solo Bloque 1)
 - **Sin red:** no se vieron las imágenes externas (solo el icono de reserva); no se probó el comportamiento de carga.
 - **Táctil emulado:** no se probó un gesto de deslizar real (afecta a B1-02) ni un dispositivo físico.
 - **Sin lector de pantalla** ni zoom del sistema; la letra grande no se probó.
 - **Perspectiva no totalmente ingenua:** el código fuente del HTML estaba ya en el contexto de la conversación. Se evitó usar las soluciones internas, no se invocó `window.__levelup` y los hallazgos de contenido (p. ej. B1-03) se confirmaron **con cargas repetidas**, no leyendo el código.
 - **Contenido aleatorio:** cada carga genera ejercicios distintos; los hallazgos se apoyan en varias cargas, no en una sola.
 - **No se resolvió ningún ejercicio** en este bloque.
-- **Instrucciones de auditoría ausentes:** pendiente de reenviar el documento para alinear formato y escala.
+- **Instrucciones de auditoría ausentes:** *resuelto*; el documento ya está disponible y el formato se alineó en el Bloque 2.
 
-## BLOQUE 2 — Conteo (Espacio 1)
-Dispositivos: iPad 820×1180 principal; móvil 390 solo árbol restringido y B1-02; escritorio solo carga inicial. Mundos: Videojuegos + Deportes. Respuestas correctas calculadas por el auditor desde el enunciado; **no** se leyó código ni soluciones internas antes del recorrido.
+# BLOQUE 2 — Conteo (Espacio 1 «¿Sabemos contar?»)
+**Entorno:** Codespaces, Playwright 1.65 + Chromium, `file://` con acceso a red (las imágenes externas cargaron). iPad 820×1180 prioritario (táctil emulado), móvil 390×844 y escritorio 1280×800 en muestra. Mundos Videojuegos + Deportes (+ Español/Inglés). Respuestas correctas calculadas por el auditor desde el enunciado; el código se leyó **después** del recorrido. Estado: **Cubierto** (probado como alumno) · **Parcial** · **Solo código**.
 
-| Obj | Tipo / parte | Estado | Hallazgos | Script |
-|---|---|---|---|---|
-| 1 | Árbol, restricciones, Tabla o árbol: Aprender, Practicar, Desafío | Probado (iPad) | B2-01…07 | b2_o1.py |
-| 2 | Secuencias, Parejas únicas, Ida y vuelta | Probado (iPad) | B2-08, 09 | b2_o2.py |
-| 3 | Divisores, Rectángulos: Aprender, Practicar, Desafío | Probado (iPad) | B2-11…14 | b2_o3*.py |
-| 4 | Caminos, Patrón de parejas: Aprender, Practicar, Desafío 3/3 | Probado (iPad) | B2-15 | b2_o4.py, b2_o4c.py |
-| 4 | Exploración «saludos» | Parcial: P1-P2 y P3 visto; sin resumen final | positivo | b2_o4d.py |
+| Obj / elemento | Modos | iPad | Móvil | PC | Inglés | Estado | Hallazgos | Script |
+|---|---|---|---|---|---|---|---|---|
+| 1 Árbol, Árbol con restricciones, Tabla o árbol | Aprender, Practicar, Desafío, errores, pistas | ✓ | ✓ (muestra) | ✓ (muestra) | ✓ Practicar | Cubierto | B2-01…07, B2-16 | b2_o1.py, b2_cierre_c/d/e.py |
+| 2 Secuencias, Parejas únicas, Ida y vuelta | Aprender, Practicar, Desafío | ✓ | – | – | ✓ Practicar | Cubierto | B2-08, 09, 17, 18 | b2_o2.py, b2_cierre_f.py |
+| 3 Divisores, Rectángulos | Aprender, Practicar, Desafío, errores | ✓ | ✓ | ✓ | ✓ Practicar | Cubierto | B2-11…14 | b2_o3*.py |
+| 4 Caminos, Patrón de parejas | Aprender, Practicar, Desafío 3/3 | ✓ | ✓ | ✓ | ✓ Practicar | Cubierto | B2-15 | b2_o4.py, b2_o4c.py |
+| 4 Exploración «saludos» | 3 preguntas + resumen final | ✓ | – | – | – | Cubierto (con error en P3) | B2-15, 19 | b2_o4d.py, b2_cierre_a.py |
+| Mi progreso y recomendaciones de Nova | tras error+ayuda, acierto en Practicar, Desafío completado | ✓ | – | – | – | Cubierto | positivos (HALLAZGOS) | b2_cierre_a/b.py |
+| Nueva ronda | árbol ×7 rondas, divisores ×5 | ✓ | – | – | – | Cubierto | B2-16 | b2_cierre_b/e.py |
+| Inglés: Aprender, Desafío, exploración | – | – | – | – | – | **No probado** (solo Practicar) | – | – |
+| Contraste con el menú de Conteo MYP 3 | 10 ejercicios | – | – | – | – | Cubierto (UI + código) | B2-17, B2-18 | – |
+| Causas en código | `make`, `feedback`, `inputHTML`, `coreSig`, `def()` | – | – | – | – | Cubierto en lo necesario | ampliaciones | – |
 
-**Pendiente del Bloque 2:** móvil/escritorio completos para tablas y cuadrículas; versión inglesa; «Mi progreso» y recomendación de Home tras completar objetivos; «Nueva ronda»; fin de la exploración; confirmar causas en el código ([COD], sin hacer); menú #4 (error «6×6=36») y #6 (taquillas) sin equivalente claro.
-**Limitaciones:** táctil emulado, sin iPad físico ni lector de pantalla, contenido aleatorio, `audit_scripts/` previo no existía en el repo (scripts nuevos).
+**Reproducir:** desde la raíz, `.venv/bin/python auditoria/scripts/<script>.py` (algunos aceptan `movil`/`pc`, p. ej. `b2_cierre_c.py movil`). Capturas en `auditoria/capturas/b2/` (selectivas).
 
-## Punto exacto desde el que continuar
-Seguir en el Bloque 2 con los pendientes anteriores (empezar por móvil/escritorio y «Mi progreso»). No empezar el Bloque 3 sin indicación. Scripts: `auditoria/scripts/` (`python auditoria/scripts/b2_o4d.py` desde la raíz con `.venv`).
+## Limitaciones del Bloque 2
+- Táctil emulado: sin iPad físico, teclado iOS, deslizamiento real ni lector de pantalla; zoom del sistema no probado.
+- Contenido aleatorio por carga: hallazgos apoyados en varias cargas, no en una.
+- Pruebas con red disponible: modo sin conexión no verificado (arrastra B1-09).
+- Respuestas correctas calculadas por el auditor (no se contrastó con las internas salvo la inspección posterior de las fórmulas).
+- Inglés: solo Practicar de las 9 familias y la lista de palabras españolas; no se leyó cada texto con ojo de nativo.
+- Aprender con Nova: revisado en iPad, no repetido en móvil/escritorio.
+- La inspección de código fue dirigida a confirmar causas; no es una auditoría técnica exhaustiva.
+- Causa de «Aprendizaje 2/21» tras la exploración sin confirmar (B2-19 [SOSP]).
+
+## Trasladado a bloques posteriores
+- Modo sin red / Exportar HTML sin conexión (B1-09), sobre todo si hay imágenes de Minecraft/Fortnite/Pokémon.
+- Pruebas con iPad físico y accesibilidad (teclado iOS, lector de pantalla, letra grande).
+- Aprender, Desafío y exploración en inglés para todo el producto; revisión lingüística.
+- Pokemáticos, Reiniciar/Exportar/Importar, Desafío global, Repasar y espacios repetido-espaciado.
+- B2-02 es transversal: anotar nuevos ejemplos de feedback genérico en los Espacios 2-6.
+- Contrastar con el profesor las cuestiones abiertas: separar investigación y aplicación (B2-15), mensajes finales de exploración (B2-19).
+
+## ¿Bloque 2 cerrado?
+**Sí, con cobertura razonable.** Los 4 objetivos, sus 9 familias, la exploración, progreso, recomendaciones, «Nueva ronda», inglés (Practicar), móvil/PC en muestra y el menú de clase están cubiertos. Lo pendiente está registrado arriba y no es específico de Conteo.
+
+# Punto exacto desde el que continuar
+Bloque 3 **no iniciado**. Antes de empezarlo, aplicar solo lo que decida el profesor (no se ha implementado ningún cambio). Siguiente Espacio: «2. Una cantidad, muchas formas» (Home → Entrar). Estado de partida: `localStorage` limpio; los scripts de `auditoria/scripts/lib.py` y `b2_common.py` sirven de base.

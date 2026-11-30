@@ -1,11 +1,10 @@
 # HALLAZGOS — Auditoría de «Level Up: Números racionales» (racionalesMYP3.html)
 
-**Estado:** Bloque 1 completado · Bloque 2 (Conteo) recorrido con Playwright (hallazgos B2-01…B2-15) · Bloques 3+ pendientes.
-**Aviso importante sobre el formato:** el «documento de auditoría» que debía servir de instrucciones generales **no estaba entre los adjuntos, ni en `/mnt/project`, ni en `/mnt/user-data/uploads`**. Los campos, la escala de severidad y los IDs de abajo son **provisionales**. Cuando se reenvíe el documento se reformatearán sin repetir pruebas (el contenido de los hallazgos no depende del formato).
-
-**Escala provisional:** Alta = puede impedir entender/avanzar o induce a error · Media = fricción clara o señal engañosa · Baja = mejora de pulido o riesgo menor.
-**Perspectiva:** alumno de 13 años, primera vez, móvil 390×844 táctil (principal) y escritorio 1280×800. Sin red.
-**Convención de IDs:** `B1-nn` = Bloque 1. Un hallazgo por causa; las manifestaciones repetidas se anotan dentro del mismo ID.
+**Estado:** Bloque 1 completado · Bloque 2 (Conteo) cerrado con cobertura razonable (B2-01…B2-19; ver COBERTURA.md) · Bloques 3+ pendientes.
+**Marco:** el documento general de auditoría ya está disponible en `AUDITORIA_Level_Up_2ESO.md`; formato, escala de severidad e IDs siguen su criterio. Las notas del Bloque 1 sobre un documento ausente y un formato «provisional» son **históricas** y ya no se aplican.
+**Escala:** Alta = puede impedir entender/avanzar o induce a error · Media = fricción clara o señal engañosa · Baja = pulido o riesgo menor.
+**Perspectiva:** alumno de 13 años, primera vez. Bloque 1: móvil 390×844 y escritorio 1280×800, `file://` sin red, código fuente ya presente en el contexto (ver limitaciones en COBERTURA.md). Bloque 2: iPad 820×1180 prioritario (táctil emulado), móvil 390 y escritorio 1280 en muestra, en un Codespace distinto (imágenes externas sí cargaron). Las condiciones de cada bloque no se extrapolan a los demás.
+**Convención de IDs:** `B1-nn` = Bloque 1, `B2-nn` = Bloque 2 (Conteo). Un hallazgo por causa; las manifestaciones repetidas se anotan dentro del mismo ID. Etiquetas: [OBS] observado interactuando · [AUT] confirmado por automatización · [COD] inspección de código (posterior al recorrido) · [SOSP] sospecha no reproducida. «Observación del profesor» = aportación del docente, distinta de los hallazgos del auditor.
 
 ---
 
@@ -96,12 +95,14 @@
 - **Evidencia:** [AUT] 3 recorridos completos; el contador de hojas visibles (`b2_common.leaves`) acierta en Aprender, Practicar y Desafío con árboles de 8, 10, 12, 16 y 18 caminos. [OBS] sin pista alguna.
 - **Impacto:** el logro «Ya sé hacerlo» no garantiza que el alumno sepa organizar posibilidades por sí mismo.
 - **Recomendación (sin aplicar):** en Desafío/Practica avanzada, árbol **incompleto** (solo la primera rama o solo la primera columna) y pedir cuántas opciones quedan; ofrecer también el caso sin dibujo (solo enunciado + tabla de opciones).
+- **Observación del profesor:** Se conservan los árboles completos en Aprende con Nova. Mejora deseada: progresión árboles completos → incompletos → situaciones en que el alumno decide cómo organizar. No se debe penalizar el uso de representaciones visuales; el hallazgo se refiere a la ausencia de progresión, no al dibujo.
 
 ## B2-02 · Feedback de error idéntico para cualquier fallo: «Todavía no. Revisa la idea o prueba otra estrategia.» — **Alta**
 - **Dónde:** todos los tipos del Objetivo 1 y 2, Practicar, Aprender y primer fallo de Desafío.
 - **Evidencia [AUT]:** errores plausibles probados y todos devolvieron exactamente el mismo texto: **sumar en vez de multiplicar** (3+2+2=7 en lugar de 12), **ignorar la restricción** (18 en lugar de 16), **contar una hoja de más o de menos** (11, 17), **repetir cuando no se podía** (8² en lugar de 8×7), **parejas contadas dos veces** (4×3=12 en lugar de 6), **olvidar la vuelta** (7×6/2=21 en lugar de 42), **elevar al cuadrado** (n²).
 - **Impacto:** el alumno no sabe qué falló. Solo mejora con pistas de nivel general. El feedback no aprovecha que los errores son predecibles y distintos.
 - **Recomendación (sin aplicar):** respuestas detectables → mensajes concretos («Has multiplicado 8×8: ¿puedes repetir un símbolo?», «Tu número cuenta cada pareja dos veces»). Mantener el genérico solo como último recurso.
+- **Observación del profesor:** Probablemente problema transversal de toda la aplicación: registrar otros ejemplos cuando aparezcan, sin duplicar. El feedback debe identificar errores plausibles sin afirmar con certeza cómo razonó el alumno («una posibilidad es que…»).
 
 ## B2-03 · Desafío: tras un fallo, «Revisa la idea o prueba otra estrategia» convive con el campo bloqueado y la solución completa — **Media**
 - **Dónde:** Desafío, primera pregunta fallada (Objetivo 1, tipo «Árbol de elecciones»).
@@ -122,17 +123,19 @@
 - **Evidencia:** [OBS] [AUT].
 - **Recomendación (sin aplicar):** «Escribe un número entero» y ocultar `− / . ,` en respuestas de recuento; resumen más corto y sin vocabulario de evaluación (ver B1-07).
 
-## B2-06 · «Ver un ejemplo resuelto diferente» es casi la misma pregunta; la lección apenas enseña — **Media**
+## B2-06 · «Ver un ejemplo resuelto diferente» es casi la misma pregunta; la lección apenas enseña — **Alta** (elevada por el profesor; antes Media)
 - **Dónde:** Aprender con Nova, Objetivo 1 tipo «Árbol de elecciones» (y comprobado en los de la sección 2).
 - **Qué vive el alumno:** el ejemplo resuelto repite el mismo enunciado y el mismo mundo (mismos nombres, otro número de opciones) y muestra «(2 × 3) × 2 = 12». La explicación previa son dos frases. El alumno ve el resultado, no un razonamiento (por qué multiplicar y no sumar).
 - **Evidencia:** [OBS]. Hipótesis [SOSP]: ocurre igual en las lecciones de los otros tipos (parcialmente revisado en Obj. 2 por texto).
-- **Recomendación (sin aplicar):** ejemplo con **otra situación** (p. ej. dos tramos de camino) y un paso intermedio que muestre «2 + 2 + 2 ≠ 2 × 3».
+- **Recomendación (sin aplicar):** ejemplo con **otra situación** (p. ej. dos tramos de camino) y un paso intermedio que contraste **sumar las opciones de las categorías** con **calcular todas las combinaciones**. [Corrección del profesor: la propuesta original «2+2+2 ≠ 2×3» era matemáticamente errónea; 2+2+2 = 2×3. Lo que se debe distinguir es sumar las opciones de cada categoría (2+3+2) frente a multiplicarlas (2×3×2).]
+- **Observación del profesor:** Prioridad Alta: Aprende con Nova debe enseñar contenidos aún no adquiridos. Corrección matemática incorporada arriba.
 
 ## B2-07 · En Practicar, un acierto sin ayuda no cambia el objetivo y nadie lo explica — **Media**
 - **Dónde:** Practicar (Objetivo 1): `1/1 resueltas · 1 al primer intento válido sin ayuda`, seguido de «Sigue practicando los tipos de ejercicios que te faltan»; el objetivo sigue «0/3 Por conseguir».
 - **Qué vive el alumno:** la pantalla celebra un acierto «sin ayuda» y el indicador no se mueve. No se dice que solo el **Desafío** cuenta. La ronda de práctica es de **una sola pregunta** (`1/1`).
 - **Evidencia:** [AUT] [OBS]. Relación con B1-07.
 - **Recomendación (sin aplicar):** una frase explícita («Esto es práctica. Para conseguir el objetivo, haz el Desafío») o permitir que cuente.
+- **Observación del profesor:** Se mantiene provisionalmente la separación práctica/desafío. Falta explicar mejor su finalidad y recomendar el desafío cuando el alumno demuestre estar preparado.
 
 ## B2-08 · Pista con variable sin definir: «quedan a−1 opciones» — **Media**
 - **Dónde:** Objetivo 2, «Secuencias sin repetición», Practicar, pista 1.
@@ -154,17 +157,23 @@
 - **Recomendación (sin aplicar):** alinear pista y solución o mostrar ambos métodos.
 
 ## B2-12 · Divisores: lección con jerga y solución sin método sistemático — **Media** [OBS]
-- La lección habla de «factorización prima… exponentes desde cero hasta el máximo» (nivel superior a 2.º ESO). La solución solo da «24 = 2³ × 3¹. Divisores: …», sin mostrar parejas (1×24, 2×12…) ni árbol, que es lo que pide el menú #2. Divisor que falta o sobra → feedback genérico (amplía B2-02).
+- La lección dice «Busca parejas de factores. Con la factorización prima puedes combinar exponentes desde cero hasta el máximo» en una sola frase abstracta. [Tras la observación del profesor: la factorización prima SÍ es adecuada para 2.º ESO; se retira la crítica de nivel y se mantiene la de explicación.] La solución solo da «24 = 2³ × 3¹. Divisores: …», sin mostrar parejas (1×24, 2×12…) ni árbol, que es lo que pide el menú #2. [COD] la solución es solo `n = 2^a × 3^b. Divisores: …`; la pista ofrece dos caminos (parejas o potencias) sin desarrollar ninguno. Divisor que falta o sobra → feedback genérico (amplía B2-02).
+- **Observación del profesor:** La factorización prima SÍ es apropiada para 2.º ESO (se retira la crítica de nivel). El problema es la explicación abstracta y la falta de un procedimiento sistemático comprensible.
 
 ## B2-13 · Divisor repetido se rechaza sin explicación — **Media** [OBS]
 - Escribir un divisor repetido («… 24 2») se marca incorrecto con el mensaje genérico. Orden y comas sí se aceptan (positivo). Texto no interpretable → «Escribe los divisores separados por espacios» (buen mensaje específico).
 
-## B2-14 · Desafío del Objetivo 3: «tres ejercicios diferentes» con plantilla repetida — **Media** [OBS]
-- Son 3 preguntas: 1 de divisores y 2 de rectángulos (solo cambia el tamaño). n de divisores limitado a {12, 24, 36, 48, 72} (reproducido en varias cargas).
+## B2-14 · Desafío del Objetivo 3 y 4: variedad conceptual entre las preguntas — **Baja** [OBS] [COD] (reformulado)
+- Observado: el Desafío del Obj. 3 son 3 preguntas (1 divisores + 2 rectángulos) y el del Obj. 4 (1 caminos + 2 patrón de parejas). Cambian los números, no la estructura.
+- **Observación del profesor:** las variantes numéricas de una misma estructura son intencionadas y no son defecto por sí mismas.
+- **Valoración del auditor:** con 2 tipos por objetivo y 3 preguntas es inevitable repetir un tipo. Cada tipo evalúa una destreza distinta (listar divisores sistemáticamente ≠ contar rectángulos; recorridos por suma ≠ aplicar el patrón), así que la variedad conceptual es suficiente. La limitación real es otra: el banco de variantes es pequeño (ver B2-16) y las preguntas piden solo un número (ver B2-10), lo que limita demostrar comprensión.
+- [COD] n de divisores ∈ {12, 24, 36, 48, 72, 144} (`2^a×3^b`, a∈2..4, b∈1..2). Corrige el conjunto anotado antes, que omitía el 144 (visto en «Nueva ronda»).
 
-## B2-15 · «Patrón de parejas»: la generalización se regala y repite Obj 2 — **Media** [OBS]
-- La lección da n(n−1)/2 antes de pedir «Predice el total para 7 personas»; el patrón no se descubre. Es la misma matemática que «Parejas únicas» (Obj 2), y la práctica carece de contexto de mundo. Objetivos n=7–16. Pista 1 («cada nueva persona saluda a las anteriores») es buena; errores (90, 100, 44) → feedback genérico (B2-02).
-- Desafío de Obj 4 (3 preguntas: 1 caminos + 2 parejas, otra vez plantilla repetida) → «Objetivo conseguido» funciona [AUT].
+## B2-15 · «Patrón de parejas»: es aplicación de una regla ya dada, no investigación — **Media** [OBS] [COD] (reformulado)
+- **Observación del profesor:** distinguir claramente actividad de aplicación de una regla conocida frente a investigación para descubrir la regla.
+- **Aplicación (Aprender/Practicar/Desafío de «Patrón de parejas»):** la lección da n(n−1)/2 antes de pedir «Predice el total para n personas». Hay datos para 3, 4 y 5 personas, pero el alumno ya conoce la regla; es la misma matemática que «Parejas únicas» (Obj. 2). [COD] La pista 2 de la práctica es el texto de la lección: revela la fórmula completa. Sin contexto de mundo (`world:-1`). n ∈ 7..16. Pista 1 («cada nueva persona añade un saludo con cada una de las anteriores») es buena.
+- **Investigación (exploración «Descubre el patrón de los saludos»):** es el lugar donde SÍ se descubre; estructura sólida (calcular caso concreto con tabla → «la persona nueva saluda a las anteriores» → elegir la regla). Pero está muy guiada: la regla final es de opción múltiple entre n², n(n−1) y n(n−1)/2, el alumno no la formula ni completa una tabla de casos, y el final es problemático (B2-19).
+- **Recomendación (sin aplicar):** etiquetar y separar ambos usos; ofrecer la investigación antes de la fórmula y que la práctica no dé la regla en la pista 2.
 
 ## Ampliaciones de hallazgos previos
 - **B1-02 (táctil/desbordamiento):** en móvil 390 px el árbol con restricciones mide scrollWidth/clientWidth = 730/332; la rama tachada y hojas quedan recortadas. En iPad 820 px cabe sin scroll. [AUT]
@@ -176,3 +185,50 @@
 - «Prefiero practicar» funciona (mantiene la pregunta, da pistas; la siguiente sigue siendo Desafío).
 - Pistas graduadas (2 niveles + «Ver solución»). Cuadrícula de caminos con acumulados en nodos («35 + 21 = 56»). Superíndices correctos. Sin errores de consola.
 - Exploración «Descubre el patrón de los saludos» bien diseñada: 3 preguntas conectadas (6 participantes → «persona nueva saluda a las anteriores» → elegir regla general entre n² y n(n−1)/2), con tabla visual. [AUT] (se completaron P1-P2 y se vio P3; no se terminó el resumen final.)
+
+## B2-16 · Banco de variantes muy pequeño: «Nueva ronda» repite el mismo ejercicio en 4-5 rondas — **Media** [AUT] [COD]
+- [AUT] `b2_cierre_e.py`: 7 rondas seguidas de «Árbol de elecciones» dieron 18, 8, 12, 12, 12(repetido), 8(rep.), 8(rep.). A partir de la ronda 5 aparece «Es una revisión de un ejemplo ya visto» (buena honestidad del sistema).
+- [COD] Tipos con pocas variantes: árbol 4 (a,b∈{2,3}, c=2) → 8, 12, 12, 18; árbol con restricciones 4; tabla o árbol 2 enunciados; secuencias 14; parejas e ida y vuelta 9 cada una; divisores 6; rectángulos 12; caminos 12; patrón 10. Además la firma de «ejercicio diferente» incluye la respuesta, así que el ejemplo «diferente» de la lección (B2-06) puede ser casi el mismo.
+- **Impacto:** los desafíos y rondas se agotan rápido; el alumno puede memorizar respuestas (8/12/18) en lugar de contar. Relacionado con B2-14 (esto no cuestiona las variantes numéricas en sí).
+
+## B2-17 · Códigos de tres posiciones sin repetición: cobertura insuficiente respecto al menú #6 — **Media** [OBS] [COD]
+- El menú pide un candado de 3 ruletas 0–9 sin repetir (10×9×8 = 720, «peor de los casos»). La app tiene «Secuencias sin repetición» con enunciado abstracto («identificador de b símbolos… a símbolos distintos»), b∈{2,3} y a∈4..10: solo 1 de cada 14 variantes es 3 posiciones con 10 símbolos; nunca aparece como taquilla/PIN/dígitos 0–9.
+- No hay contraste explícito con el caso **con** repetición (10³ = 1000), que es lo que da sentido a «no repetir». El contexto es decorativo («Real Zaragoza: diseñas un identificador…»).
+- Recomendación (sin aplicar): variantes de PIN/candado con dígitos, parejas «con/sin repetición» y pregunta de peor caso.
+
+## B2-18 · Análisis de errores en torneos de ida y vuelta: no existe — **Alta** [OBS] [AUT] [COD]
+- El menú #4 pide explicar por qué «6 por 6 = 36» falla en un torneo de ida y vuelta. «Ida y vuelta» solo pide un número (n×(n−1)); no hay ninguna pregunta de analizar un razonamiento ajeno. Solo tiene una explicación opcional sin corrección («Explica tu estrategia», con autoevaluación).
+- [AUT] `b2_cierre_f.py`: el error del menú (n×n = 64 con 8 equipos) y el doble recuento (110 con 11 equipos en «Parejas únicas») reciben el mismo mensaje genérico (B2-02). [COD] solo las familias de fracciones tienen detección de errores concretos (`feedback()` con `q.operands`).
+- Observación del auditor: el feedback futuro debería decir «una posibilidad es que hayas contado también los encuentros de un equipo consigo mismo» sin afirmar cómo razonó el alumno (en línea con la observación del profesor sobre B2-02).
+- Recomendación (sin aplicar): familia de «análisis de un error» con elección entre explicaciones y tipo «¿cuál es el fallo?».
+
+## B2-19 · Exploración «saludos»: cierre confuso, regla final de opción múltiple y progreso inesperado — **Media** [AUT] [SOSP en la causa del progreso]
+- [AUT] Al terminar las 3 preguntas el resumen dice «3/3 resueltas · 2 al primer intento válido sin ayuda» y «**Sigue practicando los tipos de ejercicios que te faltan**» (mensaje de práctica, no de exploración) más el aviso de «formas matemáticas» de las prácticas. No hay síntesis de lo descubierto (6 → 15, +7 → 21, regla) ni vuelta a la tabla.
+- P3: elegir n(n−1)/2 entre n², n(n−1), n(n−1)/2; errores → feedback genérico; las pistas son poco informativas.
+- [AUT] Tras completar solo la exploración, «Mi progreso» muestra «Aprendizaje 2/21» sin haber abierto ninguna lección. [SOSP] la exploración registra firmas como práctica de «Parejas únicas» y «Patrón de parejas» y eso cuenta como «Estoy aprendiendo»; no confirmado leyendo esa rama del código.
+- Positivo: la secuencia de preguntas conectadas es buena (ver B2-15).
+
+## Ampliaciones de hallazgos previos (cierre del Bloque 2)
+- **B2-01 [COD]:** `visual:{kind:'tree',…}` va siempre en el objeto de pregunta de «Árbol de elecciones»/«con restricciones»; no hay variante sin dibujo ni con árbol incompleto.
+- **B2-02 [COD] (transversal):** `feedback()` solo tiene mensajes de error concretos para familias con `q.operands` (suma de denominadores, divisor invertido); el resto, incluido todo Conteo, cae en «Todavía no. Revisa la idea o prueba otra estrategia.» (con su versión en inglés). Ejemplos nuevos de Conteo [AUT]: n×n en ida y vuelta, doble recuento en parejas, a^b en secuencias, a×b en caminos y rectángulos (todos genérico). Primera pista del patrón (P3 de la exploración) y Elegir respuesta también. Seguir anotando aquí otros ejemplos del resto de la app.
+- **B2-05 [COD]:** `Introduce una respuesta válida. Usa una fracción, decimal o entero según se pida.` es el mensaje de entrada no interpretable en todas las familias numéricas; el teclado `− / . ,` se muestra en toda pregunta no-lista y no-árbol; [AUT] `inputmode="text"` en las entradas de Conteo (teclado completo en iPad, no numérico).
+- **B2-06 [COD]:** el ejemplo «diferente» se genera con `make(id, undefined, [firma])`; la firma de árbol es (a,b,c,restricción) y solo hay 4 → con pocos mundos y 4 posibilidades el ejemplo es casi idéntico (ver B2-16).
+- **B2-07 [COD]:** solo los modos `auto`, `global`, `review` y `spaced` suman a «Ya sé hacerlo»; Practicar guarda firmas en `practiced` y solo sube «Aprendizaje». Es coherente con la decisión provisional del profesor; falta explicarlo.
+- **B2-08 [COD]:** la pista de «Secuencias» es literalmente «Tras elegir uno, quedan a−1 opciones.»: `a` no aparece en el enunciado (que usa el número real).
+- **B2-11 [COD]:** pista de rectángulos «cuenta primero los 1×1, luego 1×2…» frente a solución por líneas «elige dos de las a+1 líneas verticales…».
+- **B2-13 [COD]:** la lista se ordena y se compara con `JSON.stringify(q.list)`; un divisor repetido no se elimina.
+- **B1-02 (móvil, confirmado de nuevo en B2):** en 390 px el árbol está en un contenedor desplazable (`scrollWidth/clientWidth` = 730/332) y solo se ven 2 de las 3 columnas, **sin indicio visual de que hay que deslizar** (captura `cierre_movil_arbol.png`); un alumno podría contar solo las hojas visibles. En iPad 820 y escritorio 1280 cabe. Matiz de la versión anterior: no es recorte de página (el documento no desborda: 390/390), es un scroll interno.
+- **B1-03:** [COD] el marcador del campo es `12` en árboles y `3/4` en todas las demás respuestas numéricas de Conteo ([AUT] confirmado en 4 familias): una fracción como ejemplo en preguntas de conteo. En árboles, 12 es la respuesta correcta en el 50 % de las variantes.
+- **Contextos:** además de los anteriores, «Real Zaragoza: tienes 144 piezas iguales» (divisores) y «Barça… zona de entrenamiento» (rectángulos) son decorativos; no aportan significado.
+- **B1-09:** confirmado de nuevo que en este entorno las imágenes externas cargan; no se probó el modo sin red en el Bloque 2 (pendiente).
+
+## Positivos adicionales (cierre del Bloque 2)
+- **Inglés:** las 9 familias en Practicar (enunciado, error, 2 pistas, solución, botones) están traducidas; búsqueda automática de palabras españolas sin restos [AUT]; los enunciados dinámicos (números, mundo) se traducen bien. Redacción británica coherente («Practise»).
+- **Recomendaciones de Nova:** Home pasa de «Te recomiendo: Organizo las posibilidades» a «Vamos a reforzar: Árbol de elecciones» tras equivocarse y pedir ayuda, y se mantiene tras acertar en Practicar y tras conseguir el Obj. 4 (que sigue sin completarse el Obj. 1) [AUT].
+- **Mi progreso:** error + ayuda → «Aprendizaje 1/21»; acierto en Practicar → sin cambio en «Ya sé hacerlo»; Desafío 3/3 → «Ya sé hacerlo 1/21», «1/21 objetivos» y «¡Ya sé hacerlo! · 2/2» en el espacio [AUT].
+- **Honestidad del sistema:** avisa cuando un ejercicio es una revisión de uno ya visto.
+- **Layouts:** tablas, rectángulos, divisores y cuadrículas de caminos no desbordan en 390 px ni en 1280 px; diana táctil ≥ 44 px en todos los botones medidos; sin errores de consola [AUT].
+- **Pauta de diseño reutilizable:** las familias de fracciones demuestran que el motor ya admite feedback por error probable (B2-02).
+
+## Cobertura del menú de Conteo MYP 3 (resumen)
+1 Menú (árbol) ✓ · 2 Divisores del 72 ✓ parcial (sin método de árbol/parejas guiado, B2-12) · 3 Torneo ✓ · 4 Análisis de error ✗ (B2-18) · 5 Rectángulos ✓ · 6 Códigos ✗/parcial (B2-17) · 7 Rutas ✓ · 8 Excursión con restricción ✓ (árbol con restricciones) · 9 ¿Tabla o árbol? parcial (B2-04, B2-10) · 10 Apretones ✓ (parejas, exploración; regla guiada, B2-15).
