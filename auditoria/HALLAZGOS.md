@@ -84,3 +84,67 @@
 - Cambio de idioma inmediato y completo en Ajustes y Home; `<html lang>` se actualiza.
 - Recarga: vuelve a la Home sin repetir la pantalla de mundos.
 - «Inicio» en la primera pantalla sin elegir: lleva a la Home sin romper nada.
+
+---
+# BLOQUE 2 — ¿Sabemos contar? (Espacio 1)
+**Entorno B2:** Playwright + Chromium, iPad 820×1180 (principal), móvil 390×844 en comprobaciones puntuales. Mundos elegidos: Videojuegos + Deportes. Perfil limpio por prueba. Scripts: `auditoria/scripts/` (`lib.py`, `b2_common.py`, `b2_o1.py`…). Capturas: `auditoria/capturas/b2/`.
+**Método:** recorrido como alumno antes de abrir el código. Las respuestas «correctas» las calculó el auditor con las matemáticas del enunciado (contando ramas visibles en el SVG o aplicando la estrategia); **no se leyeron soluciones del HTML**. Etiquetas de evidencia: **[OBS]** observado con interacción real · **[AUT]** confirmado con automatización repetida · **[COD]** inspección de código · **[SOSP]** sospecha sin reproducir.
+
+## B2-01 · Los árboles llegan siempre dibujados: «organizar posibilidades» se reduce a contar hojas — **Alta**
+- **Dónde:** Objetivo 1 «Organizo las posibilidades», los tres modos (Aprender, Practicar, Desafío), tipos «Árbol de elecciones» y «Árbol con restricciones».
+- **Qué vive el alumno:** el diagrama completo (también la rama tachada de la restricción) está ya hecho. Basta contar los nodos de la última columna para acertar, sin entender el principio multiplicativo ni cómo se aplica una restricción. El Objetivo se consigue (3/3 «Ya sé hacerlo») sin construir nunca un árbol ni elegir una estructura. El menú de clase (ejercicios 1 y 8) pide justamente **dibujar** el árbol y decidir qué ramas eliminar.
+- **Evidencia:** [AUT] 3 recorridos completos; el contador de hojas visibles (`b2_common.leaves`) acierta en Aprender, Practicar y Desafío con árboles de 8, 10, 12, 16 y 18 caminos. [OBS] sin pista alguna.
+- **Impacto:** el logro «Ya sé hacerlo» no garantiza que el alumno sepa organizar posibilidades por sí mismo.
+- **Recomendación (sin aplicar):** en Desafío/Practica avanzada, árbol **incompleto** (solo la primera rama o solo la primera columna) y pedir cuántas opciones quedan; ofrecer también el caso sin dibujo (solo enunciado + tabla de opciones).
+
+## B2-02 · Feedback de error idéntico para cualquier fallo: «Todavía no. Revisa la idea o prueba otra estrategia.» — **Alta**
+- **Dónde:** todos los tipos del Objetivo 1 y 2, Practicar, Aprender y primer fallo de Desafío.
+- **Evidencia [AUT]:** errores plausibles probados y todos devolvieron exactamente el mismo texto: **sumar en vez de multiplicar** (3+2+2=7 en lugar de 12), **ignorar la restricción** (18 en lugar de 16), **contar una hoja de más o de menos** (11, 17), **repetir cuando no se podía** (8² en lugar de 8×7), **parejas contadas dos veces** (4×3=12 en lugar de 6), **olvidar la vuelta** (7×6/2=21 en lugar de 42), **elevar al cuadrado** (n²).
+- **Impacto:** el alumno no sabe qué falló. Solo mejora con pistas de nivel general. El feedback no aprovecha que los errores son predecibles y distintos.
+- **Recomendación (sin aplicar):** respuestas detectables → mensajes concretos («Has multiplicado 8×8: ¿puedes repetir un símbolo?», «Tu número cuenta cada pareja dos veces»). Mantener el genérico solo como último recurso.
+
+## B2-03 · Desafío: tras un fallo, «Revisa la idea o prueba otra estrategia» convive con el campo bloqueado y la solución completa — **Media**
+- **Dónde:** Desafío, primera pregunta fallada (Objetivo 1, tipo «Árbol de elecciones»).
+- **Qué vive el alumno:** aparece «Todavía no. Revisa la idea o prueba otra estrategia.» (que invita a reintentar), pero el campo se desactiva (`disabled`), «Prefiero practicar» desaparece y se muestra `(3 × 3) × 2 = 18` con solo «Continuar». No se puede probar otra estrategia.
+- **Evidencia:** [OBS] y [AUT] (la escritura posterior en el campo agotó el tiempo por estar deshabilitado).
+- **Recomendación (sin aplicar):** en Desafío usar un mensaje coherente («No es correcto. Mira cómo se resuelve y lo practicas después») y ofrecer «Practicar este tipo» como siguiente paso.
+
+## B2-04 · «Tabla o árbol» se resuelve con palabras clave, tiene un distractor absurdo y apenas hay contexto — **Alta**
+- **Dónde:** Objetivo 1, tipo «Tabla o árbol» (Aprender, Practicar, Desafío).
+- **Qué vive el alumno:** solo hay dos plantillas: «dos categorías independientes (a y b opciones). ¿Qué herramienta permite ver cada pareja en una casilla?» y «tres decisiones consecutivas (a, b y c opciones), algunas incompatibles. ¿Qué herramienta muestra mejor las ramas?». Las palabras «casilla» y «ramas» dan la respuesta; «Recta numérica» no es una opción verosímil (es de otro espacio). El texto de la lección repite casi literal el enunciado. Es el tercer tipo del objetivo: se consigue «Ya sé hacerlo» sin hacer ningún recuento.
+- **Contexto:** «Minecraft: tres decisiones consecutivas (5, 2 y 2 opciones)» — no dice qué se elige. El mundo es una etiqueta, no una situación.
+- **Evidencia:** [AUT] 8 cargas independientes → solo 2 plantillas × 2 mundos; [OBS] Desafío resuelto con éxito leyendo solo «ramas»/«casilla».
+- **Recomendación (sin aplicar):** casos reales sin palabras clave (p. ej. «Quiero ver todas las parejas camiseta-pantalón» frente a «El tren no llega al camping: ¿cómo organizas lo que sí es posible?»); distractores de verdad (lista, dibujo, suma); pedir además el recuento.
+
+## B2-05 · Mensajes de otro tema en preguntas de conteo (fracciones/decimales, «forma matemática») — **Media**
+- **Dónde:** campo vacío o no interpretable en cualquier pregunta numérica de Conteo; pantalla «¡Actividad terminada!».
+- **Qué vive el alumno:** «Introduce una respuesta válida. Usa una fracción, decimal o entero según se pida.» cuando la respuesta es siempre un entero. El resumen añade «Las respuestas que necesitan corregir la forma matemática solicitada cuentan como intentos…» y «al primer intento válido sin ayuda». En el Objetivo 2 el teclado muestra además `− / . ,` (signo, fracción, punto, coma) en respuestas que son enteros positivos; en los árboles no aparece: es inconsistente.
+- **Evidencia:** [OBS] [AUT].
+- **Recomendación (sin aplicar):** «Escribe un número entero» y ocultar `− / . ,` en respuestas de recuento; resumen más corto y sin vocabulario de evaluación (ver B1-07).
+
+## B2-06 · «Ver un ejemplo resuelto diferente» es casi la misma pregunta; la lección apenas enseña — **Media**
+- **Dónde:** Aprender con Nova, Objetivo 1 tipo «Árbol de elecciones» (y comprobado en los de la sección 2).
+- **Qué vive el alumno:** el ejemplo resuelto repite el mismo enunciado y el mismo mundo (mismos nombres, otro número de opciones) y muestra «(2 × 3) × 2 = 12». La explicación previa son dos frases. El alumno ve el resultado, no un razonamiento (por qué multiplicar y no sumar).
+- **Evidencia:** [OBS]. Hipótesis [SOSP]: ocurre igual en las lecciones de los otros tipos (parcialmente revisado en Obj. 2 por texto).
+- **Recomendación (sin aplicar):** ejemplo con **otra situación** (p. ej. dos tramos de camino) y un paso intermedio que muestre «2 + 2 + 2 ≠ 2 × 3».
+
+## B2-07 · En Practicar, un acierto sin ayuda no cambia el objetivo y nadie lo explica — **Media**
+- **Dónde:** Practicar (Objetivo 1): `1/1 resueltas · 1 al primer intento válido sin ayuda`, seguido de «Sigue practicando los tipos de ejercicios que te faltan»; el objetivo sigue «0/3 Por conseguir».
+- **Qué vive el alumno:** la pantalla celebra un acierto «sin ayuda» y el indicador no se mueve. No se dice que solo el **Desafío** cuenta. La ronda de práctica es de **una sola pregunta** (`1/1`).
+- **Evidencia:** [AUT] [OBS]. Relación con B1-07.
+- **Recomendación (sin aplicar):** una frase explícita («Esto es práctica. Para conseguir el objetivo, haz el Desafío») o permitir que cuente.
+
+## B2-08 · Pista con variable sin definir: «quedan a−1 opciones» — **Media**
+- **Dónde:** Objetivo 2, «Secuencias sin repetición», Practicar, pista 1.
+- **Qué vive el alumno:** el texto «Tras elegir uno, quedan a−1 opciones.» introduce una letra «a» que no aparece en el enunciado (que habla de «8 símbolos»). Un alumno de 13 años puede no saber qué significa.
+- **Evidencia:** [OBS]. Pista 2 repite el texto de la lección.
+- **Recomendación (sin aplicar):** «Si ya has usado 1 de los 8 símbolos, te quedan 7.» con los números del ejercicio.
+
+## B2-09 · Ejercicios de Objetivo 2 sin representación y con contextos poco naturales — **Media**
+- **Dónde:** Objetivo 2, «Secuencias sin repetición» y, en parte, «Parejas únicas»/«Ida y vuelta».
+- **Qué vive el alumno:** «Real Zaragoza: diseñas un identificador de 2 símbolos. Hay 8 símbolos…» (el club no aporta nada), «Hay 7 equipos de un torneo del Real Zaragoza». «Secuencias sin repetición» no ofrece ningún dibujo, solo una fórmula `a × (a−1)` que se cobra al responder. «Parejas únicas» e «Ida y vuelta» llevan una tabla vacía con la diagonal «×»; no se explica qué casilla es «un encuentro».
+- **Evidencia:** [OBS] [AUT] (varias cargas).
+- **Recomendación (sin aplicar):** casos reales («Quieres un PIN de 2 dígitos sin repetir…»), mantener la tabla pero explicando su lectura.
+
+## B2-10 · El menú de clase pide justificar y analizar errores; la app solo pide números — **Media** [OBS]
+- Del menú de Conteo MYP 3, **análisis de un error** (6 equipos, «6×6=36») y **metacognición** (¿tabla o árbol?) quedan reducidos a respuesta numérica o elección múltiple. Solo en «Tabla o árbol» aparece «Explica tu estrategia (opcional)». (Seguimiento en el resto del bloque.)
