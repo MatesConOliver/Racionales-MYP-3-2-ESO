@@ -34,6 +34,10 @@ const cases=[
   [
     "Compatibilidad sin mathData y resto de familias",
     "(()=>{let q=explicitEquiv(2,3,2,true);delete q.mathData;q.signature='old-test';let z=equivData(q);return !!z&&z.top&&z.n===2&&!pedagogyFor(make('add',-1))&&workedHTML(make('add',-1)).includes('<p>')})()"
+  ],
+  [
+    "Revisión visual: feedback antes del dibujo y solución sin penalización visual",
+    "(()=>{state=fresh();state.onboard=true;teaching('equiv');let l=state.lessons.equiv;l.item=item(explicitEquiv(3,5,4,true));l.example=explicitEquiv(2,3,2,true);render();current().draft='18';check();if(!app.innerHTML.includes('Todavía no es correcto.'))throw Error('feedback');for(let i=0;i<3;i++)giveHint();let h=app.innerHTML,idx=h.indexOf('feedback i2b-study'),pic=h.indexOf('i2b-picture',idx);return idx>=0&&pic>idx&&h.includes('data-act=\"learnretry\"')&&h.includes('class=\"i2b-more\"')&&validState(state)})()"
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
