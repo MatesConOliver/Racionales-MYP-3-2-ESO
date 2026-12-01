@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **objetivos 1-3 auditados (B4-01…B4-18); cerrado con cobertura razonable** · 5 (Espacio 4 «Todo cambia») **cerrado con cobertura razonable (B5-01…B5-11): objetivo 1 en profundidad, objetivos 2-4 en auditoría abreviada**.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **objetivos 1-3 auditados (B4-01…B4-18); cerrado con cobertura razonable** · 5 (Espacio 4 «Todo cambia») **cerrado con cobertura razonable (B5-01…B5-11): objetivo 1 en profundidad, objetivos 2-4 en auditoría abreviada (completada)** · 6-7 (Espacios 5-6) **auditoría abreviada estática + muestra (B6-01…B6-05, B7-01…B7-05)**.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -198,7 +198,7 @@
 
 # BLOQUE 5 — Todo cambia (Espacio 4) · cerrado (obj. 1 profundo; 2-4 abreviado)
 **Entorno:** Codespaces, Playwright + Chromium, `file://`, iPad 820×1180 táctil emulado, español, Videojuegos + Deportes, `localStorage` limpio por prueba. Respuestas correctas calculadas por el auditor desde el enunciado visible (`b5_common.py`: `opers`, `probar`); código abierto **después** y solo para causas (`opQ`, `feedback`, `signed`). Referencias: MathBits «Sumas y restas de números racionales» y adecuación A2-A3-A4 (consultadas con `pymupdf`, sin `pdftotext`).
-**Espacio 4 (4 objetivos, 11 tipos):** 1 Comprendo los signos (`signadd`, `signsub`) · 2 Sumo y resto fracciones y decimales (`add`, `sub`, `decadd`) · 3 Quito paréntesis y elijo estrategias (`brackets`, `strategy`, `erroradd`; exploración «Deshacer un cambio») · 4 Resuelvo problemas de cambios (3 tipos). **Solo el objetivo 1 está auditado.** Los objetivos 2-4 solo se han listado (pantalla y nº de tipos/exploraciones).
+**Espacio 4 (4 objetivos, 11 tipos):** 1 Comprendo los signos (`signadd`, `signsub`) · 2 Sumo y resto fracciones y decimales (`add`, `sub`, `decadd`) · 3 Quito paréntesis y elijo estrategias (`brackets`, `strategy`, `erroradd`; exploración «Deshacer un cambio») · 4 Resuelvo problemas de cambios (3 tipos). Objetivo 1 auditado en profundidad; objetivos 2-4 en auditoría abreviada (ver más abajo).
 
 | Obj / elemento | Modos | iPad | Móvil | PC | Inglés | Estado | Hallazgos | Script |
 |---|---|---|---|---|---|---|---|---|
@@ -215,8 +215,8 @@
 - Solo iPad/español; 2 cargas por tipo para los errores (8 para el enunciado). No se probó el error en la pregunta final de Aprender (solo se leyó), el fallo deliberado del Desafío, «Prefiero practicar», «Nueva ronda» ni el progreso persistente. Sin teclado iOS, lector de pantalla, móvil/PC/inglés. La distribución del banco proviene de una réplica del generador (leído en el código), no de un muestreo masivo en la app.
 
 ## Pendiente del Bloque 5
-- **Objetivo 2 (siguiente):** `add`, `sub`, `decadd`; regresión prioritaria «Repasar fracciones equivalentes» (respuesta parcial → explorador → volver; efecto sobre el reconocimiento del dominio); errores de fracciones y decimales; representaciones.
-- **Objetivo 3:** `brackets`, `strategy`, `erroradd` y la exploración «Deshacer un cambio». **Objetivo 4:** `balance`, `missing`, `estimate` (contextos, estimación, plantillas por palabras clave).
+- **(Resuelto; histórico) Objetivo 2:** `add`, `sub`, `decadd`; regresión prioritaria «Repasar fracciones equivalentes» (respuesta parcial → explorador → volver; efecto sobre el reconocimiento del dominio); errores de fracciones y decimales; representaciones.
+- **(Resuelto; histórico) Objetivo 3:** `brackets`, `strategy`, `erroradd` y la exploración «Deshacer un cambio». **Objetivo 4:** `balance`, `missing`, `estimate` (contextos, estimación, plantillas por palabras clave).
 - Pendiente heredado: Desafíos 1-3 de espacios anteriores, móvil/PC/inglés.
 
 ## Objetivos 2-4 (auditoría abreviada)
@@ -229,5 +229,15 @@
 | Exploración «Deshacer un cambio» | solo código (`exploreItems(13)`) | – | Inspección; no ejecutada en pantalla | B5-11 | – |
 | Desafíos 2-4, móvil, PC, inglés, teclado iOS | – | – | **No probado** | – | – |
 
+# BLOQUES 6-7 — «Multiplica y transforma» y «El poder de los números» (abreviada)
+**Entorno:** iPad 820×1180, es-ES, `file://`. Predomina inspección de código.
+| Elemento | Método | Estado | Hallazgos |
+|---|---|---|---|
+| 24 generadores (obj. 15-20), validador `assess`/`parseNum` | [COD] lectura | Cubierto | B6-01…B6-04, B7-01…B7-04 |
+| Muestra 300 generaciones por familia en la página | [INT] `scripts/b67_muestra.py` | 0 excepciones; frecuencia de base 1 | B7-01 |
+| Exploraciones 16 (inversos) y 20 (potencias) | [COD] | No ejecutadas en pantalla | B6-05, B7-05 |
+| Cobertura MathBits/currículo, adelantos 3.º ESO | [COD] | Sin adelantos; carencias anotadas | B6-01, B7-04 |
+| Desafíos, Aprender, respuestas incorrectas, móvil/PC/inglés | – | **Pendiente** | – |
+
 # Punto exacto desde el que continuar
-**Espacio 5** (Home → `Entrar` nº 4; aún no iniciado). Bloque 5 cerrado con cobertura razonable (B5-01…B5-11). Pendientes heredados: Desafíos de objetivos 2-4 del Espacio 4, ejecutar «Deshacer un cambio», errores en `erroradd`/`estimate`, móvil/PC/inglés.
+Auditoría de contenidos matemáticos cerrada (Bloques 1-7). Pendientes heredados: Desafíos de espacios 2-7, ejecutar exploraciones 13/16/20, respuestas incorrectas en `erroradd`/`estimate`/familias 6-7, móvil/PC/inglés/teclado iOS, traducciones, progreso y accesibilidad general.

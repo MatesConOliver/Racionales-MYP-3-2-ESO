@@ -867,7 +867,7 @@ Metodología: recorrido representativo en iPad/español (Aprender + 3 cargas de 
 ## B5-09 · «Repasar fracciones equivalentes»: conserva el estado, pero el explorador está desconectado del ejercicio y solo aparece tras una pista o un intento — **Media** [INT] [COD]
 - **Regresión ejecutada (iPad):** `add` en Practicar con 1 intento fallido, 1 pista y respuesta parcial «7/» sin comprobar → botón «Repasar fracciones equivalentes» → explorador (×2…×6, ÷2…÷6, «Practicar amplificación/simplificación») → «Volver» → **se conservan** enunciado, datos, respuesta parcial (`draft`), pista, intento y estado (`attempts=1, hints=1, checked=false`). Verificado en pantalla y en `localStorage`. La navegación usa `state.eqBack`. El clic en «×2» del script no se resolvió (el nombre accesible es «× 2»); la manipulación se revisó en el código: `eqmultiply/eqdivide` solo modifican `labData()`, no `state.work` ni los registros.
 - **Reconocimiento del dominio:** por código, el botón solo se muestra si `guided && (learn || x.hints || x.attempts)`, es decir, cuando el alumno ya ha recibido ayuda o fallado; el explorador no escribe en `record`/`practiced`. Consultarlo no añade ni resta dominio por sí mismo (compatible con las reglas del proyecto), pero tampoco queda registrado.
-- Defectos: (1) el explorador arranca con una fracción de ejemplo (4/6), **no con las fracciones del ejercicio**; el alumno debe trasladar a mano el vínculo con el denominador común. (2) Cabecera «ESPACIO 2 · Una cantidad, muchas formas» sin indicar que se vuelve al Espacio 4; el botón es «Volver» a secas. (3) No aparece al primer vistazo ni en el Desafío sin asistencia.
+- Defectos: (1) el explorador arranca con una fracción de ejemplo (4/6), **no con las fracciones del ejercicio**: válido como recurso independiente, pero no ofrece ayuda específica con los operandos. (2) Cabecera «ESPACIO 2 · Una cantidad, muchas formas» sin indicar que se vuelve al Espacio 4; el botón es «Volver» a secas. (3) No aparece al primer vistazo ni en el Desafío sin asistencia. **Matiz (profesor):** que el explorador use un ejemplo independiente no es en sí un defecto (es un recurso formativo autónomo); el defecto es solo la falta de ayuda específica con los operandos del ejercicio cuando se accede desde él, y la rotulación del retorno.
 - **Implementación:** abrirlo precargado con las dos fracciones y mostrar la pareja equivalente con denominador común; rotular el retorno («Volver al ejercicio»).
 
 ## B5-10 · Objetivo 3: cada tipo entrena un único patrón y `erroradd` tiene distractores absurdos — **Media** [OBS] [COD]
@@ -877,7 +877,7 @@ Metodología: recorrido representativo en iPad/español (Aprender + 3 cargas de 
 - `estimate`: Sí/No (50 %); sumandos siempre del mismo tipo (ambos >1/2 o ambos <1/2) y con denominadores fijos 8 y 9; sin negativos, sin restas, sin casos frontera ni justificación escrita; la ayuda («compara con 1/2») basta para resolverlo mecánicamente. La solución explica bien el razonamiento (positivo).
 - **Implementación:** más estructuras de paréntesis; análisis de errores con varios errores plausibles de la lista de la tarea y corrección pedida; estimación con casos que exijan 0, 1/2 y 1 y con restas.
 
-## B5-11 · «Deshacer un cambio»: matemáticamente correcta pero estrecha y sin representación — **Baja/Media** [COD] (inspección; no ejecutada) (ver B4-15)
+## B5-11 · «Deshacer un cambio»: matemáticamente correcta pero estrecha y sin representación — **Media** [COD] (inspección; no ejecutada) (ver B4-15)
 - `exploreItems(13)`: posición inicial `a` (2..9 mitades, positiva), cambio `b` negativo; pregunta 2 reutiliza `a`, `b` y `r` («Deshaz el cambio b desde r») → la relación inversa es coherente: `r − (b) = a`; pregunta 3: regla «a − (−b) = a + b» (opción correcta «Sumar su opuesto»). Positivo: reutiliza los datos de la pregunta anterior y enlaza con «deshacer = restar».
 - Limitaciones: solo cambios negativos, posiciones positivas, sin cero ni recta pese a hablar de «posición» (B4-15). La pregunta 3 enuncia la regla sin que el alumno contraste casos con cambio positivo; distractor «Cambiar el signo del primer número». «a − (−b)» se entiende como «deshacer una disminución», pero el ejemplo no dice «deshacer resta del opuesto del cambio».
 
@@ -892,3 +892,54 @@ Metodología: recorrido representativo en iPad/español (Aprender + 3 cargas de 
 ## Cierre del Bloque 5
 La app trata bien el cálculo simbólico de fracciones/decimales y conecta la suma con las equivalencias, pero la parte «Todo cambia» (cantidad inicial/cambio/final, interpretación y elección de operación) está **casi ausente**: solo disminuciones sobre cantidades positivas (B5-07), sin rectas (B4-15), con errores limitados y feedback genérico (B5-03, B2-02). **Prioridades de implementación:** (1) B5-07 + B5-01 con un motor común de recta/barras (B4-15), (2) B5-10 análisis de errores con feedback específico, (3) B5-09 explorador precargado.
 Pendiente (no probado): Desafíos 2-4, estimación y `erroradd` con respuesta incorrecta en la app, «Explorar: Deshacer un cambio» en pantalla, móvil/PC/inglés/teclado iOS.
+
+
+# BLOQUE 6 y 7 — «Multiplica y transforma» / «El poder de los números» (auditoría abreviada, principalmente estática)
+**Método:** [COD] lectura de los 24 generadores (`def(...)`, `exploreItems(16|20)`, `assess`, `parseNum`) + [INT] muestra de 300 generaciones por familia en la página (iPad 820×1180, es-ES; `scripts/b67_muestra.py`): 0 excepciones, 0 respuestas no finitas. Transversales ya conocidos (feedback genérico B2-02, sin representación B3-06/B4-15, pistas que dan el algoritmo B4-17, bancos pequeños B3-22) **no se repiten**. No se ejecutaron Desafíos, Aprender en pantalla ni respuestas incorrectas.
+**Adecuación curricular:** sin adelantos de 3.º ESO (no hay exponentes negativos, notación científica, raíces no cuadradas ni raíces de negativos). Los validadores aceptan equivalentes (3/6, 0,5) sin exigir irreducible: correcto. Carencia de cobertura frente a MathBits: decimales y mixtos en × y ÷, simplificación cruzada, expresiones largas, estimación de raíces no exactas, potencias de 10.
+
+## B6-01 · × y ÷ solo con fracciones puras y sin trabajar lo que la lección promete — **Media** [COD] [INT]
+- `multiply`/`divide` = `opQ(w,'×'|'÷')` sin `dec`: solo fracciones «signed» (a veces enteros por reducción); sin decimales, números mixtos, factor entero explícito, ni más de dos factores. La microlección dice «simplifica antes o después» pero no hay ejercicio ni feedback sobre simplificación cruzada. Paso mostrado `a₀ × b₀ / (a₁ × b₁)` se lee ambiguo (sin paréntesis de fracción) y con enteros sale `2 × 3 / (1 × 1)`.
+- Por qué ÷ = × inverso no se justifica con el cuadro de `divcontext` (ver B6-03).
+
+## B6-02 · Se acierta sin comprender: `effect`, `signmul`, `model`, `divzero`, `diverror` — **Alta** [COD] [INT] (ver B2-04, B3-12)
+- `effect`: la pregunta pide solo calcular `a × 1/k`; nunca se pide decidir «¿mayor o menor?», ni se usa factor >1, no unitario o negativo, pese a `reason:true`. Es una multiplicación más.
+- `signmul`: «Cero» nunca es correcta (50 % de azar con el resto); solo dos signos, sin regla para ≥3 factores.
+- `model`: elección entre Multiplicación/División/«Suma» (Suma nunca correcta); se resuelve por palabra clave («cuántas veces cabe» ⇒ ÷, «necesitas … de esa cantidad» ⇒ ×); no se calcula ni hay resta.
+- `divzero`: una sola opción con texto («No está definido») frente a «0» y n; no se trabaja 0 ÷ n = 0 ni 0 ÷ 0.
+- `diverror`: siempre las mismas tres opciones; la correcta es la única con «inverso del divisor» (atajo textual) y no se corrige un cálculo erróneo concreto.
+
+## B6-03 · `divcontext`: la respuesta siempre es el numerador — **Media** [COD]
+- Dividendo `n/d`, divisor `1/d` (mismo d): resultado = n (3..9). Nunca divisor no unitario, resto ni reparto («cuánto toca a cada uno»). El atajo «cuenta las partes» evita comprender por qué ÷ 1/d = × d.
+
+## B6-04 · Jerarquía y «fracción de»: plantillas fijas y paréntesis que anulan la prueba de prioridad — **Media** [COD]
+- `mixed`: solo 3 plantillas; en `a + (b) × (c)` los paréntesis redundantes rodean cada factor y no se ve cuándo sobra o falta uno; sin empate × ÷ (izquierda a derecha, que la lección sí enuncia), sin decimales ni anidados. La plantilla 3 mezcla `(b)²` que adelanta potencias (aún no enseñadas, Bloque 7), aceptable pero conviene avisar.
+- `fractionof`/`remain`: solo fracciones unitarias 1/2..1/5; `fractionof` nunca «fracción de una cantidad concreta» (la lección lo promete); `remain` es correcto matemáticamente (`(1−a)(1−b)`) pero el alumno nunca elige entre sumar y multiplicar fracciones (error típico sumar a+b).
+
+## B6-05 · Exploración del espacio: solo «inversos»; nada para multiplicación, división ni jerarquía — **Media** [COD] (no ejecutada en pantalla)
+- Única `exploreItems(16)`: inverso de 1/k, inverso del entero b, regla «0<a<1 ⇒ inverso >1». Coherente matemáticamente. Carencias: solo positivos; no hay a>1 ⇒ inverso <1, 1 y −1 (autoinversos), ni se contrasta con el opuesto; sin recta/área. `inverse` en Practicar sí usa negativos.
+
+## B7-01 · Base 1 convierte varios ejercicios en ambiguos o triviales — **Alta** [COD] [INT]
+- `lawQ` usa `a=F(ri(1,4),ri(2,5))` y `b=F(ri(2,5),ri(2,5))`: sale 1 con alta frecuencia. Muestra (300 generaciones, textos con «(1)»): `samebase` 23 %, `samebasediv` 16 %, `powerpower` 23 %, `sameexp` 44 %, `sameexpdiv` 36 %, `power` 19 %, `zero` 4 %. Ejemplo real: «Expresa (1)^2 ÷ (1)^2 como una potencia de base 1. Escribe solo el exponente»: **cualquier** exponente es correcto matemáticamente, pero el validador (`eq` con la respuesta fija) solo admite uno ⇒ puede marcar mal una respuesta correcta. En `sameexp*` base 1 elimina el cálculo. Solución sencilla de implementar: excluir base 1 (y 0).
+
+## B7-02 · Potencias: exponentes 2-4, `zero` siempre «1», sin los casos que causan error — **Media** [COD]
+- `power`/`powerneg`: n 2..4, sin exponente 1 ni mayor; `powerneg` siempre usa el paréntesis explícito: no aparece la forma ambigua `−2²` frente a `(−2)²` (solo `−(2)^2`). `zero`: siempre se teclea 1; sin `−a⁰` ni `0⁰`. Positivo: `powerneg` distingue base dentro/fuera con explicación.
+
+## B7-03 · Propiedades: se responde exponente/base sin operar y el error detectado es único — **Media** [COD]
+- `samebase`, `samebasediv`, `powerpower` piden solo el exponente: no se comprueba con el valor numérico ni se contrastan reglas (suma vs. producto de exponentes) salvo `powererror`, que usa siempre base 2, `n+m` vs `n·m`, con distractor absurdo («Multiplicar las bases») y respuesta con texto único. No hay propiedades con bases negativas ni potencia de un cociente.
+
+## B7-04 · Raíces: solo cuadrados exactos de fracciones; sin estimación ni cuadrados enteros — **Media** [COD]
+- `root`: `√(a²)` con a=p/q (p≤7,q≤8; a puede ser 1 o entero), contexto del lado de un cuadrado; sin raíces no exactas (aproximar entre dos enteros es contenido de 2.º ESO), sin enteros 49, 144, ni comprobación por cuadrado. `rootmeaning`: la correcta es la única que no tiene «−» ni «±»; atajo posicional. Positivo: enseña explícitamente la raíz principal (no ±).
+
+## B7-05 · Exploración «Potencias que crecen o disminuyen»: solo base <1 — **Media** [COD]
+- `exploreItems(20)`: factor 1/k (k 2..4), a² y a³ correctos, regla «disminuye». El título promete «crecen», pero no hay base >1 (sí en `pattern` de Practicar). Pregunta 3 es de 3 opciones y se acierta sin recorrer el patrón. Está asociada al objetivo 3 (patrones/raíces), aunque trata del 1.º.
+- Sin exploración para propiedades (obj. 2) ni raíces.
+
+## Positivos Bloques 6-7 — conservar
+- Contextos de escala (`effect`, `pattern`, `root`) y de medida (`divcontext`) con `scene(w)`; `remain` con cambio de referencia («lo que queda»); `diverror` conceptual sobre inversión del divisor; `divzero` explícito; validación flexible por valor; solución de `powerneg` y `rootmeaning` (raíz principal); sin adelantos de 3.º ESO; 0 errores/respuestas no finitas en 7 200 generaciones.
+
+## Pendiente (no probado)
+Desafíos, Aprender y ejemplos en pantalla de ambos espacios; ejecución de las exploraciones 16 y 20; respuestas incorrectas; móvil/PC/inglés; frecuencia exacta de base 1 con la regex afinada (la medición cuenta «(1)» literal).
+
+## Prioridades de implementación (B6-B7)
+1) B7-01 (excluir base 1/ambigüedad). 2) B6-02 (efecto/modelo/signo: pedir decisión y justificar). 3) B6-01/B6-03 (variedad: decimales, divisores no unitarios). 4) Exploraciones B6-05, B7-05. 5) Raíces/estimación B7-04.
