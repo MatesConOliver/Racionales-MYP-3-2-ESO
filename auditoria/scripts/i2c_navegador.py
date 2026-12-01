@@ -87,6 +87,8 @@ def run(page, device):
 
     # Native controls and an alternative to painting cells.
     page.evaluate("start(5,'practice','uparea')")
+    expect(page.locator(".question")).to_contain_text("Una figura representa")
+    expect(page.locator(".drawbox")).to_contain_text("Selecciona las casillas necesarias para representar la unidad")
     cell = page.get_by_role("button",name="Casilla 1",exact=True)
     cell.focus()
     page.keyboard.press("Space")
@@ -123,6 +125,7 @@ def run(page, device):
     expect(page.locator(".i2c-scroll-note")).to_contain_text("desplázalo")
     expect(page.locator(".tree-scroll")).to_have_attribute("tabindex","0")
     assert page.evaluate("document.body.classList.contains('large')")
+    assert page.evaluate("""() => {let t=document.querySelector('.tree-scroll');return t.scrollHeight<=t.clientHeight+2}"""), "El árbol queda recortado verticalmente"
     capture(page, device, "04_arbol_letra_grande")
     print(f"PASS {device}: teclado, foco, avisos, recta, piezas, entradas, letra grande", flush=True)
 
