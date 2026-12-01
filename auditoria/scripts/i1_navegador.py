@@ -42,6 +42,7 @@ def reset(page, decision):
 
 
 def preferences(page):
+    act(page, "favorites")  # I2a: explicit personalisation mode.
     page.locator('[data-act="toggleworld"][data-i="5"]').click()
     act(page, "finishworld")
     page.evaluate("start(5,'practice','uparea')")
