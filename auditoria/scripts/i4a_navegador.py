@@ -106,6 +106,9 @@ def run(page, device):
     assert page.locator('.paintcell[aria-pressed="true"]').count() == 6
     assert page.locator(".paintcell").evaluate_all(
         "els=>els.every(e=>e.getBoundingClientRect().width>=44 && e.getBoundingClientRect().height>=44)")
+    assert page.locator(".i4a-build .paintcell").evaluate_all("els=>els.every(e=>Math.abs(e.getBoundingClientRect().height-44)<1)")
+    expect(page.locator(".i4a-build")).to_contain_text("Tu barra")
+    assert page.locator(".i4a-build .paintcell.painted").first.evaluate("e=>getComputedStyle(e).color") == "rgb(48, 35, 76)"
     capture(page, device, "04_construccion")
     snapshot = page.evaluate("JSON.stringify(current())")
     tap(page, "lang")
@@ -146,10 +149,13 @@ def run(page, device):
     page.evaluate("go('objective',6)")
     tap(page, "eqguided")
     expect(page.locator("#i4a-step")).to_have_text("Predice")
+    expect(page.locator('[data-act="family"]')).to_have_count(0)
     expect(page.locator('[data-act="i4a-mul"]')).to_have_count(0)
     tap(page, "i4a-pred", 0)
     tap(page, "i4a-predcheck")
+    expect(page.locator(".equiv-picture svg")).to_have_count(2)
     tap(page, "i4a-mul", 2)
+    expect(button(page, "i4a-mul", 2)).to_have_attribute("aria-pressed", "true")
     expect(page.locator("#i4a-status")).to_contain_text("Compara con tu predicción")
     capture(page, device, "06_comprueba")
     tap(page, "i4a-mulnext")
@@ -158,6 +164,7 @@ def run(page, device):
     assert page.evaluate("i4aInvestData().n===2 && i4aInvestData().d===3")
     capture(page, device, "07_simplifica")
     tap(page, "i4a-divnext")
+    expect(page.locator(".equiv-invariant")).to_have_count(0)
     tap(page, "i4a-rule", 0)
     tap(page, "i4a-rulecheck")
     expect(page.locator("#i4a-status")).to_contain_text("compara qué cambia")
@@ -176,6 +183,8 @@ def run(page, device):
     tap(page, "i4a-appcheck")
     expect(page.locator("#i4a-step")).to_have_text("Investigación completada")
     assert page.evaluate("i4aInvestData().step===5 && record('equiv').auto.length===2 && validState(state)")
+    expect(page.locator('[data-act="family"]')).to_have_count(0)
+    expect(page.locator('[data-act="start"][data-mode="practice"]')).to_have_count(1)
     capture(page, device, "08_cierre")
 
     # Independent free explorer with negative, improper and whole references.
@@ -189,6 +198,7 @@ def run(page, device):
     page.locator("#i4a-reference").select_option("6")
     tap(page, "eqmultiply", 2)
     assert page.evaluate("labData().n===10 && labData().d===6")
+    assert page.locator(".equiv-picture .i4a-whole-mark").all_text_contents() == ["0","1","2","0","1","2"]
     capture(page, device, "10_explorador_impropias")
     tap(page, "i4a-mode", 1)
     assert page.evaluate("JSON.stringify(i4aInvestData())") == snapshot
