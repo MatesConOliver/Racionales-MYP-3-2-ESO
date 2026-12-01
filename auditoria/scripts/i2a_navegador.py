@@ -70,10 +70,10 @@ def run(page, device):
     }""")
     tap(page, "space", 1)
     tap(page, "objective", 6)
-    assert page.evaluate("!mastered(6) && goalDetails(6).remaining===1")
-    expect(page.locator(".i2-goal")).to_contain_text("Te falta 1 acierto nuevo")
+    assert page.evaluate("!mastered(6) && goalDetails(6).remaining===2")
+    expect(page.locator(".i2-goal")).to_contain_text("Te faltan 2 aciertos nuevos")
     expect(page.locator(".i2-goal")).to_contain_text("Simplificar fracciones")
-    expect(page.locator(".i2-goal [role=progressbar]")).to_have_attribute("aria-valuenow", "2")
+    expect(page.locator(".i2-goal [role=progressbar]")).to_have_attribute("aria-valuenow", "1")
     expect(page.locator(".i2-goal [role=progressbar]")).to_have_attribute("aria-valuemax", "3")
     capture(page, device, "04_objetivo")
 
