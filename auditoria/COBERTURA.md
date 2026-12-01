@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **objetivos 1-3 auditados (B4-01…B4-18); cerrado con cobertura razonable** · 5 (Espacio 4 «Todo cambia») **cerrado con cobertura razonable (B5-01…B5-11): objetivo 1 en profundidad, objetivos 2-4 en auditoría abreviada (completada)** · 6-7 (Espacios 5-6) **auditoría abreviada estática + muestra (B6-01…B6-05, B7-01…B7-05)**.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **objetivos 1-3 auditados (B4-01…B4-18); cerrado con cobertura razonable** · 5 (Espacio 4 «Todo cambia») **cerrado con cobertura razonable (B5-01…B5-11): objetivo 1 en profundidad, objetivos 2-4 en auditoría abreviada (completada)** · 6-7 (Espacios 5-6) **auditoría abreviada estática + muestra (B6-01…B6-05, B7-01…B7-05)** · 8 (progreso, continuidad y recompensas) **revisión estática + pruebas de lógica; interacción pendiente**. · 8–9 código/pruebas de lógica (sin navegador); 10 síntesis y plan completados.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -239,5 +239,53 @@
 | Cobertura MathBits/currículo, adelantos 3.º ESO | [COD] | Sin adelantos; carencias anotadas | B6-01, B7-04 |
 | Desafíos, Aprender, respuestas incorrectas, móvil/PC/inglés | – | **Pendiente** | – |
 
-# Punto exacto desde el que continuar
+# Cierre histórico de los Bloques 6-7
 Auditoría de contenidos matemáticos cerrada (Bloques 1-7). Pendientes heredados: Desafíos de espacios 2-7, ejecutar exploraciones 13/16/20, respuestas incorrectas en `erroradd`/`estimate`/familias 6-7, móvil/PC/inglés/teclado iOS, traducciones, progreso y accesibilidad general.
+
+
+# BLOQUE 8 — Progreso, continuidad, repasos y recompensas
+**Entorno:** ChatGPT, Node.js 22, ejecución del JS original con DOM mínimo y almacenamiento simulados; perfiles ficticios; sin conexión externa. Chromium/Playwright disponible pero navegación bloqueada (`ERR_BLOCKED_BY_ADMINISTRATOR`), tanto `file://` como origen sintético. Ninguna prueba B8 se presenta como interacción real de alumno. El HTML coincide exactamente con el hash auditado. Script reproducible: `node scripts/b8_estado.js racionalesMYP3.html`; resultados `resultados_b8.json`; segunda ejecución con la v1.6, `resultados_comparacion_v16.json`.
+
+| Elemento | Método | Resultado / estado | Hallazgo |
+|---|---|---|---|
+| Estructura del guardado e importación | `validState`, `fresh`, `progress`, `pkm` con estados sintéticos | Dos estados inválidos aceptados y error posterior; no probado selector de archivos real | B8-01 |
+| Actividades simultáneas y novedad | `start`, `check`, `go`, `evidence`, `item` | Mismo árbol generado y resuelto antes en práctica; luego contado como nuevo en desafío | B8-02 |
+| Desafío global | `startGlobal`, `summary`, `evidence` con 18 ítems simulados como vistos y correctos | 18 ítems; logro global sí; 0 evidencias nuevas. Decisión pedagógica pendiente | B8-03 |
+| Revisión de errores | `evidence` con nuevo acierto en `auto` tras error previo | Error eliminado y `reviewed` registrado; coherencia textual | B8-04 |
+| Arranque con guardado corrupto | Reejecución del JS con almacenamiento simulado | Clave ilegible sobrescrita; aviso vacío | B8-05 |
+| Dominio y asistencia | `evidence`, `mastered` | Asistencia registra práctica, no dominio; error posterior no quita dominio | positivo |
+| Repaso espaciado | `dueSkills`, `startSpaced`, `evidence`, `go` | No debido el mismo día, debido tras >24h simuladas; `first` se conserva, sesión retomable | positivo; ciclo real pendiente |
+| Recomendaciones de Nova, indicadores, logros | Lectura `home`, `studied`, `mastered`, `consolidated`, `achievements` | Inspección suficiente para diseño; B2 aporta evidencias reales previas | B1-07, B2-07, B2-19 |
+| PKM | Comparación literal de las tres funciones con `racionales.html`; generación ficticia | Exactitud del generador confirmada respecto de esa referencia; determinismo y diferenciación; sin IDs reales ni canje | positivo |
+| Potencias, base negativa con exponente par | `make('sameexp')`, `assess` | Rechaza base negativa equivalente | ampliación B7-01 |
+| Temas, actividad pendiente sin empezar | `start`, cambio de prefs, reanudar; comparación v1.5/v1.6 | v1.5 conserva Anime; v1.6 cambia a Deportes | anticipación B9 |
+
+**Pendiente para después de implementar:** recorridos de exportar/importar/cancelar/reiniciar, restauración tras recarga real, recuperación de guardado corrupto, cuota/escritura fallida, repaso completo (éxito/error, fechas, posponer y retomar), recompensas/PKM sin canje real, teclado y dispositivos físicos. No se han revisado exhaustivamente traducciones, representaciones, contextos ni accesibilidad en esta pasada. No repetir todos los desafíos de los bloques 1-7 antes de modificar los contenidos: concentrar pruebas de aceptación y regresión en la nueva versión.
+
+# Continuación histórica tras B8
+**Bloque 9:** auditoría abreviada de contextos, preferencias temáticas (reaprovechar v1.6), traducciones ES/EN y accesibilidad/coherencia. No iniciar una auditoría individual de cada pregunta. Después, Bloque 10: síntesis de causas comunes, priorización y plan de implementación. HTML auditado intacto; no se ha hecho commit ni push desde ChatGPT. Los documentos se entregan para incorporar al repositorio.
+
+
+# BLOQUE 9 — Contextos, traducciones y accesibilidad
+**Entorno:** Node.js v22, DOM/almacenamiento simulados, sin red ni navegación real. Se ejecuta JS original, no réplica de generadores. Base v1.5 con el hash auditado; v1.6 comparación puntual.
+
+| Elemento | Método | Estado / resultado | ID |
+|---|---|---|---|
+| Sesión temática pendiente Anime→Deportes | `start`, `go`, cambio de preferencias en perfil ficticio | v1.5 conserva 5, v1.6 adapta a 7; otros modos y empezadas pendientes | B9-01 |
+| Novedad independiente de contexto | `make`, `coreSig`, `item`, `evidence` con aleatoriedad controlada | Fortnite/Panem, misma ruta, 2 evidencias incorrectamente distintas en ambas versiones | B9-02 |
+| Espacios internos en números | `parseNum`, `assess` con pregunta sintética | reproduce 1 3/5→13/5 y 1 2→12 | B9-03 |
+| Alternativa de recta | HTML de `visual()` para dos marcadores dentro del rango | SVG distinto con mismo aria-label | B9-04; sin lector real |
+| Ajustes visuales | estado serializable y clave separada | preferencia no incluida en JSON de progreso; importación real pendiente | B9-05 |
+| Redacción | muestra de texto generado y lección/código | ejemplos concretos; revisión completa pendiente | B9-06 |
+| Familias × mundos | 67×13, un caso por configuración, preguntas nuevas y directas | 871; 0 incompatibles, 0 campos principales sin par ES/EN; 34 familias temáticas | positivo; no exhaustivo |
+| Opciones, referencias de imágenes | estructura `choices`, `correct`, `ART`, `artKeys` | sin duplicados/correspondencia de clave incorrecta ni cruce de mundo en muestra; no inspección visual ni web | positivo estructural |
+| Idioma y borrador | cambio de idioma y render simulado, ítem con borrador/intento/pista | mismo ítem y estado | positivo |
+| Accesibilidad y offline | lectura de marcado/CSS y contraste con hallazgos previos | parcial; sin teclado/lector/dispositivos físicos ni carga offline real | B1-02/09/12, B9-04 |
+
+Reproducir: `node scripts/b9_contextos.js racionalesMYP3.html`. Los JSON recogen resultados, no asserts de éxito de una versión corregida. El muestreo no prueba corrección de todos los generadores; las etiquetas de tema no garantizan por sí solas que el contexto sea semánticamente adecuado.
+
+# BLOQUE 10 — Síntesis y propuesta de implementación
+Cerrado: `PLAN_IMPLEMENTACION.md`, `MATRIZ_PLAN.csv` y `PROMPT_CODEX_I1.md`. Se conserva historial B1–B9, 107 IDs. Cobertura de 21 objetivos por inspección y/o interacción de distinto alcance; no se han resuelto ni probado todos los ejercicios de la app. No hay nuevas pruebas B10.
+
+# Continuación actual
+Tras aprobación docente: I1 en rama nueva, guardado/identidad/parser/potencias/preferencias; pruebas de regresión dirigidas. Las pruebas pendientes en los bloques históricos se mantienen, se priorizarán en los paquetes de implementación correspondientes y la validación final I7. No repetir todos los Desafíos de la versión antigua. HTML base intacto.
