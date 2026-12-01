@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **en curso: objetivos 1 y 2 auditados**, objetivos 3-4 pendientes · 4+ pendientes.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **en curso: objetivos 1, 2 y 3 auditados**, objetivo 4 pendiente · 4+ pendientes.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -94,10 +94,19 @@
 | 2 Practicar «Significados» | 8 cargas, opciones, pistas, solución | ✓ | – | – | – | Cubierto | B3-06, B3-08, B3-09 | b3_o2_banco.py, b3_o2_tipo0.py, b3_o2_tipo0b.py, b3_o2_pistas.py |
 | 2 Practicar «Parte de una unidad» | 8 cargas, 5 errores plausibles + texto, pistas, solución | ✓ | – | – | – | Cubierto | B3-06, B3-09, B3-10 | b3_o2_banco.py, b3_o2_errores.py, b3_o2_pistas.py |
 | 2 Practicar «La unidad de referencia» | 8 cargas, 4 errores, equivalente 12/3, pistas, solución | ✓ | – | – | – | Cubierto | B3-07, B3-09, B3-11 | b3_o2_banco.py, b3_o2_errores.py, b3_o2_pistas.py |
-| 2 Desafío | – | – | – | – | – | **No probado** | – | – |
-| 2 Referencia «Significado fracción.pdf» | 5 páginas renderizadas y vistas | – | – | – | – | Cubierto (visual, sin OCR) | B3-06 | render_pdf_paginas.py |
+| 2 Desafío | **no ejecutado**: solo se conoce que son 3 preguntas (una por tipo) por la pantalla y el código | – | – | – | – | **No probado por interacción** (solo código) | – | – |
+| Referencia «Significado fracción.pdf» | Obj. 1: **no consultado visualmente** (solo texto extraído, sin contenido). Obj. 2: 5 páginas renderizadas a 70 dpi y vistas | – | – | – | – | Cubierto visualmente desde el obj. 2 (sin OCR) | B3-06 | render_pdf_paginas.py |
 | 2 Causas en código | `def('meaning')`, `partQ`, `facts`, `def('wholecheck')` | – | – | – | – | Cubierto en lo necesario | B3-07…B3-11 | – |
-| 3, 4 | – | – | – | – | – | **No iniciados** | – | – |
+| 3 Pantalla del objetivo + 5 Aprender | lectura (lección, pregunta, figura), DOM de herramientas | ✓ | – | – | – | Cubierto | B3-12, B3-15, B3-19 | b3_o3_scan.py, b3_o3_dom.py |
+| 3 Practicar «longitud» (`upbar`) y «De una fracción a otra» (`uptarget`) | 5 errores típicos, atajo, 2 pistas, solución, construcción con stepper | ✓ | – | – | – | Cubierto | B3-12, B3-14, B3-15, B3-17 | b3_o3_longitud.py, b3_o3_atajo.py |
+| 3 Practicar «superficie» (`uparea`) | 3 construcciones válidas distintas (bloque, columnas, casillas dispersas), +1/−1, figura dada, pistas, solución | ✓ | – | – | – | Cubierto | B3-12, B3-14, B3-17 | b3_o3_superficie.py, b3_o3_sonda.py |
+| 3 Practicar «triángulo» y «otra superficie» (décimos) | errores, atajo, pistas (diff), solución | ✓ | – | – | – | Cubierto (sin construcciones alternativas propias) | B3-12, B3-15, B3-18 | b3_o3_atajo.py, b3_o3_pistas.py |
+| 3 Ejemplo resuelto ×5 | lectura de texto y figuras | ✓ | – | – | – | Cubierto | B3-15 | b3_o3_ejemplo.py |
+| 3 Exploración «Reconstruye una unidad» | recorrido completo (3 preguntas) y pantalla final | ✓ | – | – | – | Cubierto (sin síntesis) | B3-16 | b3_o3_explora.py |
+| 3 Desafío (5 preguntas) | **no ejecutado**; solo conocido por pantalla y código | – | – | – | – | **No probado por interacción** | – | – |
+| 3 Causas en código | `upQ`, `visual()` (strip/area), controles `build`, `assess()`, `exploreItems(5)` | – | – | – | – | Cubierto en lo necesario | B3-12…B3-19 | – |
+| Referencia PDF (5 págs. en `/tmp/sig_*.png`) y artículo up and down | contraste de ideas T/L/triángulo/papiro con las familias | – | – | – | – | Cubierto | B3-13 | – |
+| 4 | – | – | – | – | – | **No iniciado** | – | – |
 
 ## Limitaciones (Bloque 3, objetivo 1)
 - Solo iPad emulado y español (decisión de la petición); móvil, PC e inglés pendientes (afecta al explorador y a la barra con muchas partes).
@@ -108,10 +117,18 @@
 - Tamaño del banco extraído del código (`ri()` rangos), no de un muestreo exhaustivo.
 
 ## Limitaciones (Bloque 3, objetivo 2)
-- Solo iPad y español; Desafío del objetivo no recorrido (3 tipos = 3 preguntas; progreso y «Ya sé hacerlo» no verificados).
+- Solo iPad y español; **Desafío del objetivo 2 no ejecutado ni observado** (lo único conocido viene del código; 3 tipos = 3 preguntas; progreso y «Ya sé hacerlo» no verificados).
 - Solo mundos Videojuegos + Deportes; el banco de `meaning`/`wholecheck` se obtuvo de 8 cargas por tipo y del código; `facts` listado en B3-10.
 - No se comprobó si la barra de «Parte de una unidad» aparece tras un acierto directo (se vio con «Ver solución»).
 - El PDF escaneado se inspeccionó a baja resolución (70 dpi); suficiente para ver figuras y enunciados, no se transcribió manuscrito completo.
+
+## Limitaciones (Bloque 3, objetivo 3)
+- Solo iPad y español; **Desafío del objetivo 3 no ejecutado** (progreso, «Ya sé hacerlo» y composición real de sus 5 preguntas sin verificar por interacción).
+- Las construcciones se probaron en `uparea` (3 formas geométricamente distintas: bloque, columnas, casillas dispersas). No se probó pintar una L/T concreta con toques en los demás tipos de superficie: comparten la misma rejilla `paintcell` (inspección de código).
+- Longitudes: solo stepper/deslizador; no se probó teclado ni lector de pantalla en este objetivo.
+- No se realizó un muestreo estadístico del banco (rango de `upQ` leído del código; unas 10 cargas por tipo en el recorrido).
+- No se verificó la fidelidad visual de la figura dada frente a la fracción (p. ej. que el triángulo ocupe exactamente 2 casillas): inspección visual en captura únicamente.
+- PDF: figuras T/L/triángulo/papiro contrastadas visualmente a 70 dpi; no se transcribieron las fichas completas.
 
 ## Trasladado
 - Objetivos 3-4 del Espacio 2 (unidad, reconstrucción, up and down, conversiones): especialmente **aceptación de construcciones distintas, impropias, longitud vs. área, fracción de referencia**.
@@ -119,4 +136,4 @@
 - Comprobar que cada exploración del espacio termina con síntesis (B2-19).
 
 # Punto exacto desde el que continuar
-Bloque 3, **objetivo 3** «Reconstruyo la unidad» (Home → Entrar al Espacio 2 → `obj2(s, 2)`; 5 tipos: `upbar`, `uparea`, `uptarget`, `uptriangle` + uno más). Objetivos 1 (B3-01…B3-05) y 2 (B3-06…B3-11) auditados. Antes de empezar: releer las páginas 1-5 de «Significado fracción.pdf» (`render_pdf_paginas.py Significado`), que son la referencia directa de este objetivo (papiro 5/3 u, figuras en T, L y triángulo con «1 = ?»), y el artículo up and down. Pendiente de verificar allí: reconstrucción desde impropias, aceptación de construcciones válidas distintas, longitud vs. área. Estado: `localStorage` limpio; `b3_common.py` ofrece `obj2(s, n)` (n = 0..3). Ningún cambio implementado en el HTML.
+Bloque 3, **objetivo 4** «Cambio de representación y unidad» (Home → Entrar al Espacio 2 → `obj2(s, 3)`; 4 tipos). Objetivos 1 (B3-01…B3-05), 2 (B3-06…B3-11) y 3 (B3-12…B3-19) auditados y registrados. Antes de empezar: ver si el objetivo 4 retoma «misma cantidad, otra unidad» (B3-07), la comprobación de que la figura importa (B3-12) y la síntesis de la exploración (B3-16); no repetir pruebas generales de navegación. Estado: `localStorage` limpio; `b3_common.py` ofrece `obj2(s, n)` y `b3_o3_common.py` helpers de construcción (`piezas`, `pintar`, `comprobar`). Ningún cambio implementado en el HTML (hash `0c2de043005057641a3d65f61f681807342dcd0f`).
