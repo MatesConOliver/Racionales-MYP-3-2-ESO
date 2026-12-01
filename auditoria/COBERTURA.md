@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **en curso: objetivos 1 y 2 auditados; objetivo 3 pendientes** · 5+ pendientes.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **objetivos 1-3 auditados (B4-01…B4-18); cerrado con cobertura razonable** · 5+ (Espacio 4 «Todo cambia») pendientes.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -153,7 +153,7 @@
 
 # BLOQUE 4 — Más allá del cero (Espacio 3)
 **Entorno:** Codespaces, Playwright + Chromium, `file://` con red, iPad 820×1180 táctil emulado, español, Videojuegos + Deportes, `localStorage` limpio por prueba. Respuestas correctas deducidas de la posición del marcador en el DOM o del enunciado; código abierto **después** y solo para causas. Referencias: adecuación MathBits A2-A3-A4 (texto, secciones de recta/densidad/valor absoluto) y MathBits «Números racionales» (recta, fichas 16-23). Criterios MYP, LOMLOE y PDF de fracciones no releídos (no pertenecen al objetivo 1).
-**Espacio 3 (3 objetivos):** 1 Coloco racionales en la recta (`line`, `place`) · 2 Comparo y encuentro números intermedios (3 tipos) · 3 Distingo opuesto, valor absoluto y distancia (3 tipos). **Esta sesión: solo el objetivo 1.**
+**Espacio 3 (3 objetivos):** 1 Coloco racionales en la recta (`line`, `place`) · 2 Comparo y encuentro números intermedios (3 tipos) · 3 Distingo opuesto, valor absoluto y distancia (3 tipos). Los tres objetivos están auditados (sesiones sucesivas).
 
 | Obj / elemento | Modos | iPad | Móvil | PC | Inglés | Estado | Hallazgos | Script |
 |---|---|---|---|---|---|---|---|---|
@@ -167,10 +167,15 @@
 | 2 Pantalla y Aprender (3 tipos) | lectura, 3 ejemplos, 4 cargas por tipo, capturas | ✓ | – | – | – | Cubierto | B4-11 | b4_o2_scan.py |
 | 2 Practicar «Densidad» | 11 respuestas incorrectas/válidas (extremos, ±10⁻⁶, ±1/100, no reducido, decimales, coma, denominador grande, formato), 2 pistas, solución | ✓ | – | – | – | Cubierto | B4-06, B4-09, B4-12 | b4_o2_densidad.py |
 | 2 Practicar «Comparar» y «Ordenar» | 3 cargas por tipo, 1-2 respuestas, pistas, solución | ✓ | – | – | – | **Parcial** (sin errores uno a uno por tipo; distractores por código) | B4-07, B4-08, B4-09, B4-11 | b4_o2_comp_ord.py |
-| 2 Exploración «¿Siempre hay otro número?» | solo código (`exploreItems(9)`) | – | – | – | – | **Pendiente en navegador** | B4-10 | – |
+| 2 Exploración «¿Siempre hay otro número?» | recorrido completo una vez (P1 con respuesta ≠ media, P2, P3, pantalla final) + código | ✓ | – | – | – | Cubierto (un recorrido) | B4-10 | b4_o2_explorar.py |
 | 2 Desafío (3 preguntas) | no ejecutado | – | – | – | – | **Pendiente** | – | – |
-| 2 Causas en código | `compare`, `between`, `order`, `assess`, `exploreItems` | – | – | – | – | Cubierto | B4-06…B4-10 | – |
-| 3 | – | – | – | – | – | **No iniciado** | – | – |
+| 2 Causas en código | `compare`, `between`, `order`, `assess`, `exploreItems`; mecanismo `val=a[0]/a[1]` (coma flotante, sin tolerancia) contrastado con productos cruzados BigInt en 6,3 M respuestas: 0 discrepancias | – | – | – | – | Cubierto | B4-06…B4-10 | b4_o2_validador.js |
+| 3 Pantalla y Aprender (3 tipos) | lectura, 3 ejemplos, 4 cargas por tipo, capturas | ✓ | – | – | – | Cubierto | B4-13…B4-15, B4-17 | b4_o3_scan.py |
+| 3 Practicar «Opuesto» y «Valor absoluto» | errores (mantener signo, inverso, decimal, cambiar siempre el signo), pistas, solución | ✓ | – | – | – | **Parcial** (sin «mantener signo» en |a| con a<0) | B4-13, B4-16, B4-17 | b4_o3_errores.py |
+| 3 Practicar «Distancia entre posiciones» | 5 errores (negativa, |b|−|a|, a+b, solo |b|, unidad), pistas, solución | ✓ | – | – | – | Cubierto | B4-14, B4-16, B4-17 | b4_o3_errores.py |
+| 3 Desafío (3 preguntas) | un fallo deliberado + 2 aciertos; pantalla final | ✓ | – | – | – | **Parcial** (sin 3/3, «Nueva ronda», progreso, «Ya sé hacerlo») | B4-18 | b4_o3_desafio.py |
+| 3 Exploración | no existe (0 «Explorar») | ✓ | – | – | – | Verificado ausencia | B4-15 | b4_o3_scan.py |
+| 3 Causas en código | `def('opp'|'abs'|'dist')`, `assess`, `parseNum` | – | – | – | – | Cubierto | B4-13, B4-14 | – |
 
 ## Limitaciones (Bloque 4, objetivo 1)
 - Solo iPad/español; sin teclado iOS, lector de pantalla ni zoom; arrastre real del marcador no probado (solo stepper y campo).
@@ -179,14 +184,17 @@
 - No se verificó la apariencia en móvil/PC ni en inglés.
 
 ## Limitaciones (Bloque 4, objetivo 2)
-- Solo iPad/español. Exploración y Desafío **no recorridos** en el navegador (B4-10 se basa en código). En «Comparar»/«Ordenar» no se probó cada error plausible (numeradores, denominadores, negativos invertidos, orden frente a distancia al cero): las opciones son 3 fijas y los distractores se infieren del código (B4-08, B4-09). Muestreo pequeño (3-4 cargas por tipo); el alcance del banco se deduce del generador.
+- Solo iPad/español. Exploración recorrida **una vez** (B4-10); Desafío **no ejecutado**. En «Comparar»/«Ordenar» no se probó cada error plausible (numeradores, denominadores, negativos invertidos, orden frente a distancia al cero): las opciones son 3 fijas y los distractores se infieren del código (B4-08, B4-09). Muestreo pequeño (3-4 cargas por tipo); el alcance del banco se deduce del generador.
 - No verificados: teclado iOS, lector de pantalla, móvil/PC/inglés, progreso persistente.
 
-## Pendiente del Bloque 4
-- Objetivo 3 (opuesto, valor absoluto, distancia).
-- Del objetivo 2: exploración en navegador, Desafío, errores específicos de «Comparar»/«Ordenar», pares muy próximos y extremos distintos a los décimos (no generables hoy).
+## Limitaciones (Bloque 4, objetivo 3)
+- Solo iPad/español; 4 cargas por tipo, resto por código. Desafío con un fallo y dos aciertos; no 3/3, sin «Nueva ronda», progreso ni «Ya sé hacerlo». No se probó «mantener el signo» en valor absoluto de un negativo ni distancia entre números del mismo signo (el generador no los produce). Sin teclado iOS, lector de pantalla, móvil/PC/inglés.
+
+## Pendiente del Bloque 4 (el bloque se considera cerrado con cobertura razonable)
+- Objetivo 1: Desafío 3/3, «Nueva ronda», progreso, arrastre del marcador. Objetivo 3: errores restantes de valor absoluto, «Nueva ronda», progreso.
+- Del objetivo 2: Desafío, errores específicos de «Comparar»/«Ordenar», pares muy próximos y extremos distintos a los décimos (no generables hoy).
 - Operaciones aditivas (suma/resta y consulta del explorador de equivalencias sin perder la respuesta) pertenecen al Espacio 4, no a este bloque.
 - Pendientes heredados del Bloque 3 (Desafíos 1-3, móvil/PC/inglés, muestreo estadístico) siguen sin repetirse.
 
 # Punto exacto desde el que continuar
-**Bloque 4, objetivo 3** «Distingo opuesto, valor absoluto y distancia» (Espacio 3; 3 tipos). Los objetivos 1 (B4-01…B4-05) y 2 (B4-06…B4-12) están auditados; el siguiente ID libre es B4-13. Bloque 3 cerrado con cobertura razonable (B3-01…B3-25; pruebas pendientes arriba, no se repiten salvo petición). Usar `b4_common.py` (`home`, `obj3(s,n)`); `localStorage` limpio. Ningún cambio en el HTML (blob `0c2de043005057641a3d65f61f681807342dcd0f`).
+**Espacio 4 «Todo cambia»** (no iniciado; primero identificar objetivos y familias). Bloque 4 cerrado con cobertura razonable: objetivos 1 (B4-01…B4-05), 2 (B4-06…B4-12) y 3 (B4-13…B4-18) con síntesis en HALLAZGOS.md; siguiente ID libre: **B5-01** (nuevo bloque) o B4-19 si se reabre. Pruebas pendientes arriba, no se repiten salvo petición. Usar `b4_common.py` (`home`, `obj3`; para el Espacio 4 será necesario un `obj4` análogo con `Entrar`.nth(3)), `localStorage` limpio. Ningún cambio en el HTML (blob `0c2de043005057641a3d65f61f681807342dcd0f`).
