@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **objetivos 1-3 auditados (B4-01…B4-18); cerrado con cobertura razonable** · 5 (Espacio 4 «Todo cambia») **en curso: objetivo 1 auditado (B5-01…B5-06); objetivos 2-4 pendientes**.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **objetivos 1-3 auditados (B4-01…B4-18); cerrado con cobertura razonable** · 5 (Espacio 4 «Todo cambia») **cerrado con cobertura razonable (B5-01…B5-11): objetivo 1 en profundidad, objetivos 2-4 en auditoría abreviada**.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -196,7 +196,7 @@
 - Operaciones aditivas (suma/resta y consulta del explorador de equivalencias sin perder la respuesta) pertenecen al Espacio 4, no a este bloque.
 - Pendientes heredados del Bloque 3 (Desafíos 1-3, móvil/PC/inglés, muestreo estadístico) siguen sin repetirse.
 
-# BLOQUE 5 — Todo cambia (Espacio 4) · objetivo 1 auditado
+# BLOQUE 5 — Todo cambia (Espacio 4) · cerrado (obj. 1 profundo; 2-4 abreviado)
 **Entorno:** Codespaces, Playwright + Chromium, `file://`, iPad 820×1180 táctil emulado, español, Videojuegos + Deportes, `localStorage` limpio por prueba. Respuestas correctas calculadas por el auditor desde el enunciado visible (`b5_common.py`: `opers`, `probar`); código abierto **después** y solo para causas (`opQ`, `feedback`, `signed`). Referencias: MathBits «Sumas y restas de números racionales» y adecuación A2-A3-A4 (consultadas con `pymupdf`, sin `pdftotext`).
 **Espacio 4 (4 objetivos, 11 tipos):** 1 Comprendo los signos (`signadd`, `signsub`) · 2 Sumo y resto fracciones y decimales (`add`, `sub`, `decadd`) · 3 Quito paréntesis y elijo estrategias (`brackets`, `strategy`, `erroradd`; exploración «Deshacer un cambio») · 4 Resuelvo problemas de cambios (3 tipos). **Solo el objetivo 1 está auditado.** Los objetivos 2-4 solo se han listado (pantalla y nº de tipos/exploraciones).
 
@@ -219,5 +219,15 @@
 - **Objetivo 3:** `brackets`, `strategy`, `erroradd` y la exploración «Deshacer un cambio». **Objetivo 4:** `balance`, `missing`, `estimate` (contextos, estimación, plantillas por palabras clave).
 - Pendiente heredado: Desafíos 1-3 de espacios anteriores, móvil/PC/inglés.
 
+## Objetivos 2-4 (auditoría abreviada)
+| Elemento | Modos | iPad | Estado | Hallazgos | Script |
+|---|---|---|---|---|---|
+| 2 `add`/`sub`/`decadd` | Aprender + ejemplo, 3 cargas de Practicar por tipo, código `opQ`/`commonDenominatorGuide` | ✓ | Cubierto (sin errores deliberados ni Desafío) | B5-08 | b5_o234_scan.py |
+| 3 `brackets`/`strategy`/`erroradd` | Aprender + ejemplo, 3 cargas, generadores | ✓ | Cubierto (sin respuestas incorrectas) | B5-10 | b5_o234_scan.py |
+| 4 `balance`/`missing`/`estimate` | Aprender + ejemplo, 3 cargas, `changeQ` | ✓ | Cubierto | B5-07, B5-10 | b5_o234_scan.py |
+| **Regresión «Repasar fracciones equivalentes»** | respuesta parcial + pista + intento → explorador → volver | ✓ | **Ejecutada: conserva el estado**; manipulación y dominio por código | B5-09 | b5_regresion_repasar.py |
+| Exploración «Deshacer un cambio» | solo código (`exploreItems(13)`) | – | Inspección; no ejecutada en pantalla | B5-11 | – |
+| Desafíos 2-4, móvil, PC, inglés, teclado iOS | – | – | **No probado** | – | – |
+
 # Punto exacto desde el que continuar
-**Espacio 4, objetivo 2 «Sumo y resto fracciones y decimales»** (Home → Espacio 4 → `Abrir` nº 2; `obj4(s,1)` en `b5_common.py`). Bloque 4 cerrado con cobertura razonable (B4-01…B4-18, con observaciones del profesor incorporadas); Bloque 5 objetivo 1 auditado (**B5-01…B5-06**); siguiente ID libre: **B5-07**. Realizar primero la regresión de «Repasar fracciones equivalentes». No auditar aún los objetivos 3 y 4. Ningún cambio en el HTML (blob `0c2de043005057641a3d65f61f681807342dcd0f`, sha256 `6f5103dc…`).
+**Espacio 5** (Home → `Entrar` nº 4; aún no iniciado). Bloque 5 cerrado con cobertura razonable (B5-01…B5-11). Pendientes heredados: Desafíos de objetivos 2-4 del Espacio 4, ejecutar «Deshacer un cambio», errores en `erroradd`/`estimate`, móvil/PC/inglés.
