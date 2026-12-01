@@ -154,7 +154,7 @@ test('Novedad de ejemplos, banco agotado y límites del logro global',()=>{
  const app=boot();
  assert.deepEqual(app.run(`(()=>{state.onboard=true;state.plain=true;teaching('tree');let q=state.lessons.tree.example;
  let x=item(q);Object.assign(x,{ok:true,attempts:1,finished:true});evidence(x,'global');let credited=record('tree').auto.length;
- for(let a of [2,3])for(let b of [2,3])record('tree').practiced.push(JSON.stringify(['math2','tree','num',[a,b,2,false]]));
+ for(let a of [2,3,4])for(let b of [2,3])for(let c of [2,3,4])record('tree').practiced.push(JSON.stringify(['math2','tree','num',[a,b,c,false]]));
  start(0,'practice','tree');let review=current().seenBefore&&app.innerHTML.includes('Pregunta de repaso');
  function globalCase(counts){state=fresh();state.onboard=true;startGlobal();let s=state.work.global,seen=Array(6).fill(0);
  for(let x of s.items){let i=spOf(owner(x.q.id));x.finished=true;x.ok=true;x.attempts=(seen[i]++<counts[i]?1:2)}
