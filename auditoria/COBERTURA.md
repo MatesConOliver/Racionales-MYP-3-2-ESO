@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3+ pendientes.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **en curso: objetivo 1 auditado**, objetivos 2-4 pendientes · 4+ pendientes.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -75,5 +75,35 @@
 ## ¿Bloque 2 cerrado?
 **Sí, con cobertura razonable.** Los 4 objetivos, sus 9 familias, la exploración, progreso, recomendaciones, «Nueva ronda», inglés (Practicar), móvil/PC en muestra y el menú de clase están cubiertos. Lo pendiente está registrado arriba y no es específico de Conteo.
 
+# BLOQUE 3 — Una cantidad, muchas formas (Espacio 2)
+**Entorno:** Codespaces, Playwright + Chromium, `file://` con red, iPad 820×1180 táctil emulado, español, Videojuegos + Deportes, `localStorage` limpio por prueba. Respuestas correctas calculadas por el auditor; código abierto **después** del recorrido y solo para causas. Referencias leídas: «up and down» (completo), adecuación MathBits A2-A3-A4 (completo); «Significado fracción» es escaneo sin texto (solo fragmentos); MathBits original, MYP y LOMLOE no releídos en esta sesión.
+**Espacio 2 (4 objetivos):** 1 Amplifico y simplifico · 2 Entiendo qué representa una fracción · 3 Reconstruyo la unidad · 4 Cambio de representación y unidad.
+
+| Obj / elemento | Modos | iPad | Móvil | PC | Inglés | Estado | Hallazgos | Script |
+|---|---|---|---|---|---|---|---|---|
+| 1 Pantalla del objetivo y del espacio | lectura | ✓ | – | – | – | Cubierto | ampl. B1-07 | b3_common.py |
+| 1 Aprender «Amplificar» (explorador + pregunta) | errores sobre la pregunta, «Otro ejemplo» ×14 | ✓ | – | – | – | Cubierto | B3-02, B3-05 | b3_o1_explorador.py, b3_o1_leccion_amp.py |
+| 1 Aprender «Simplificar» + ejemplo resuelto | lectura, ejemplo abierto | ✓ | – | – | – | Cubierto | positivo | b3_o1_leccion_simp.py |
+| 1 Explorador: referencia fija, tope, mensajes | ×2/×3/×6/÷2…, Volver | ✓ | – | – | – | Cubierto | B3-02 (+positivos) | b3_o1_explorador.py, b3_o1_explora2.py |
+| 1 Exploración «Explora: la misma cantidad» | Abrir explorador | ✓ | – | – | – | Cubierto (no tiene preguntas ni resumen) | B3-02 | b3_o1_explora.py |
+| 1 Practicar «Amplificar» | 10 cargas, 3 errores típicos, pistas, solución | ✓ | – | – | – | Cubierto | B3-01, B3-03, B3-04 | b3_o1_practicar_probe.py, b3_o1_errores.py, b3_o1_formato_amplificar.py |
+| 1 Practicar «Simplificar» | 10 cargas, sin reducir/decimal/valor distinto, negativos, n/n | ✓ | – | – | – | Cubierto | B3-01, B3-03, B3-04 | b3_o1_errores.py, b3_o1_formato_simplificar.py, b3_o1_signos_unidad.py |
+| 1 Desafío | 2 de 3 preguntas respondidas | ✓ | – | – | – | **Parcial** (tercera pregunta, −15/9, no respondida; resumen final y progreso no vistos) | B3-04 | b3_o1_desafio.py |
+| 1 Causas en código | `def('equiv')`, `def('reduce')`, `feedback()`, `assess()`, `labData()`, `eqSamples` | – | – | – | – | Cubierto en lo necesario | ampliaciones | – |
+| 2, 3, 4 | – | – | – | – | – | **No iniciados** | – | – |
+
+## Limitaciones (Bloque 3, objetivo 1)
+- Solo iPad emulado y español (decisión de la petición); móvil, PC e inglés pendientes (afecta al explorador y a la barra con muchas partes).
+- Desafío: no se completó, no se verificó el progreso («Ya sé hacerlo») ni «Nueva ronda» (mecanismo ya visto en B2).
+- Negativos: se probó la convención de signo en −9/3 (`3/−1`, `−3.0`); no se encontró en 40 cargas un caso con entero negativo para verificar «−3» sin «/1», ni una mezcla de signo con resultado no entero.
+- No se probó volver al explorador desde suma/resta a medias (regresión 2 del marco): corresponde al Obj. de suma/resta del Bloque 4.
+- «Significado fracción» no consultado en profundidad (sin OCR); las comprobaciones sobre unidad/papiro quedan para los objetivos 2-3.
+- Tamaño del banco extraído del código (`ri()` rangos), no de un muestreo exhaustivo.
+
+## Trasladado
+- Objetivos 2-4 del Espacio 2 (significado, unidad, reconstrucción, up and down, conversiones): especialmente **aceptación de construcciones distintas, impropias, longitud vs. área, fracción de referencia**.
+- Medir el tamaño de banco y la presencia de temas en cada familia (criterio de variedad del profesor, B2-16).
+- Comprobar que cada exploración del espacio termina con síntesis (B2-19).
+
 # Punto exacto desde el que continuar
-Bloque 3 **no iniciado**. Antes de empezarlo, aplicar solo lo que decida el profesor (no se ha implementado ningún cambio). Siguiente Espacio: «2. Una cantidad, muchas formas» (Home → Entrar). Estado de partida: `localStorage` limpio; los scripts de `auditoria/scripts/lib.py` y `b2_common.py` sirven de base.
+Bloque 3, **objetivo 2** «Entiendo qué representa una fracción» (Home → Entrar al Espacio 2 → Abrir n.º 2). El objetivo 1 está auditado (B3-01…B3-05). Estado de partida: `localStorage` limpio; `auditoria/scripts/b3_common.py` ofrece `obj2(s, n)` (n = 0..3) sobre `b2_common.home()`. Ningún cambio implementado en el HTML.
