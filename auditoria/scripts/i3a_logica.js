@@ -34,6 +34,14 @@ const cases=[
   [
     "96 estructuras de método en 13 mundos, ejemplo de contraste",
     "(()=>{let keys=new Set(),total=0;for(let w=-1;w<12;w++)for(let k=0;k<4;k++)for(let a=2;a<=5;a++)for(let b=2;b<=4;b++)for(let c=2;c<=(k===0||k===2?2:4);c++){let q=methodQ(w,k,a,b,c);q.id='method';q.signature=coreSig(q);if(!validQuestion(q)||q.choices.length!==3||!q.choices.some(c=>JSON.stringify(c)===JSON.stringify(q.correct)))throw Error('method');let e=countExample(q);if(!validQuestion(e)||countData(e).k===k)throw Error('example');keys.add(q.signature);total++}return keys.size===96&&total===1248})()"
+  ],
+  [
+    "Ramas variables, nunca prohibidas, sin cambiar firmas ni borradores anteriores",
+    "(()=>{let pos=new Set();for(let a=2;a<=4;a++)for(let b=2;b<=3;b++)for(let c=2;c<=4;c++)for(let blocked=0;blocked<=(a>=3?2:1);blocked++){let q=countTreeQ(-1,blocked>0,a,b,c,blocked);q.id=blocked?'restrict':'tree';q.signature=coreSig(q);if(!validQuestion(q))throw Error('schema');let gaps=countGaps(q);if(gaps.some(g=>g.i<blocked&&g.j===0))throw Error('blocked');pos.add(gaps[0].j);delete q.gapLayout;if(countGaps(q).some(g=>g.j!==b-1)||!validQuestion(q)||coreSig(q)!==q.signature)throw Error('old layout')}return pos.size===3})()"
+  ],
+  [
+    "Ejemplo visual plegable, tabla de parejas y ausencia de solución previa en Desafío",
+    "(()=>{state=fresh();state.onboard=true;teaching('method');let l=state.lessons.method,q=methodQ(-1,2,3,4,2);q.id='method';q.signature=coreSig(q);l.item=item(q);let e=methodQ(-1,0,2,3,2);e.id='method';e.signature=coreSig(e);l.example=e;render();let h=app.innerHTML;if(!h.includes('i3-example\" open')||!h.includes('i3-method-table')||(h.match(/<td aria-label=/g)||[]).length!==6)return false;current().draft=String(q.choices.findIndex(c=>JSON.stringify(c)===JSON.stringify(q.correct)));check();if(app.innerHTML.includes('i3-example\" open'))return false;start(0,'auto');state.work[state.active].items[0]=item(e);render();return !app.innerHTML.includes('i3-method-table')&&validState(state)})()"
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
