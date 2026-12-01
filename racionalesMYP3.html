@@ -134,6 +134,27 @@ function counting(w,restricted){let a=ri(2,4),b=ri(2,3),c=ri(2,4),blocked=restri
 const trPair=(x,i)=>x[i];
 def('tree','Árbol de elecciones','Choice tree','Cada rama representa una elección. Si todas las opciones son compatibles, multiplica las cantidades.','Each branch represents a choice. If all options are compatible, multiply the counts.',w=>counting(w,false));
 def('restrict','Árbol con restricciones','Restricted tree','No todas las ramas son válidas. Cuenta las opciones de cada rama y suma.','Not every branch is valid. Count the choices on each branch and add.',w=>counting(w,true));
+function alternativeContext(w,a,b){
+ let scenes=[
+ B('En un mercadillo de decoración puedes llevarte una sola pieza:','At a home decor market you can take one item:'),
+ B('Para una lista de reproducción puedes añadir una sola pista:','You can add just one track to a playlist:'),
+ B('Para una publicación puedes elegir un único recurso:','You can choose just one asset for a post:'),
+ B('En una partida simulada puedes escoger una única recompensa:','In a simulated game you can choose one reward:'),
+ B('En una colección Pokémon puedes elegir una única carta:','In a Pokémon collection you can choose one card:'),
+ B('En una exposición de manga puedes escoger un único recuerdo:','At a manga exhibition you can choose one souvenir:'),
+ B('En un taller inspirado en Marvel puedes elegir un único accesorio:','At a Marvel-inspired workshop you can choose one accessory:'),
+ B('En una feria deportiva puedes inscribirte en una sola actividad:','At a sports fair you can sign up for one activity:'),
+ B('En una excursión puedes elegir una única actividad:','On a trip you can choose one activity:'),
+ B('En una feria de ciencia puedes participar en un único taller:','At a science fair you can take part in one workshop:'),
+ B('En un día de actividades de Jujutsu High puedes elegir un único taller:','On a Jujutsu High activity day you can choose one workshop:'),
+ B('En una feria de diseño inspirada en Panem puedes escoger un único recuerdo:','At a Panem-inspired design fair you can choose one souvenir:')
+ ];
+ let groups=[
+ [B('jarrones','vases'),B('marcos','frames')],[B('canciones pop','pop songs'),B('piezas instrumentales','instrumental tracks')],[B('fotos','photos'),B('clips','clips')],[B('atuendos','outfits'),B('accesorios','accessories')],[B('cartas de tipo Planta','Grass-type cards'),B('cartas de tipo Fuego','Fire-type cards')],[B('láminas','prints'),B('marcapáginas','bookmarks')],[B('escudos de juguete','toy shields'),B('máscaras de disfraz','costume masks')],[B('actividades de pista','court activities'),B('actividades acuáticas','water activities')],[B('rutas guiadas','guided walks'),B('visitas a museos','museum visits')],[B('talleres de robótica','robotics workshops'),B('talleres de astronomía','astronomy workshops')],[B('talleres de dibujo','drawing workshops'),B('talleres de teatro','drama workshops')],[B('broches','brooches'),B('pañuelos','scarves')]
+ ];
+ let t=scenes[w]||B('En una feria escolar puedes escoger un único recuerdo:','At a school fair you can choose one souvenir:'),g=groups[w]||[B('chapas','badges'),B('pegatinas','stickers')];
+ return B(`${t[0]} hay ${a} ${g[0][0]} y ${b} ${g[1][0]}. Todas las opciones son distintas. ¿Cómo contarías los resultados posibles?`,`${t[1]} there are ${a} ${g[0][1]} and ${b} ${g[1][1]}. All options are different. How would you count the possible outcomes?`);
+}
 function methodQ(w,k=ri(0,3),a=ri(2,5),b=ri(2,4),c=ri(2,4)){
  let t=sets(w),title=t[0],A=t[1],B2=t[2],C3=t[3],ask,correct,wrong,solution,hint;
  if(k===0){
@@ -149,7 +170,7 @@ function methodQ(w,k=ri(0,3),a=ri(2,5),b=ri(2,4),c=ri(2,4)){
  solution=B(`La incompatibilidad elimina ${c} elecciones completas. Quedan (${a} × ${b} − 1) × ${c} = ${(a*b-1)*c}. Un árbol muestra qué decisiones están disponibles en cada paso.`,`The incompatibility removes ${c} complete choices. There are (${a} × ${b} − 1) × ${c} = ${(a*b-1)*c} left. A tree shows available choices at each step.`);
  hint=B('Una combinación incompleta no es una elección final.','An incomplete combination is not a final choice.');
  }else if(k===2){
- ask=B(`${title[0]}. Para preparar una ficha de muestra, puedes elegir uno de ${a} elementos de ${A[0]} o uno de ${b} elementos de ${B2[0]}. Solo puedes elegir un elemento en total. ¿Cómo contarías las fichas posibles?`,`${title[1]}. For a sample card, you can choose one of ${a} ${A[1]} items or one of ${b} ${B2[1]} items. You can choose only one item in total. How would you count possible cards?`);
+ ask=alternativeContext(w,a,b);
  correct=B(`Sumar ${a} + ${b}, porque las elecciones son alternativas.`,`Add ${a} + ${b}, because the choices are alternatives.`);
  wrong=[B(`Multiplicar ${a} × ${b}, porque se elige uno de cada grupo.`,`Multiply ${a} × ${b}, because you choose one from each group.`),B(`Contar solo el grupo con más elementos.`,`Count only the group with more items.`)];
  solution=B(`Se elige de un grupo o del otro, no de ambos: ${a} + ${b} = ${a+b}.`,`Choose from one group or the other, not both: ${a} + ${b} = ${a+b}.`);
@@ -720,7 +741,7 @@ function countFeedback(q,x){
 }
 function countExample(q){
  let w=allowedWorld(q.world)?q.world:-1,d=countData(q),e;
- if(q.id==='method')e=methodQ(w,d.k,2,3,2);
+ if(q.id==='method')e=methodQ(w,d.k^1,2,3,2);
  else e=countTreeQ(w,d.restricted,2,2,2,d.restricted?1:0);
  e.id=q.id;e.signature=coreSig(e);
  if(e.signature===q.signature){e=q.id==='method'?methodQ(w,d.k,3,2,2):countTreeQ(w,d.restricted,2,3,2,d.restricted?1:0);e.id=q.id;e.signature=coreSig(e)}
@@ -729,7 +750,7 @@ function countExample(q){
 function ensureCountExample(l){
  if(!countData(l.item.q))return;
  let e=countData(l.example);
- if(!e||l.example.signature===l.item.q.signature||(l.item.q.id!=='method'&&(e.a*e.b*e.c>12))){
+ if(!e||l.example.signature===l.item.q.signature||(l.item.q.id==='method'?e.k===countData(l.item.q).k:e.a*e.b*e.c>12)){
  let old=l.example.signature;l.example=countExample(l.item.q);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])]}
 }
 function countLessonHTML(id,l){
