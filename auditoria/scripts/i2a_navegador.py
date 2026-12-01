@@ -43,6 +43,14 @@ def run(page, device):
     expect(action(page, "toggleworld", 7)).to_have_attribute("aria-pressed", "true")
     expect(action(page, "favorites")).to_contain_text("favourite")
     tap(page, "lang")
+    expect(page.locator(".i2-worlds [role=status]")).to_contain_text("1 mundo seleccionado")
+    assert page.locator(".worldgrid .world").count() == 12
+    # Las últimas tarjetas deben estar realmente accesibles, sin quedar tapadas por Continuar.
+    for i in (10, 11):
+        tap(page, "toggleworld", i)
+        expect(action(page, "toggleworld", i)).to_have_attribute("aria-pressed", "true")
+        tap(page, "toggleworld", i)
+    assert page.evaluate("""() => document.querySelector('.i2-world-continue').getBoundingClientRect().top >= document.querySelector('.worldgrid').getBoundingClientRect().bottom""")
     capture(page, device, "02_favoritos")
     tap(page, "finishworld")
     assert page.evaluate("JSON.stringify(state.prefs)") == "[7]"
@@ -65,6 +73,8 @@ def run(page, device):
     assert page.evaluate("!mastered(6) && goalDetails(6).remaining===1")
     expect(page.locator(".i2-goal")).to_contain_text("Te falta 1 acierto nuevo")
     expect(page.locator(".i2-goal")).to_contain_text("Simplificar fracciones")
+    expect(page.locator(".i2-goal [role=progressbar]")).to_have_attribute("aria-valuenow", "2")
+    expect(page.locator(".i2-goal [role=progressbar]")).to_have_attribute("aria-valuemax", "3")
     capture(page, device, "04_objetivo")
 
     # Atrás y adelante reales del navegador: una respuesta parcial debe sobrevivir.
