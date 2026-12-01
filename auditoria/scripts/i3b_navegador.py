@@ -78,7 +78,8 @@ def run(page, device):
 
     page.evaluate("teaching('pairs')")
     fixture(page,"pairQ(-1,false,8,false)","pairs")
-    expect(page.locator(".i3-example .i3b-pair-table .i3b-included")).to_have_count(6)
+    example_n=page.evaluate("sequencePairData(state.lessons.pairs.example).n")
+    expect(page.locator(".i3-example .i3b-pair-table .i3b-included")).to_have_count(example_n*(example_n-1)//2)
     expect(page.locator("#visual .i3b-pair-table .i3b-excluded")).to_have_count(8)
     expect(page.locator("#visual .i3b-pair-table .i3b-included")).to_have_count(0)
     capture(page,device,"03_parejas")
