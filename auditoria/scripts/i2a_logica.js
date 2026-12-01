@@ -17,7 +17,7 @@ const cases=[
   ],
   [
     "Cantidad y tipos pendientes",
-    "(()=>{state=fresh();record('equiv').auto=['one','two','three'];let d=goalDetails(6);if(d.total!==3||d.minimum!==3||d.remaining!==1||d.missing.join()!=='reduce'||mastered(6))throw Error('false mastery');record('reduce').auto=['four'];if(!mastered(6)||goalDetails(6).remaining!==0)throw Error('mastery');return goalDetails(19).minimum===6&&goalDetails(16).minimum===5})()"
+    "(()=>{state=fresh();record('equiv').auto=['one','two','three'];let d=goalDetails(6);if(d.total!==3||d.minimum!==3||d.remaining!==2||d.missing.join()!=='reduce'||!d.conceptMissing||mastered(6))throw Error('false mastery');record('reduce').auto=['four'];if(mastered(6)||goalDetails(6).remaining!==1)throw Error('missing understanding');record('equiv').auto.push(i4aConceptQuestion(-1,'construct',2,3,3).signature);if(!mastered(6)||goalDetails(6).remaining!==0)throw Error('mastery');return goalDetails(19).minimum===6&&goalDetails(16).minimum===5})()"
   ],
   [
     "Nova prioriza trabajo iniciado y conserva borrador",
