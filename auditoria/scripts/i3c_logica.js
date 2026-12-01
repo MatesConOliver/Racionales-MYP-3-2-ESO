@@ -38,6 +38,10 @@ const cases=[
   [
     "Validación de controles guardados y ejemplos ES/EN",
     "(()=>{let q=rectQ(-1,3,3);q.id='rect';q.signature=coreSig(q);let x=item(q);x.rectPick=[2,2,1,1];if(!validItem(x))return false;x.rectPick=[2,2,2,1];if(validItem(x))return false;let f=factorsQ(-1,72);f.id='factors';f.signature=coreSig(f);let y=item(f);y.factorTrial=99;if(validItem(y))return false;state.lang='en';return factorTrialText(72,5).includes('remainder 2')&&rectCountTable(3,3).includes('All rectangles')&&tr(factorRectHints(f)[0].text).includes('divides it exactly')})()"
+  ],
+  [
+    "Posición del rectángulo: coordenadas visibles desde 1, límites y ajuste al cambiar tamaño",
+    "(()=>{let q=rectQ(-1,3,4);q.id='rect';q.signature=coreSig(q);let x=item(q);for(let [i,v,want] of [[1,2,[2,2,0,0]],[2,2,[2,2,1,0]],[3,3,[2,2,1,2]],[0,3,[3,2,0,2]],[1,4,[3,4,0,0]]]){let next=rectMove(q,x,i,v);if(JSON.stringify(next)!==JSON.stringify(want))throw Error('move '+i+': '+JSON.stringify(next));x.rectPick=next;if(!validItem(x))throw Error('save')}return rectMove(q,x,2,2)===null&&rectMove(q,x,3,0)===null&&rectOptions(3,2).includes('value=\"2\" selected')&&rectExplorer(q,x).includes('id=\"i3c-position-grid\"')})()"
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
