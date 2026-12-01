@@ -34,6 +34,10 @@ const cases=[
   [
     "Tabla: 12 elecciones ordenadas frente a 6 parejas, diagonal excluida",
     "(()=>{let p=pairQ(-1,false,4,false);p.id='pairs';let d=pairQ(-1,true,4,false);d.id='double';let a=seqPairVisual(p,true),b=seqPairVisual(d,true);return (a.match(/class=\"i3b-included\"/g)||[]).length===6&&(b.match(/class=\"i3b-included\"/g)||[]).length===12&&(a.match(/class=\"i3b-excluded\"/g)||[]).length===4})()"
+  ],
+  [
+    "Novedad entre análisis y recuento con los mismos participantes",
+    "(()=>{state=fresh();state.onboard=true;start(1,'auto');let w=state.work[state.active];let a=pairQ(-1,true,6,true),b=pairQ(-1,true,6,false);for(let q of [a,b]){q.id='double';q.signature=coreSig(q)}w.items=[item(a),item(b)];render();current().draft=String(a.choices.findIndex(c=>JSON.stringify(c)===JSON.stringify(a.correct)));check();if(record('double').auto.length!==1||!avoidFor('double').includes(b.signature))throw Error('alias');w.index=1;render();current().draft='30';check();if(!current().ok||!current().seenBefore||record('double').auto.length!==1)return false;teaching('pairs');let l=state.lessons.pairs,q=pairQ(-1,false,4,true),e=pairQ(-1,false,4,false);for(let p of [q,e]){p.id='pairs';p.signature=coreSig(p)}l.item=item(q);l.example=e;render();return sequencePairData(l.example).n!==4&&validState(state)})()"
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
