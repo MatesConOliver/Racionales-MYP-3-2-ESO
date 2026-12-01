@@ -66,6 +66,7 @@ body.large .small{font-size:.88em}
 .i3-groups{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.i3-groups>div{padding:10px 14px;border:1px solid #d7c6ec;border-radius:10px;background:white}.i3-dots{display:flex;flex-wrap:wrap;gap:7px;color:#6741b5}.i3-groups>div:last-child .i3-dots{color:#08715e}
 
 .i3b-slots{padding:12px;background:#f4effb;border-radius:12px;margin:12px 0}.i3b-slots p{margin:0 0 8px}.i3b-slot-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}.i3b-slot{display:flex;flex-direction:column;align-items:center;padding:9px 6px;border:1px solid #c6b2e8;border-radius:9px;background:white;gap:4px}.i3b-slot strong{font-size:.84em}.i3b-slot span{font-size:1.4em;color:#543393;font-weight:800}.i3b-slot small{font-size:.8em}.i3b-pair-table{min-width:310px}.i3b-pair-table td.i3b-excluded{background:#fce5db;color:#963c28}.i3b-pair-table td.i3b-neutral{background:#f7f3fc;color:#54436e}.i3b-pair-table td.i3b-included{background:#dcf6eb;color:#205943}
+.i3b-data{background:#f4effb;border-radius:12px;padding:10px 14px;margin:8px 0}.i3b-data p{margin:6px 0;line-height:1.5}.i3b-data+.question{margin-top:12px}.i3-example .i3b-data{background:white}
 </style></head><body><main><a id="i2c-skip" class="i2c-skip" href="#app">Saltar a la actividad</a><header><div><div class="tag" id="course"></div><h1 id="brand"></h1></div><nav id="mainnav" class="row" aria-label="Navegación"><button id="lang" class="secondary" data-act="lang"></button><button id="home" class="secondary" data-act="home"></button><button id="settings" class="secondary" data-act="settings"></button></nav></header><div id="notice" role="status"></div><div id="i2c-live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div><div id="app" tabindex="-1" role="region" aria-label="Actividad"></div><footer id="footer"></footer></main><input id="upload" type="file" accept="application/json,.json" hidden><script id="embedded-art" type="application/json">{}</script><script id="remote-default" type="application/json">true</script><script>
 "use strict";
 function pkmCrc8(buf){let c=0xFF;for(let i=0;i<buf.length;i++){c^=buf[i];for(let j=0;j<8;j++)c=(c&0x80)?(((c<<1)^0x07)&0xFF):((c<<1)&0xFF)}return c^0xFF}
@@ -227,12 +228,12 @@ function pairOptions(n,double){
  return {correct,wrong};
 }
 function pairQ(w,double,n=ri(3,16),diagnose=ri(0,2)===0){
- let t=pairContext(w),event=t[double?2:1],unit=t[double?4:3],r=n*(n-1)/(double?1:2),ask=B(`Hay ${n} ${t[0][0]}. ${event[0]} No se cuenta ninguna elección consigo mismo.`,`There are ${n} ${t[0][1]}. ${event[1]} No self-pairs are counted.`),formula=`${n} × ${n-1}${double?'':' ÷ 2'} = ${r}.`,hint=B('Distingue las elecciones consigo mismo y las parejas repetidas.','Distinguish self-pairs from repeated pairs.'),extra={countingV:2,mathData:diagnose?[n,'diagnose']:[n],world:w,sim:w>=0,visual:{kind:'pairs',n,double},reason:true};
+ let t=pairContext(w),event=t[double?2:1],unit=t[double?4:3],r=n*(n-1)/(double?1:2),ask=B(`Hay ${n} ${t[0][0]}. ${event[0]} No se cuenta a nadie consigo mismo.`,`There are ${n} ${t[0][1]}. ${event[1]} No self-pairs are counted.`),formula=`${n} × ${n-1}${double?'':' ÷ 2'} = ${r}.`,hint=B('Distingue las elecciones consigo mismo y las parejas repetidas.','Distinguish self-pairs from repeated pairs.'),extra={countingV:2,mathData:diagnose?[n,'diagnose']:[n],world:w,sim:w>=0,visual:{kind:'pairs',n,double},reason:true};
  if(diagnose){
   let wrong=double?n*n:n*(n-1),rule=double?`${n} × ${n}`:`${n} × ${n-1}`,o=pairOptions(n,double);
   return cQ(B(`${ask[0]}\nUn alumno dice que hay ${rule} = ${wrong} ${unit[0]}. ¿Qué corrección explica bien el error?`,`${ask[1]}\nA student says there are ${rule} = ${wrong} ${unit[1]}. Which correction explains the error?`),o.correct,o.wrong,B(formula,formula),hint,extra);
  }
- return Q(`${ask[0]}\n¿Cuántos resultados hay en total (${unit[0]})?`,`${ask[1]}\nHow many outcomes are there in total (${unit[1]})?`,r,formula,formula,hint[0],hint[1],extra);
+ return Q(`${ask[0]}\n¿Cuál es el número total de ${unit[0]}?`,`${ask[1]}\nHow many ${unit[1]} are there in total?`,r,formula,formula,hint[0],hint[1],extra);
 }
 def('pairs','Parejas únicas','Unique pairs','A–B y B–A son la misma pareja si el orden no importa. Divide el recuento ordenado entre dos.','A–B and B–A are the same pair if order does not matter. Halve the ordered count.',w=>pairQ(w,false));
 def('double','Ida y vuelta','Home and away','En ida y vuelta, A–B y B–A son dos encuentros. Excluye A–A.','Home and away are two meetings. Exclude A–A.',w=>pairQ(w,true));
@@ -635,7 +636,13 @@ function make(id,forced,avoid=[]){let q;const directVariant=forced===undefined&&
 // Saved drafts retain actual work, not merely the theme chosen when they were queued.
 function startedItem(x){return !!(x.finished||x.recorded||x.checked||x.attempts||x.hints||x.assisted||x.self||x.cells?.length||x.treeFill?.some(v=>v!=='')||String(x.organizer??'').trim()||String(x.draft??'').trim()||String(x.reason??'').trim())}
 function lessonSignatures(id){let l=state.lessons[id];return [l?.item?.q.signature,l?.example?.signature,...(l?.retiredExamples||[])].filter(Boolean)}
-function avoidFor(id,extra=[]){let r=record(id);return [...new Set([...r.auto,...r.practiced,...(r.legacySeen||[]),...lessonSignatures(id),...Object.values(state.work).flatMap(w=>w.items.filter(x=>x.q.id===id).map(x=>x.q.signature)),...extra].filter(Boolean))]}
+function pairAlias(key){
+ try{let [version,id,type,data]=JSON.parse(key);if(version!=='math2'||!['pairs','double'].includes(id)||!Array.isArray(data)||!integer(data[0],3,16))return null;
+ if(type==='num'&&data.length===1)return JSON.stringify([version,id,'choice',[data[0],'diagnose']]);
+ if(type==='choice'&&data.length===2&&data[1]==='diagnose')return JSON.stringify([version,id,'num',[data[0]]]);
+ }catch{}return null;
+}
+function avoidFor(id,extra=[]){let r=record(id),keys=[...r.auto,...r.practiced,...(r.legacySeen||[]),...lessonSignatures(id),...Object.values(state.work).flatMap(w=>w.items.filter(x=>x.q.id===id).map(x=>x.q.signature)),...extra].filter(Boolean);return [...new Set(keys.flatMap(k=>[k,pairAlias(k)].filter(Boolean)))]}
 function replacementItem(x,strict=false){let avoid=avoidFor(x.q.id,[x.q.signature]),q=make(x.q.id,undefined,avoid);if(avoid.includes(q.signature)&&q.world>=0)q=make(x.q.id,-1,avoid);if(strict&&avoid.includes(q.signature))return null;return item(q)}
 function refreshLessonThemes(id){let l=state.lessons[id];if(!l)return;if(!allowedWorld(l.item.q.world)&&!startedItem(l.item)){l.retiredExamples=[...new Set([...(l.retiredExamples||[]),l.item.q.signature])];l.item=replacementItem(l.item)}if(!allowedWorld(l.example.world)){let avoid=avoidFor(id);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),l.example.signature])];l.example=make(id,undefined,avoid);if(l.example.signature===l.item.q.signature)l.example=make(id,-1,avoid)}}
 function refreshWorkThemes(s){if(!s||s.index>=s.items.length)return;let pending=s.items.slice(s.index);if(!pending.some(x=>!allowedWorld(x.q.world)&&!startedItem(x)))return;
@@ -650,10 +657,10 @@ function refreshWorkThemes(s){if(!s||s.index>=s.items.length)return;let pending=
 }
 function preservedThemeNote(q,x){return !allowedWorld(q.world)&&startedItem(x)?`<p class="small" role="note">${T('Conservamos esta pregunta porque ya la habías empezado. Las siguientes se adaptan a tus gustos.','We kept this question because you had already started it. The next ones follow your interests.')}</p>`:''}
 function seenInHistory(q,own){
-  const r=record(q.id),l=state.lessons[q.id],key=q.signature;
-  if(r.practiced.includes(key)||r.auto.includes(key)||r.legacySeen?.includes(key))return true;
-  if(l&&(l.example.signature===key||l.retiredExamples?.includes(key)||(l.item!==own&&l.item.q.signature===key)))return true;
-  return Object.values(state.work).some(s=>s.items.some(x=>x!==own&&x.q.signature===key&&startedItem(x)));
+  const r=record(q.id),l=state.lessons[q.id],key=q.signature,alias=pairAlias(key),same=k=>k===key||(!!alias&&k===alias);
+  if(r.practiced.some(same)||r.auto.some(same)||r.legacySeen?.some(same))return true;
+  if(l&&(same(l.example.signature)||l.retiredExamples?.some(same)||(l.item!==own&&same(l.item.q.signature))))return true;
+  return Object.values(state.work).some(s=>s.items.some(x=>x!==own&&same(x.q.signature)&&startedItem(x)));
 }
 function item(q){
   return {q,seenBefore:seenInHistory(q),draft:'',attempts:0,hints:0,checked:false,ok:false,finished:false,
@@ -824,7 +831,11 @@ function countOrganizer(q,x){
  return `<details class="i3-organizer" ${x.organizer?'open':''}><summary>${T('Organiza tus ideas (opcional)','Organise your ideas (optional)')}</summary><label for="count-notes">${T('Anota tus cálculos o una lista de posibilidades. Para dibujar un árbol o una tabla, puedes usar tu cuaderno.','Write your calculations or a list of possibilities. To draw a tree or table, you can use your notebook.')}</label><textarea id="count-notes" rows="4" maxlength="4000">${esc(x.organizer||'')}</textarea><p class="small">${T('Usar este espacio no cuenta como pista. Se guarda con esta pregunta.','Using this space does not count as a hint. It is saved with this question.')}</p></details>`;
 }
 function countPrompt(q,example=false){
- if(q.id==='method'||q.countingV===2)return themedQuestion(q,example?'p':'h3');
+ if(q.countingV===2){
+ let parts=displayAsk(q).split('\n'),last=parts.pop(),tag=example?'p':'h3';
+ return `<div class="i3b-data" ${example?'':'id="i3-data"'}>${parts.map(p=>`<p>${math(p)}</p>`).join('')}</div><${tag} class="question">${math(last)}</${tag}>`;
+ }
+ if(q.id==='method')return themedQuestion(q,example?'p':'h3');
  let d=countData(q),names=q.visual.names,t=sets(q.world);
  return `<div ${example?'':'id="i3-data"'} class="i3-data"><p><strong>${esc(tr(t[0]))}</strong> · ${T('Elige una opción de cada categoría.','Choose one option from each category.')}</p><div class="i3-categories">${names.map((row,i)=>`<section><h4>${esc(tr(t[i+1]))}</h4><ul>${row.map(name=>`<li>${esc(tr(name))}</li>`).join('')}</ul></section>`).join('')}</div>${d.blocked?`<div class="i3-restrictions"><strong>${T('No se permite:','Not allowed:')}</strong> ${Array.from({length:d.blocked},(_,i)=>esc(tr(names[0][i])+' + '+tr(names[1][0]))).join('; ')}</div>`:''}</div><${example?'p':'h3'} class="question">${T('¿Cuántas elecciones completas son posibles?','How many complete choices are possible?')}</${example?'p':'h3'}>`;
 }
@@ -863,7 +874,7 @@ function countExample(q){
 function ensureCountExample(l){
  if(!countData(l.item.q))return;
  let e=countData(l.example);
- if(l.item.q.countingV===2){let d=sequencePairData(l.item.q);if(!e||l.example.countingV!==2||l.example.signature===l.item.q.signature||(l.item.q.id==='code'?(e.repeat!==d.repeat||e.a>5||e.b>2):e.n>5||e.diagnose)){let old=l.example.signature;l.example=seqPairExample(l.item.q);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])]}return}
+ if(l.item.q.countingV===2){let d=sequencePairData(l.item.q);if(!e||l.example.countingV!==2||l.example.signature===l.item.q.signature||(l.item.q.id==='code'?(e.repeat!==d.repeat||e.a>5||e.b>2):e.n>5||e.n===d.n||e.diagnose)){let old=l.example.signature;l.example=seqPairExample(l.item.q);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])]}return}
  if(!e||l.example.signature===l.item.q.signature||(l.item.q.id==='method'?e.k===countData(l.item.q).k||e.a>3||e.b>3||(e.c??2)>2:e.a*e.b*e.c>12)){
  let old=l.example.signature;l.example=countExample(l.item.q);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])]}
 }
