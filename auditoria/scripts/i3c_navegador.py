@@ -44,6 +44,7 @@ def run(page, device):
     expect(page.locator("#visual .i3c-prime-tree")).to_have_count(0)
     capture(page,device,"01_divisores")
     page.locator("#visual .i3c-tool summary").click()
+    page.locator("#i3c-factor").focus()
     page.locator("#i3c-factor").select_option("5")
     expect(page.locator("#i3c-factor-result")).to_contain_text("resto 2")
     expect(page.locator("#i3c-factor")).to_be_focused()
