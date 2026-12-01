@@ -262,7 +262,7 @@ function factorContext(w,n){
 }
 function factorsQ(w,n=pick(FACTOR_BANK)){
  let c=factorContext(w,n),d=factorList(n),p=primePowers(n);
- let task=B('Escribe todos los tamaños de grupo posibles si los grupos deben tener el mismo número de elementos y no puede sobrar ninguno. Incluye cada divisor una sola vez.','List all possible group sizes if all groups must contain the same number of items and none can be left over. Include each factor once.');
+ let task=B('Escribe todos los tamaños de grupo posibles si los grupos deben tener el mismo número de elementos y no puede sobrar ninguno. Incluye cada divisor una sola vez. Sepáralos con espacios o comas.','List all possible group sizes if all groups must contain the same number of items and none can be left over. Include each factor once. Separate them with spaces or commas.');
  return Q(c[0]+'\n'+task[0],c[1]+'\n'+task[1],d.length,`${n} = ${p.map(([v,e])=>e===1?v:`${v}^${e}`).join(' × ')}. Divisores: ${d.join(', ')}.`,`${n} = ${p.map(([v,e])=>e===1?v:`${v}^${e}`).join(' × ')}. Factors: ${d.join(', ')}.`,'Busca parejas de enteros positivos cuyo producto sea el número dado.','Find pairs of positive whole numbers whose product is the given number.',{countingV:3,mathData:[n],type:'list',list:d,world:w,sim:w>=0,reason:true});
 }
 function rectContext(w,a,b){
@@ -918,7 +918,7 @@ function powerTable(n){
  let pp=primePowers(n),last=pp.at(-1),rows=[{v:1,label:[]}];
  for(let [p,e] of pp.slice(0,-1)){rows=rows.flatMap(r=>Array.from({length:e+1},(_,i)=>({v:r.v*p**i,label:[...r.label,`${p}^${i}`]})))}
  let cols=Array.from({length:last[1]+1},(_,i)=>last[0]**i);
- return `<div class="scroll"><table class="i3-method-table i3c-power-table"><caption>${T('Elige un exponente de cada primo. Cada producto es un divisor.','Choose an exponent for each prime. Each product is a factor.')}</caption><thead><tr><th scope="col">${T('Factores','Factors')}</th>${cols.map((_,i)=>`<th scope="col">${math(last[0]+'^'+i)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r.label.length?math(r.label.join(' × ')):'1'}</th>${cols.map(c=>`<td>${r.v*c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ return `<p class="small">${T('Para cada primo, elige un exponente desde 0 hasta el que aparece en la factorización. La potencia con exponente 0 vale 1.','For each prime, choose an exponent from 0 to its exponent in the factorisation. A power with exponent 0 equals 1.')}</p><div class="scroll"><table class="i3-method-table i3c-power-table"><caption>${T('Elige un exponente de cada primo. Cada producto es un divisor.','Choose an exponent for each prime. Each product is a factor.')}</caption><thead><tr><th scope="col">${T('Factores','Factors')}</th>${cols.map((_,i)=>`<th scope="col">${math(last[0]+'^'+i)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r.label.length?math(r.label.join(' × ')):'1'}</th>${cols.map(c=>`<td>${r.v*c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function factorTrialText(n,d){if(n%d===0)return `${d} × ${n/d} = ${n}`;return T(`${n} ÷ ${d} da resto ${n%d}. No es un divisor.`,`${n} ÷ ${d} leaves remainder ${n%d}. It is not a factor.`)}
 function factorTrialHTML(q,x){
