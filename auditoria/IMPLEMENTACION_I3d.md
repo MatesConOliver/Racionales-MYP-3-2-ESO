@@ -27,6 +27,6 @@ Los cuatro objetivos de Conteo conservan las diez familias originales. La cobert
 ## Evidencias y límites
 - 62/62 pruebas de lógica y 33/33 recorridos Chromium comunicados por el profesor sobre el HTML previo al ajuste visual (blob f1328a4; revisión d8d2023). Se incluyen las regresiones de I1–I3c y las tres plataformas emuladas de I3d.
 - Cinco capturas de I3d revisadas: ejemplo y solución de caminos, experimentación de saludos, selección de regla y aplicación. Los recuentos mostrados son correctos.
-- Falta validar en navegador los dos ajustes visuales posteriores, sin modificación de reglas de dominio, guardado ni cálculo. Repetir I3d y lógica; mantener las pruebas completas para el siguiente paquete.
+- Validación final comunicada por el profesor sobre 1e1bdf4 (blob HTML 3137b180694fc573f18bec7c72ff79ebfd9b8fc8): 62/62 pruebas de lógica y 3/3 recorridos Chromium I3d, con las nuevas comprobaciones de contraste y etiquetas. Las dos capturas finales confirman texto blanco en A/B y parejas completas en una línea. Los 30 recorridos anteriores pasaron sobre d8d2023; los cambios posteriores se limitan a presentación de I3d. Repetir batería completa en I4.
 - Pendientes Safari/WebKit, iPad físico y lectores de pantalla reales. I7 completará el muestreo de traducciones/contextos y la revisión global.
 - No se cambia PKM, no se despliega y no se fusiona en main.
