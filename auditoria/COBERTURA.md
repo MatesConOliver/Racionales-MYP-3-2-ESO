@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **en curso: objetivo 1 auditado**, objetivos 2-4 pendientes · 4+ pendientes.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **en curso: objetivos 1 y 2 auditados**, objetivos 3-4 pendientes · 4+ pendientes.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -88,9 +88,16 @@
 | 1 Exploración «Explora: la misma cantidad» | Abrir explorador | ✓ | – | – | – | Cubierto (no tiene preguntas ni resumen) | B3-02 | b3_o1_explora.py |
 | 1 Practicar «Amplificar» | 10 cargas, 3 errores típicos, pistas, solución | ✓ | – | – | – | Cubierto | B3-01, B3-03, B3-04 | b3_o1_practicar_probe.py, b3_o1_errores.py, b3_o1_formato_amplificar.py |
 | 1 Practicar «Simplificar» | 10 cargas, sin reducir/decimal/valor distinto, negativos, n/n | ✓ | – | – | – | Cubierto | B3-01, B3-03, B3-04 | b3_o1_errores.py, b3_o1_formato_simplificar.py, b3_o1_signos_unidad.py |
-| 1 Desafío | 2 de 3 preguntas respondidas | ✓ | – | – | – | **Parcial** (tercera pregunta, −15/9, no respondida; resumen final y progreso no vistos) | B3-04 | b3_o1_desafio.py |
+| 1 Desafío | 2 de 3 preguntas respondidas (amplificar y 3/3); la tercera, −15/9, se vio sin responder | ✓ | – | – | – | **Parcial** (tercera pregunta, −15/9, no respondida; resumen final y progreso no vistos) | B3-04 | b3_o1_desafio.py |
 | 1 Causas en código | `def('equiv')`, `def('reduce')`, `feedback()`, `assess()`, `labData()`, `eqSamples` | – | – | – | – | Cubierto en lo necesario | ampliaciones | – |
-| 2, 3, 4 | – | – | – | – | – | **No iniciados** | – | – |
+| 2 Pantalla del objetivo + 3 Aprender | lectura, pregunta, ejemplo resuelto | ✓ | – | – | – | Cubierto | B3-06, B3-09 | b3_o2_scan.py, b3_o2_ejemplos.py |
+| 2 Practicar «Significados» | 8 cargas, opciones, pistas, solución | ✓ | – | – | – | Cubierto | B3-06, B3-08, B3-09 | b3_o2_banco.py, b3_o2_tipo0.py, b3_o2_tipo0b.py, b3_o2_pistas.py |
+| 2 Practicar «Parte de una unidad» | 8 cargas, 5 errores plausibles + texto, pistas, solución | ✓ | – | – | – | Cubierto | B3-06, B3-09, B3-10 | b3_o2_banco.py, b3_o2_errores.py, b3_o2_pistas.py |
+| 2 Practicar «La unidad de referencia» | 8 cargas, 4 errores, equivalente 12/3, pistas, solución | ✓ | – | – | – | Cubierto | B3-07, B3-09, B3-11 | b3_o2_banco.py, b3_o2_errores.py, b3_o2_pistas.py |
+| 2 Desafío | – | – | – | – | – | **No probado** | – | – |
+| 2 Referencia «Significado fracción.pdf» | 5 páginas renderizadas y vistas | – | – | – | – | Cubierto (visual, sin OCR) | B3-06 | render_pdf_paginas.py |
+| 2 Causas en código | `def('meaning')`, `partQ`, `facts`, `def('wholecheck')` | – | – | – | – | Cubierto en lo necesario | B3-07…B3-11 | – |
+| 3, 4 | – | – | – | – | – | **No iniciados** | – | – |
 
 ## Limitaciones (Bloque 3, objetivo 1)
 - Solo iPad emulado y español (decisión de la petición); móvil, PC e inglés pendientes (afecta al explorador y a la barra con muchas partes).
@@ -100,10 +107,16 @@
 - «Significado fracción» no consultado en profundidad (sin OCR); las comprobaciones sobre unidad/papiro quedan para los objetivos 2-3.
 - Tamaño del banco extraído del código (`ri()` rangos), no de un muestreo exhaustivo.
 
+## Limitaciones (Bloque 3, objetivo 2)
+- Solo iPad y español; Desafío del objetivo no recorrido (3 tipos = 3 preguntas; progreso y «Ya sé hacerlo» no verificados).
+- Solo mundos Videojuegos + Deportes; el banco de `meaning`/`wholecheck` se obtuvo de 8 cargas por tipo y del código; `facts` listado en B3-10.
+- No se comprobó si la barra de «Parte de una unidad» aparece tras un acierto directo (se vio con «Ver solución»).
+- El PDF escaneado se inspeccionó a baja resolución (70 dpi); suficiente para ver figuras y enunciados, no se transcribió manuscrito completo.
+
 ## Trasladado
-- Objetivos 2-4 del Espacio 2 (significado, unidad, reconstrucción, up and down, conversiones): especialmente **aceptación de construcciones distintas, impropias, longitud vs. área, fracción de referencia**.
+- Objetivos 3-4 del Espacio 2 (unidad, reconstrucción, up and down, conversiones): especialmente **aceptación de construcciones distintas, impropias, longitud vs. área, fracción de referencia**.
 - Medir el tamaño de banco y la presencia de temas en cada familia (criterio de variedad del profesor, B2-16).
 - Comprobar que cada exploración del espacio termina con síntesis (B2-19).
 
 # Punto exacto desde el que continuar
-Bloque 3, **objetivo 2** «Entiendo qué representa una fracción» (Home → Entrar al Espacio 2 → Abrir n.º 2). El objetivo 1 está auditado (B3-01…B3-05). Estado de partida: `localStorage` limpio; `auditoria/scripts/b3_common.py` ofrece `obj2(s, n)` (n = 0..3) sobre `b2_common.home()`. Ningún cambio implementado en el HTML.
+Bloque 3, **objetivo 3** «Reconstruyo la unidad» (Home → Entrar al Espacio 2 → `obj2(s, 2)`; 5 tipos: `upbar`, `uparea`, `uptarget`, `uptriangle` + uno más). Objetivos 1 (B3-01…B3-05) y 2 (B3-06…B3-11) auditados. Antes de empezar: releer las páginas 1-5 de «Significado fracción.pdf» (`render_pdf_paginas.py Significado`), que son la referencia directa de este objetivo (papiro 5/3 u, figuras en T, L y triángulo con «1 = ?»), y el artículo up and down. Pendiente de verificar allí: reconstrucción desde impropias, aceptación de construcciones válidas distintas, longitud vs. área. Estado: `localStorage` limpio; `b3_common.py` ofrece `obj2(s, n)` (n = 0..3). Ningún cambio implementado en el HTML.
