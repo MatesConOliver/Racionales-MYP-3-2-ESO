@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **en curso: objetivos 1, 2 y 3 auditados**, objetivo 4 pendiente · 4+ pendientes.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4+ pendientes.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -106,7 +106,15 @@
 | 3 Desafío (5 preguntas) | **no ejecutado**; solo conocido por pantalla y código | – | – | – | – | **No probado por interacción** | – | – |
 | 3 Causas en código | `upQ`, `visual()` (strip/area), controles `build`, `assess()`, `exploreItems(5)` | – | – | – | – | Cubierto en lo necesario | B3-12…B3-19 | – |
 | Referencia PDF (5 págs. en `/tmp/sig_*.png`) y artículo up and down | contraste de ideas T/L/triángulo/papiro con las familias | – | – | – | – | Cubierto | B3-13 | – |
-| 4 | – | – | – | – | – | **No iniciado** | – | – |
+| 3 B3-16 comprobación | revisión de registros/script y código de `exploreItems(5)` | – | – | – | – | Error del **informe** (mezcla de dos recorridos, N=15 y N=20); la app conserva los datos (único `k`); sin nueva prueba | B3-16 | b3_o3_explora.py |
+| 4 Pantalla + 4 Aprender + ejemplos | lectura (sin figuras, svg=0) | ✓ | – | – | – | Cubierto | B3-20, B3-25 | b3_o4_scan.py |
+| 4 Practicar ×4 tipos | 6 cargas por tipo, bancos | ✓ | – | – | – | Cubierto | B3-21, B3-22, B3-23 | b3_o4_scan.py |
+| 4 Validación (decimal, unidades, %, exacto) | equivalentes, no reducido, coma/punto, `%`, errores típicos | ✓ | – | – | – | Cubierto (una carga por caso) | B3-24 | b3_o4_valida.py, b3_o4_ayudas.py |
+| 4 Pistas y soluciones ×4 | 2 pistas + solución | ✓ | – | – | – | Cubierto | B3-25 | b3_o4_ayudas.py |
+| 4 Exploración | no existe (0 «Explorar») | ✓ | – | – | – | Verificado ausencia | B3-25 | b3_o4_ayudas.py |
+| 4 Desafío (4 preguntas) | recorrido completo respondiendo bien; sin errores ni progreso | ✓ | – | – | – | **Parcial** (feliz camino; sin errores, progreso ni «Ya sé hacerlo») | B3-25 | b3_o4_desafio.py |
+| 4 Causas en código y adecuación MathBits | `def('decimal'|'unit'|'percent'|'recurring')`, `decimalFacts` | – | – | – | – | Cubierto | B3-20…B3-24 | – |
+| Síntesis del Bloque 3 | veredicto, carencias, pendientes | – | – | – | – | Redactada en HALLAZGOS.md | – | – |
 
 ## Limitaciones (Bloque 3, objetivo 1)
 - Solo iPad emulado y español (decisión de la petición); móvil, PC e inglés pendientes (afecta al explorador y a la barra con muchas partes).
@@ -130,10 +138,19 @@
 - No se verificó la fidelidad visual de la figura dada frente a la fracción (p. ej. que el triángulo ocupe exactamente 2 casillas): inspección visual en captura únicamente.
 - PDF: figuras T/L/triángulo/papiro contrastadas visualmente a 70 dpi; no se transcribieron las fichas completas.
 
+## Limitaciones (Bloque 3, objetivo 4)
+- Solo iPad/español. Cada caso de validación se probó en **una** carga (valores aleatorios); `−` en decimal con signo negativo no se probó en esta ronda; no se probó teclado ni lector de pantalla.
+- Desafío del obj. 4: solo camino feliz (4/4 correctas). Progreso persistente y «Nueva ronda» no verificados.
+- Adecuación curricular leída en el texto extraído (no visual); porcentajes y aproximación se valoraron como contenido secundario según ella.
+
+## Pruebas pendientes del Bloque 3 (resumen)
+- Desafío: obj. 1 (tercera pregunta −15/9 sin responder), obj. 2 y obj. 3 **no ejecutados**; obj. 4 sin errores.
+- Móvil, PC e inglés; explorador de obj. 3 con N distintos en captura; muestreo estadístico de bancos; fichas completas del PDF.
+
 ## Trasladado
 - Objetivos 3-4 del Espacio 2 (unidad, reconstrucción, up and down, conversiones): especialmente **aceptación de construcciones distintas, impropias, longitud vs. área, fracción de referencia**.
 - Medir el tamaño de banco y la presencia de temas en cada familia (criterio de variedad del profesor, B2-16).
 - Comprobar que cada exploración del espacio termina con síntesis (B2-19).
 
 # Punto exacto desde el que continuar
-Bloque 3, **objetivo 4** «Cambio de representación y unidad» (Home → Entrar al Espacio 2 → `obj2(s, 3)`; 4 tipos). Objetivos 1 (B3-01…B3-05), 2 (B3-06…B3-11) y 3 (B3-12…B3-19) auditados y registrados. Antes de empezar: ver si el objetivo 4 retoma «misma cantidad, otra unidad» (B3-07), la comprobación de que la figura importa (B3-12) y la síntesis de la exploración (B3-16); no repetir pruebas generales de navegación. Estado: `localStorage` limpio; `b3_common.py` ofrece `obj2(s, n)` y `b3_o3_common.py` helpers de construcción (`piezas`, `pintar`, `comprobar`). Ningún cambio implementado en el HTML (hash `0c2de043005057641a3d65f61f681807342dcd0f`).
+**Bloque 4** (siguiente espacio del menú; no iniciado). Bloque 3 cerrado con cobertura razonable (objetivos 1-4, B3-01…B3-25, síntesis en HALLAZGOS.md). Antes de empezar: recorrer desde Home el siguiente Espacio con `b3_common.py` (`home`, `obj2` adaptado) y releer los pendientes transversales (bancos, feedback genérico, síntesis en exploraciones). Opcional: ejecutar los Desafíos pendientes del Bloque 3. Estado: `localStorage` limpio. Ningún cambio en el HTML (hash `0c2de043005057641a3d65f61f681807342dcd0f`).
