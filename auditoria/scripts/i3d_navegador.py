@@ -42,6 +42,9 @@ def run(page,device):
     page.locator('[data-route-note="9"]').fill("3")
     page.locator('[data-route-note="10"]').fill("6")
     expect(page.locator("#i3d-route-map svg text").filter(has_text="6")).to_be_visible()
+    assert page.locator("#visual .i3d-endpoint-text").count()==2
+    for el in page.locator("#visual .i3d-endpoint-text").all():
+        assert el.evaluate("e=>getComputedStyle(e).fill")=="rgb(255, 255, 255)"
     capture(page,device,"01_rutas")
     snap=page.evaluate("JSON.stringify(current())")
     tap(page,"lang")
@@ -114,6 +117,7 @@ def run(page,device):
         for k in range(total):
             page.locator(f'[data-greet-mark="{k}"]').check()
         if n==5:
+            assert page.locator(".i3d-greet-pairs label").evaluate_all("els=>els.every(e=>getComputedStyle(e).whiteSpace==='nowrap' && e.scrollWidth<=e.clientWidth+1)")
             capture(page,device,"03_experimenta")
         page.locator("#answer").fill(str(total))
         tap(page,"check")
