@@ -30,6 +30,10 @@ const cases=[
   [
     "Microlección independiente, feedback y ayudas ES/EN",
     "(()=>{state=fresh();state.onboard=true;teaching('restrict');let l=state.lessons.restrict;let q=countTreeQ(-1,true,3,2,2,2);q.id='restrict';q.signature=coreSig(q);l.item=item(q);render();let x=current();if(l.example.signature===q.signature||!app.innerHTML.includes('Observa un ejemplo'))throw Error('example');x.treeFill=['1','1'];x.draft='12';check();if(!app.innerHTML.includes('incompatibles'))throw Error('feedback');giveHint();giveHint();state.lang='en';render();if(!app.innerHTML.includes('Find the intermediate step'))throw Error('hint');giveHint();return x.finished&&!x.ok&&validState(state)})()"
+  ],
+  [
+    "96 estructuras de método en 13 mundos, ejemplo de contraste",
+    "(()=>{let keys=new Set(),total=0;for(let w=-1;w<12;w++)for(let k=0;k<4;k++)for(let a=2;a<=5;a++)for(let b=2;b<=4;b++)for(let c=2;c<=(k===0||k===2?2:4);c++){let q=methodQ(w,k,a,b,c);q.id='method';q.signature=coreSig(q);if(!validQuestion(q)||q.choices.length!==3||!q.choices.some(c=>JSON.stringify(c)===JSON.stringify(q.correct)))throw Error('method');let e=countExample(q);if(!validQuestion(e)||countData(e).k===k)throw Error('example');keys.add(q.signature);total++}return keys.size===96&&total===1248})()"
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
