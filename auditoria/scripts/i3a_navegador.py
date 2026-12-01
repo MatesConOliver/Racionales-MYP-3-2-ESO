@@ -41,6 +41,7 @@ def run(page, device):
     set_question(page, "tree", 3,2,2)
     assert page.evaluate("state.lessons.tree.example.signature!==current().q.signature")
     expect(page.locator(".i2b-example .choice-tree")).to_be_visible()
+    expect(page.locator(".i3-example")).to_have_attribute("open","")
     expect(page.locator("#visual [data-gap-node]")).to_have_count(2)
     expect(page.locator("#i3-data .i3-categories section")).to_have_count(3)
     expect(page.locator("#answer")).to_have_attribute("placeholder","")
@@ -50,6 +51,10 @@ def run(page, device):
     page.locator("#answer").fill("12")
     tap(page,"check")
     expect(page.locator("#i2c-feedback")).to_contain_text("Completa las ramas")
+    expect(page.locator(".i2b-example .choice-tree")).not_to_be_visible()
+    page.locator(".i3-example summary").click()
+    expect(page.locator(".i2b-example .choice-tree")).to_be_visible()
+    page.locator(".i3-example summary").click()
     assert page.evaluate("current().attempts===0 && !current().finished")
     page.locator("#i3gap-0").select_option("0")
     page.locator("#i3gap-1").select_option("1")
@@ -116,10 +121,14 @@ def run(page, device):
     page.evaluate("""() => {
       teaching('method');
       let q=methodQ(-1,2,3,4,2);q.id='method';q.signature=coreSig(q);
-      state.lessons.method.item=item(q);render();
+      state.lessons.method.item=item(q);
+      let e=methodQ(-1,0,2,3,2);e.id='method';e.signature=coreSig(e);
+      state.lessons.method.example=e;render();
     }""")
     assert page.evaluate("countData(state.lessons.method.example).k!==countData(current().q).k")
     expect(page.locator(".choices input")).to_have_count(3)
+    expect(page.locator(".i3-method-table td")).to_have_count(6)
+    expect(page.locator(".i3-method-table")).to_be_visible()
     expect(page.locator(".question").last).to_contain_text("único recuerdo")
     capture(page, device, "05_metodo")
     correct=page.evaluate("current().q.choices.findIndex(c=>JSON.stringify(c)===JSON.stringify(current().q.correct))")
@@ -127,6 +136,7 @@ def run(page, device):
     tap(page,"check")
     assert page.evaluate("current().ok && validState(state)")
     expect(page.locator(".feedback")).to_contain_text("3 + 4")
+    expect(page.locator(".i3-method-table")).not_to_be_visible()
     print(f"PASS {device}: microlección, ramas, restricciones, novedad, organización, método y guardado", flush=True)
 
 def main():
