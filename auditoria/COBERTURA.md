@@ -1,7 +1,7 @@
 # COBERTURA — Auditoría de «Level Up: Números racionales»
 
 **Archivo auditado:** `racionalesMYP3.html` (sin modificar; blob Git `0c2de043…`). **Marco:** `AUDITORIA_Level_Up_2ESO.md` (ya disponible). Cada bloque indica su propio entorno; las limitaciones de un bloque no se extrapolan a los demás.
-**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4+ pendientes.
+**Bloques:** 1 (primera entrada → primer objetivo) cerrado · 2 (Conteo) cerrado con cobertura razonable · 3 (Espacio 2) **objetivos 1-4 auditados; cerrado con cobertura razonable (Desafíos 1-3 pendientes)** · 4 (Espacio 3 «Más allá del cero») **en curso: objetivo 1 auditado; objetivos 2-3 pendientes** · 5+ pendientes.
 
 # BLOQUE 1 — primera entrada → primer objetivo recomendado
 **Entorno (histórico):** Playwright + Chromium 157 headless; móvil 390×844 (táctil emulado) y escritorio 1280×800; `file://` **sin red**; locale es-ES. Sesión anterior de otro agente; sus scripts no están en el repositorio.
@@ -114,6 +114,7 @@
 | 4 Exploración | no existe (0 «Explorar») | ✓ | – | – | – | Verificado ausencia | B3-25 | b3_o4_ayudas.py |
 | 4 Desafío (4 preguntas) | recorrido completo respondiendo bien; sin errores ni progreso | ✓ | – | – | – | **Parcial** (feliz camino; sin errores, progreso ni «Ya sé hacerlo») | B3-25 | b3_o4_desafio.py |
 | 4 Causas en código y adecuación MathBits | `def('decimal'|'unit'|'percent'|'recurring')`, `decimalFacts` | – | – | – | – | Cubierto | B3-20…B3-24 | – |
+| 4 Comprobación puntual «36 s … 12/60» (B3-25) | 8 cargas de Aprender «Conversiones» comparando enunciado y ejemplo | ✓ | – | – | – | Error del **informe** (mezcla del enunciado de 36 s con el ejemplo de 12 s); la app es coherente | B3-25 | b3_o4_ejemplo_unit.py |
 | Síntesis del Bloque 3 | veredicto, carencias, pendientes | – | – | – | – | Redactada en HALLAZGOS.md | – | – |
 
 ## Limitaciones (Bloque 3, objetivo 1)
@@ -148,9 +149,33 @@
 - Móvil, PC e inglés; explorador de obj. 3 con N distintos en captura; muestreo estadístico de bancos; fichas completas del PDF.
 
 ## Trasladado
-- Objetivos 3-4 del Espacio 2 (unidad, reconstrucción, up and down, conversiones): especialmente **aceptación de construcciones distintas, impropias, longitud vs. área, fracción de referencia**.
-- Medir el tamaño de banco y la presencia de temas en cada familia (criterio de variedad del profesor, B2-16).
-- Comprobar que cada exploración del espacio termina con síntesis (B2-19).
+- *(Resuelto: los objetivos 3-4 del Espacio 2 se auditaron; ver arriba.)* Persiste: medir el tamaño de banco y la presencia de temas (criterio de variedad del profesor, B2-16; en B3-22 distinguir variedad numérica de conceptual/temática) y comprobar que cada exploración termina con síntesis (B2-19; el profesor admite exploraciones pequeñas integradas en «Aprende con Nova»).
+
+# BLOQUE 4 — Más allá del cero (Espacio 3)
+**Entorno:** Codespaces, Playwright + Chromium, `file://` con red, iPad 820×1180 táctil emulado, español, Videojuegos + Deportes, `localStorage` limpio por prueba. Respuestas correctas deducidas de la posición del marcador en el DOM o del enunciado; código abierto **después** y solo para causas. Referencias: adecuación MathBits A2-A3-A4 (texto, secciones de recta/densidad/valor absoluto) y MathBits «Números racionales» (recta, fichas 16-23). Criterios MYP, LOMLOE y PDF de fracciones no releídos (no pertenecen al objetivo 1).
+**Espacio 3 (3 objetivos):** 1 Coloco racionales en la recta (`line`, `place`) · 2 Comparo y encuentro números intermedios (3 tipos) · 3 Distingo opuesto, valor absoluto y distancia (3 tipos). **Esta sesión: solo el objetivo 1.**
+
+| Obj / elemento | Modos | iPad | Móvil | PC | Inglés | Estado | Hallazgos | Script |
+|---|---|---|---|---|---|---|---|---|
+| Pantalla del espacio y del objetivo 1 | lectura, capturas | ✓ | – | – | – | Cubierto | B4-05 | b4_o1_scan.py |
+| 1 Aprender «Leer la recta» y «Colocar un racional» | lectura, 8 ejemplos resueltos por tipo | ✓ | – | – | – | Cubierto | B4-03 | b4_o1_scan.py, b4_o1_ejemplo.py |
+| 1 Practicar «Leer la recta» | 12 cargas, 7 errores plausibles, formatos (punto, coma, equivalente, +), 2 pistas, solución | ✓ | – | – | – | Cubierto | B4-01…B4-04 | b4_o1_banco.py, b4_o1_leer.py |
+| 1 Practicar «Colocar un racional» | 12 cargas, stepper (topes, +/−), 5 errores, formatos (decimal, equivalente, mixto), atajo de escribir el valor, pistas, solución | ✓ | – | – | – | Cubierto | B4-01…B4-05 | b4_o1_banco.py, b4_o1_colocar.py, b4_o1_desafio.py |
+| 1 Desafío (3 preguntas) | un fallo deliberado + 2 aciertos; pantalla final | ✓ | – | – | – | **Parcial** (sin 3/3, sin «Nueva ronda», sin progreso/«Ya sé hacerlo») | B4-05 | b4_o1_desafio.py |
+| 1 Exploración | no existe (0 «Explorar») | ✓ | – | – | – | Verificado ausencia | B4-03 | b4_o1_scan.py |
+| 1 Causas en código | `def('line')`, `def('place')` | – | – | – | – | Cubierto en lo necesario (renderizado SVG y validación no leídos) | B4-01, B4-02 | – |
+| 2 y 3 | – | – | – | – | – | **No iniciados** | – | – |
+
+## Limitaciones (Bloque 4, objetivo 1)
+- Solo iPad/español; sin teclado iOS, lector de pantalla ni zoom; arrastre real del marcador no probado (solo stepper y campo).
+- Banco muestreado con 12 cargas por tipo y confirmado en el código (`d∈{2,3,4,5}`, `n∈[−2d,2d]`); no se leyó el `svg` de `visual()` ni el validador.
+- Desafío: no se completó 3/3; progreso persistente y «Nueva ronda» no verificados.
+- No se verificó la apariencia en móvil/PC ni en inglés.
+
+## Pendiente del Bloque 4
+- Objetivo 2 (comparar, ordenar, densidad/intermedios) y 3 (opuesto, valor absoluto, distancia); en ellos: justificación de comparaciones, atajos, respuestas abiertas válidas, densidad.
+- Operaciones aditivas (suma/resta y consulta del explorador de equivalencias sin perder la respuesta) pertenecen al Espacio 4, no a este bloque.
+- Pendientes heredados del Bloque 3 (Desafíos 1-3, móvil/PC/inglés, muestreo estadístico) siguen sin repetirse.
 
 # Punto exacto desde el que continuar
-**Bloque 4** (siguiente espacio del menú; no iniciado). Bloque 3 cerrado con cobertura razonable (objetivos 1-4, B3-01…B3-25, síntesis en HALLAZGOS.md). Antes de empezar: recorrer desde Home el siguiente Espacio con `b3_common.py` (`home`, `obj2` adaptado) y releer los pendientes transversales (bancos, feedback genérico, síntesis en exploraciones). Opcional: ejecutar los Desafíos pendientes del Bloque 3. Estado: `localStorage` limpio. Ningún cambio en el HTML (hash `0c2de043005057641a3d65f61f681807342dcd0f`).
+**Bloque 4, objetivo 2** «Comparo y encuentro números intermedios» (Espacio 3; 3 tipos, incluye densidad). El objetivo 1 está auditado (B4-01…B4-05). Bloque 3 cerrado con cobertura razonable (B3-01…B3-25; pruebas pendientes arriba, no se repiten salvo petición). Usar `b4_common.py` (`home`, `obj3(s,n)`); `localStorage` limpio. Ningún cambio en el HTML (blob `0c2de043005057641a3d65f61f681807342dcd0f`).
