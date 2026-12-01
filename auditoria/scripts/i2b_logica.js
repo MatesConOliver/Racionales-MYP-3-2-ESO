@@ -38,6 +38,10 @@ const cases=[
   [
     "Revisión visual: feedback antes del dibujo y solución sin penalización visual",
     "(()=>{state=fresh();state.onboard=true;teaching('equiv');let l=state.lessons.equiv;l.item=item(explicitEquiv(3,5,4,true));l.example=explicitEquiv(2,3,2,true);render();current().draft='18';check();if(!app.innerHTML.includes('Todavía no es correcto.'))throw Error('feedback');for(let i=0;i<3;i++)giveHint();let h=app.innerHTML,idx=h.indexOf('feedback i2b-study'),pic=h.indexOf('i2b-picture',idx);return idx>=0&&pic>idx&&h.includes('data-act=\"learnretry\"')&&h.includes('class=\"i2b-more\"')&&validState(state)})()"
+  ],
+  [
+    "90 variantes de práctica: iniciar microlección no cambia borrador ni novedad",
+    "(()=>{for(let d=2;d<=6;d++)for(let n=1;n<d;n++)for(let k=2;k<=4;k++)for(let top of [true,false]){state=fresh();state.onboard=true;start(6,'practice','equiv');let key=state.active,w=state.work[key];w.items=[item(explicitEquiv(n,d,k,top))];render();let x=current();x.draft='7/';giveHint();let before=JSON.stringify(x);go('home');teaching('equiv');let l=state.lessons.equiv;if(sameEquivData(x.q,l.item.q)||sameEquivData(x.q,l.example)||sameEquivData(l.item.q,l.example))throw Error('overlap');go('exercise',key);if(JSON.stringify(current())!==before)throw Error('draft '+x.q.signature)}return true})()"
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
