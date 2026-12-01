@@ -66,19 +66,27 @@ def run(page,device):
     # Challenge has neither computed arrivals nor a guided note grid.
     page.evaluate("""() => {
         start(3,'auto');let w=state.work[state.active];
-        let a=routesQ(-1,4,3),b=routesQ(-1,3,4);
-        for(let q of [a,b]){q.id='routes';q.signature=coreSig(q)}
-        w.items=[item(a),item(b)];w.index=0;render();
+        for(let [x,y] of [[4,3],[4,2],[3,2],[4,4],[3,3]]){
+            if(x===y)continue;
+            let a=routesQ(-1,x,y),b=routesQ(-1,y,x);
+            for(let q of [a,b]){q.id='routes';q.signature=coreSig(q)}
+            if(seenInHistory(a)||seenInHistory(b))continue;
+            w.items=[item(a),item(b)];w.index=0;render();
+            return;
+        }
+        throw Error('No unused challenge fixture');
     }""")
+    assert page.evaluate("!current().seenBefore")
+    total=page.evaluate("val(current().q.answer)")
     expect(page.locator("#visual .i3d-route-grid")).to_be_visible()
     expect(page.locator("[data-route-note]")).to_have_count(0)
     expect(page.locator('[data-act="hint"]')).to_have_count(0)
     assert page.locator("#visual svg text").all_text_contents()==["A","B"] or set(page.locator("#visual svg text").all_text_contents())=={"A","B",""}
-    page.locator("#answer").fill("35")
+    page.locator("#answer").fill(str(total))
     tap(page,"check")
     assert page.evaluate("current().ok && record('routes').auto.length===1")
     tap(page,"next")
-    page.locator("#answer").fill("35")
+    page.locator("#answer").fill(str(total))
     tap(page,"check")
     assert page.evaluate("current().ok && current().seenBefore && record('routes').auto.length===1 && validState(state)")
 
