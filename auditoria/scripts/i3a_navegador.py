@@ -102,13 +102,26 @@ def run(page, device):
 
     # Challenge does not expose the answer in a completed tree.
     page.evaluate("start(0,'auto')")
-    set_question(page,"tree",4,3,3)
+    # Choose a genuinely new challenge, not a random earlier worked example.
+    # A retired example still reserves its mathematical identity.
+    challenge=page.evaluate("""() => {
+        for(let [a,b,c] of [[4,3,3],[4,3,4],[4,2,4],[3,3,4],[3,3,3]]){
+            let q=countTreeQ(-1,false,a,b,c,0);q.id='tree';q.signature=coreSig(q);
+            if(!seenInHistory(q)){
+                let w=state.work[state.active];w.items[w.index]=item(q);render();
+                if(current().seenBefore)throw Error('Fixture is not new');
+                return [a,b,c];
+            }
+        }
+        throw Error('No unused challenge fixture');
+    }""")
+    a,b,c=challenge
     expect(page.locator("#visual")).to_be_empty()
     expect(page.locator(".i3-gap-controls")).to_have_count(0)
     expect(page.locator('[data-act="hint"]')).to_have_count(0)
     page.locator(".i3-organizer summary").click()
-    page.locator("#count-notes").fill("4 × 3 × 3")
-    page.locator("#answer").fill("36")
+    page.locator("#count-notes").fill(f"{a} × {b} × {c}")
+    page.locator("#answer").fill(str(a*b*c))
     capture(page, device, "04_desafio")
     snap=page.evaluate("JSON.stringify(current())")
     tap(page,"home")
