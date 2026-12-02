@@ -56,4 +56,26 @@ const cases=[
     "(()=>{state=fresh();state.onboard=true;state.prefs=[4];start(12,'auto');let x=current(),q=x.q,z=i5eData(q);if(!validQuestion(q)||validQuestion({...q,answer:F(99)})||validQuestion({...q,op:z.op==='+'?'−':'+'}))return false;state.prefs=[7];let y=replacementItem(x);if(y.q.world!==7||i5eData(y.q).skill!==z.skill)return false;x.draft='1/';let saved=JSON.parse(JSON.stringify(state));state=migrateSave(saved);return current().draft==='1/'&&current().q.signature===q.signature&&validState(state)})()"
   ]
 ];
+cases.push(...[
+  [
+    "I5e-R2 · Dos equivalencias independientes en pistas y soluciones intermedias",
+    "(()=>{state=fresh();let q=i5eQuestion(-1,'add','+','calc',F(2,3),F(1,4)),h=i5ePicture(q,false);return !h.includes(' · ')&&(h.match(/<p>/g)||[]).length===4&&h.includes('</p><p>')&&h.includes('Comprobar estas equivalencias')})()"
+  ],
+  [
+    "I5e-R3 · Justificar el denominador elegido antes de mostrar el mínimo, incluso en repaso",
+    "(()=>{state=fresh();let q=i5eQuestion(-1,'add','+','den',F(1,2),F(1,3)),x=item(q);x.draft='12';x.ok=true;x.seenBefore=true;let w=workedHTML(q,x);if(!feedback(q,x).includes('12 es múltiplo de 2 y de 3')||!feedback(q,x).includes('repaso')||w.indexOf('12 = 2')<0||w.indexOf('12 = 2')>w.indexOf('El menor denominador común es 6'))return false;state.lang='en';return feedback(q,x).includes('12 is a multiple of 2 and 3')&&workedHTML(q,x).includes('The least common denominator is 6')})()"
+  ],
+  [
+    "I5e-R4 · Ejemplos decimales no triviales y con distinta precisión",
+    "(()=>{state=fresh();for(let skill of ['decimalAdd','decimalSub'])for(let i=0;i<60;i++){let q=i5eLessonQuestion('decadd',[],skill),z=i5eData(q);if(z.skill!==skill||!z.a[0]||!z.b[0]||Math.max(i4dPlaces(z.a),i4dPlaces(z.b))!==2||i4dPlaces(z.a)===i4dPlaces(z.b))return false}return true})()"
+  ],
+  [
+    "I5e-R5 · Recursos plegables, ayuda específica ausente del desafío",
+    "(()=>{state=fresh();let q=i5eQuestion(-1,'add','+','calc',F(2,3),F(1,4)),x=item(q),p=questionHTML(q,x,'practice'),c=questionHTML(q,x,'auto');return p.includes('<details class=\"i5e-resources\">')&&p.includes('Recursos de fracciones')&&p.includes('i5e-help')&&c.includes('equivlab')&&!c.includes('i5e-help')})()"
+  ],
+  [
+    "I5e-R6 · Signos, opuesto y valor absoluto sin resultado prematuro",
+    "(()=>{state=fresh();let q=i5eQuestion(-1,'decadd','−','calc',F(23,10),F(45,100)),same=i5eQuestion(-1,'decadd','+','calc',F(-3,10),F(-7,100)),zero=i5eQuestion(-1,'decadd','+','calc',F(-3,10),F(3,10));let a=i5ePicture(q,false),b=i5ePicture(same,true),c=i5ePicture(zero,true);return a.includes('suma del opuesto')&&a.includes('signos distintos')&&!a.includes('1,85')&&b.includes('mismo signo')&&b.includes('signo negativo')&&c.includes('resultado es cero')})()"
+  ]
+]);
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
