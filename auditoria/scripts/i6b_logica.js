@@ -20,7 +20,7 @@ const cases=[
   ],
   [
     "Fracciones equivalentes, signo, decimales y divisor no unitario",
-    "(()=>{state=fresh();let q=i6bQuestion(-1,'divide','calc','f',F(3,5),F(9,10)),d=i6bQuestion(-1,'divide','calc','d',F(24,10),F(6,10));return ['2/3','4/6','-2/-3'].every(draft=>assess(q,{draft}).ok)&&!assess(q,{draft:'2/0'}).ok&&assess(d,{draft:'4,0'}).ok&&workedHTML(d).includes('24 ÷ (6)')&&eq(i6bQuestion(-1,'divide','calc','f',F(-3),F(-2)).answer,F(3,2))})()"
+    "(()=>{state=fresh();let q=i6bQuestion(-1,'divide','calc','f',F(3,5),F(9,10)),d=i6bQuestion(-1,'divide','calc','d',F(24,10),F(6,10));return ['2/3','4/6','-2/-3'].every(draft=>assess(q,{draft}).ok)&&!assess(q,{draft:'2/0'}).ok&&assess(d,{draft:'4,0'}).ok&&workedHTML(d).includes('24 ÷ 6')&&eq(i6bQuestion(-1,'divide','calc','f',F(-3),F(-2)).answer,F(3,2))})()"
   ],
   [
     "Medida exacta, tramos completos y reparto con unidades",
@@ -36,7 +36,7 @@ const cases=[
   ],
   [
     "Investigación guardable, recta después de comprobar y sin dominio",
-    "(()=>{state=fresh();state.onboard=true;state.plain=true;startExplore(16);let s=state.work[state.active];if(s.items.length!==6||!validState(state))return false;for(let j=0;j<s.items.length;j++){s.index=j;let x=current();if(i6bPicture(x.q,false))return false;x.draft=x.q.type==='choice'?String(x.q.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(x.q.correct))):fs(x.q.answer);check();if(!x.ok||!validState(state))return false} s.index=s.items.length;render();return validState(state)&&state.explored.includes(16)&&!record('inverse').auto.length})()"
+    "(()=>{state=fresh();state.onboard=true;state.plain=true;startExplore(16);let s=state.work[state.active];if(s.items.length!==6||!validState(state))return false;for(let j=0;j<s.items.length;j++){s.index=j;let x=current();if(i6bData(x.q).m==='predict'&&( !i6bPicture(x.q,false).includes('<svg')||i6bPicture(x.q,false).includes('Inverso:')))return false;x.draft=x.q.type==='choice'?String(x.q.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(x.q.correct))):fs(x.q.answer);check();if(!x.ok||!validState(state))return false} s.index=s.items.length;render();return validState(state)&&state.explored.includes(16)&&!record('inverse').auto.length})()"
   ],
   [
     "Historial: cociente ordenado, representación equivalente, pregunta manipulada",
@@ -49,6 +49,10 @@ const cases=[
   [
     "Partidas históricas válidas y dominio conservado",
     "(()=>{state=fresh();for(let id of i6bIds){let q={...family[id].gen(-1),id};q.signature=coreSig(q);if(!validQuestion(q)||pedagogyFor(q))return false;record(id).auto.push(q.signature);record(id).first=record(id).last=Date.now()}return mastered(16)&&validState(state)})()"
+  ],
+  [
+    "Predicción con recta sin solución y novedad de inversos mostrados",
+    "(()=>{state=fresh();let a=F(2,3),p=i6bQuestion(-1,'inverse','predict','f',a),q=i6bQuestion(-1,'inverse','calc','f',a);if(i6bPicture(p,false).includes('Inverso:')||!i6bPicture(p,true).includes('Inverso:'))return false;record('inverse').practiced.push(p.signature);if(!seenInHistory(q)||!validState(state))return false;for(let i=0;i<30;i++){let items=i6bExploreItems(),a=i6bData(items[5].q).a;if(items.slice(0,5).some(x=>{let z=i6bData(x.q);return eq(z.a,a)||z.answer&&eq(z.answer,a)}))return false}return true})()"
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
