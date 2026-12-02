@@ -70,3 +70,22 @@ const cases=[
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot()(code),true));
+
+for(const [name,code] of [
+  [
+    "Ajuste visual: decimales exactos y métodos alternativos de distancia",
+    "(()=>{state=fresh();let a=i5cQuestion(-1,'abs','abs','d',F(-6,5)),d=i5cQuestion(-1,'dist','dist','fd',F(1),F(2,5)),c=i5cQuestion(-1,'dist','dist','ff',F(-3),F(2));let w=i5cWorked(d);if(!i5cWorked(a).formula.includes('|−1,2| = 1,2 = 6/5')||w.steps.some(t=>t[0].includes('partes del mismo tamaño'))||!w.formula.includes('0,4 − 1 = −0,6')||!w.formula.includes('|−0,6| = 0,6')||!i5cWorked(c).formula.includes('Método 1: 3 + 2 = 5')||!i5cWorked(c).formula.includes('Método 2: 2 − (−3) = 5'))return false;state.lang='en';return i5cWorked(a).formula.includes('|−1.2| = 1.2 = 6/5')&&i5cWorked(d).formula.includes('0.4 − 1 = −0.6')&&i5cWorked(c).formula.includes('Method 2:')})()"
+  ],
+  [
+    "Ajuste visual: etiquetas dobles sin modificar opciones guardadas",
+    "(()=>{state=fresh();let q=i5cQuestion(-1,'abs','contrast','f',F(3,4)),d=i5cQuestion(-1,'dist','both','ff',F(3),F(-1)),before=JSON.stringify(q),h=inputHTML(q,item(q));if(!h.includes('Opuesto:')||!h.includes('Valor absoluto:')||!inputHTML(d,item(d)).includes('Desplazamiento:')||JSON.stringify(q)!==before||!validQuestion(q))return false;state.lang='en';return inputHTML(q,item(q)).includes('Absolute value:')&&inputHTML(d,item(d)).includes('Displacement:')})()"
+  ],
+  [
+    "Ajuste visual: predicción, cero y pistas específicas",
+    "(()=>{state=fresh();state.onboard=true;teaching('opp');i5cLabAction('i5c-pos',4);i5cLabAction('i5c-guess',1);i5cLabAction('i5c-reveal');if(!i5cLabHTML().includes('Elegiste derecha. El opuesto está a la izquierda.'))return false;i5cLabAction('i5c-pos',2);i5cLabAction('i5c-guess',0);i5cLabAction('i5c-reveal');let h=i5cLabHTML(),d=i5cQuestion(-1,'dist','dist','ff',F(-3),F(-1)),s=i5cQuestion(-1,'dist','shift','ff',F(3),F(-1));return h.includes('P y su opuesto')&&h.includes('El cero es su propio opuesto')&&!h.includes('P: 0 = 0')&&i5cHints(d)[1].text[0].includes('¿Cuánto mide?')&&i5cHints(s)[1].text[0].includes('sentido')&&i5cPicture(i5cQuestion(-1,'opp','sym','f',F(2)),false).includes('C (P)')})()"
+  ],
+  [
+    "Ajuste visual: progreso sin lista duplicada y recta coincidente única",
+    "(()=>{state=fresh();state.onboard=true;go('objective',10);if((app.innerHTML.match(/Encontrar el opuesto/g)||[]).length!==1||!app.innerHTML.includes('i5c-skills'))return false;let q=i5cQuestion(-1,'dist','measure','ff',F(3,4),F(3,4)),x=item(q);x.draft='0';Object.assign(x,{checked:true,finished:true,ok:true,attempts:1});return (questionHTML(q,x,'practice').match(/<svg/g)||[]).length===1})()"
+  ]
+])test(name,()=>assert.equal(boot()(code),true));
