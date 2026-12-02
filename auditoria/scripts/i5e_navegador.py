@@ -1,4 +1,4 @@
-"""I5d: addition and subtraction of rationals. Run from repository root with .venv/bin/python auditoria/scripts/i5e_navegador.py"""
+"""I5e: addition and subtraction of rationals. Run from repository root with .venv/bin/python auditoria/scripts/i5e_navegador.py"""
 from pathlib import Path
 import json
 import os
@@ -14,6 +14,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 def click(page, act, i=None):
     sel = f'[data-act="{act}"]' + (f'[data-i="{i}"]' if i is not None else '')
+    if act in ('equivlab', 'i5e-help'):
+        resources = page.locator('details.i5e-resources')
+        if resources.count() and resources.get_attribute('open') is None:
+            resources.locator('summary').click()
     page.locator(sel + ':visible').first.click()
 
 def capture(page, device, name):
@@ -48,6 +52,8 @@ def run(page,device):
     for id,name in [("add","01_suma"),("sub","02_resta"),("decadd","03_decimales")]:
         page.evaluate("teaching("+json.dumps(id)+")")
         assert page.evaluate("i5eData(current().q)&&!i5eSame(state.active,current().q.signature,state.lessons[state.active].example.signature)")
+        if id=="decadd":
+            assert page.evaluate("(()=>{let z=i5eData(state.lessons.decadd.example);return z.a[0]!==0&&z.b[0]!==0&&i4dPlaces(z.a)!==i4dPlaces(z.b)})()")
         capture(page,device,name)
     page.evaluate("teaching('add')")
     page.locator("#answer").fill("1/")
@@ -78,6 +84,7 @@ def run(page,device):
     assert page.evaluate("current().hints===2 && current().draft==='8/'")
     capture(page,device,"06_ayuda_especifica")
     page.get_by_text("Comprobar estas equivalencias",exact=True).click()
+    assert page.locator(".i2b-hints details p").count()==2
     capture(page,device,"07_equivalencias")
     num(page,"22/24")
     expect(page.locator("#i2c-feedback")).to_contain_text("Correcto")
@@ -95,6 +102,7 @@ def run(page,device):
     expect(page.locator("#i2c-feedback")).to_contain_text("coma")
     click(page,"hint")
     click(page,"hint")
+    expect(page.locator(".i2b-hints")).to_contain_text("signos distintos")
     capture(page,device,"11_decimal_pista")
     num(page,"1,85")
     expect(page.locator(".feedback")).to_contain_text("Reagrupa")
@@ -112,6 +120,8 @@ def run(page,device):
     fixture(page,"add","+","den",[1,2],[1,3])
     num(page,"12")
     assert page.evaluate("current().ok&&validState(state)")
+    expect(page.locator("#i2c-feedback")).to_contain_text("12 es múltiplo de 2 y de 3")
+    expect(page.locator(".i2b-worked")).to_contain_text("El menor denominador común es 6")
     capture(page,device,"15_denominador_alternativo")
     fixture(page,"add","+","numerator",[2,3],[1,4])
     num(page,"8/12")
