@@ -808,7 +808,8 @@ function i4cAreaSVG(z,selected=null){
   // The visible lattice splits diagonal cells into halves.
   for(let j=1;j<side;j++)body+=`<path d="M${40+j*40} ${j*40} V${t} M40 ${j*40} H${40+j*40}" stroke="#6741b5" stroke-dasharray="3 3" fill="none"/>`;
  }
- return `<svg viewBox="0 0 320 240" role="img" aria-label="${esc(selected?T(`Construcción de ${selected.length} casillas.`,`Construction of ${selected.length} cells.`):T(`Figura de área ${z.g} casillas. ${z.id==='uptriangle'?'Incluye mitades de casillas en la diagonal.':'Cuadrícula de casillas iguales.'}`,`Shape with area ${z.g} cells. ${z.id==='uptriangle'?'Includes half cells along the diagonal.':'Grid of equal cells.'}`))}" class="i4c-area-svg">${body}</svg>`;
+ let alt=selected!==null?T(`Construcción de ${selected.length} casillas.`,`Construction of ${selected.length} cells.`):z.id==='uptriangle'?T(`Triángulo rectángulo con catetos de ${z.shape.slice(3)} lados de casilla. Cada fila contiene una media casilla en la diagonal. Desde arriba, las filas tienen de 0 a ${Number(z.shape.slice(3))-1} casillas completas.`,`Right triangle with legs ${z.shape.slice(3)} cell sides long. Each row has one half-cell along the diagonal. From the top, rows contain 0 to ${Number(z.shape.slice(3))-1} full cells.`):T(`Figura de ${z.g} casillas iguales en la cuadrícula.`,`Shape of ${z.g} equal cells on the grid.`);
+ return `<svg viewBox="0 0 320 240" role="img" aria-label="${esc(alt)}" class="i4c-area-svg">${body}</svg>`;
 }
 function i4cStripSVG(z,n=z.g,s=1){
  let scale=320/z.max,body='';
