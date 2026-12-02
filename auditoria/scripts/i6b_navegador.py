@@ -85,10 +85,16 @@ def run(page,device):
     fixture(page,"divcontext","measure","f",[5,2],[2,3],0)
     solve(page)
     expect(page.locator(".feedback svg")).to_be_visible()
+    expect(page.locator('.feedback svg rect[data-part="remainder"]')).to_have_count(1)
+    expect(page.locator(".i2b-worked")).to_contain_text("3/4 de otra porción")
+    assert page.locator('.feedback svg').get_attribute('aria-label').find('1/2 cm')>=0
+    assert abs(float(page.locator('.feedback svg rect[data-part="remainder"]').get_attribute("width"))-56)<1e-8
     capture(page,device,"05_medida")
     fixture(page,"divcontext","full","f",[5,2],[2,3],0)
     solve(page)
     expect(page.locator(".i2b-worked")).to_contain_text("3 porciones completas")
+    expect(page.locator(".i2b-worked")).to_contain_text("1/2 cm")
+    expect(page.locator('.feedback svg rect[data-part="remainder"]')).to_have_count(1)
     capture(page,device,"06_tramos_completos")
     fixture(page,"divcontext","share","f",[6,1],[4,1],0)
     num(page,"1,5 m")
