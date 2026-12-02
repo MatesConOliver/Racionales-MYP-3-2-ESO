@@ -62,3 +62,15 @@ El profesor aprueba las seis propuestas y confirma que la interpretación del ma
 - f: cuatro destrezas de dominio, conservar logros anteriores y exigir evidencia nueva de geometría y transformación en objetivos no alcanzados.
 
 El profesor aprueba las seis propuestas sin cambios. Durante la implementación se constata que `uptransfer` se añadía posteriormente como quinto identificador histórico: se integra su contenido de áreas y décimos en `uptarget`; se conserva el identificador para partidas y registros antiguos. No se autoriza todavía I4d.
+
+## I4d — aprobación expresa (2 de diciembre de 2026)
+
+- a: fracción ↔ decimal exacto, lectura y construcción de representaciones, signos, ceros, propios e impropios.
+- b: cinco magnitudes y siete relaciones de unidades, ambos sentidos, conservar la cantidad al cambiar de unidad.
+- c: porcentajes como conexión secundaria; seis direcciones entre las tres representaciones, sin unidad formal de proporcionalidad o descuentos.
+- d: exactitud, aproximación y comprobación por multiplicación y restos de división; distinguir decimal periódico exacto de aproximación finita; no generatrices algebraicas.
+- e: contextos variados y significativos, situaciones simuladas y fuentes heredadas cuando coinciden los datos.
+- f: investigación breve de cuatro fases como cierre del espacio 2, con predicción, construcción y partición, cambio de unidad y aplicación.
+- g: seis destrezas de dominio repartidas en dos rondas cortas de Desafío, conservar cuatro familias y reconocimientos anteriores. Porcentajes y aproximación con un acierto cada uno, conversiones principales en ambos sentidos.
+
+El profesor aprueba las siete propuestas sin cambios. No se autoriza todavía I5.
