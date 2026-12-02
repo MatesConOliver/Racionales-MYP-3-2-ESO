@@ -67,6 +67,24 @@ const cases=[
   [
     "I5a: singular y eje común sin modificar la escala ni la firma",
     "(()=>{\n let q=i5aQuestion(-1,'place','place',F(0),F(1),4,0,4,1),w=i5aWorked(q);return w.conclusion[0].includes('1 intervalo a la derecha')&&!w.conclusion[0].includes('1 intervalos')&&i5aPicture(q,{},true).includes(i5bAxis())&&validQuestion(q)\n})()"
+  ],
+
+  [
+    "Revisión visual: la igualdad siempre compara dos escrituras diferentes; conservar preguntas antiguas",
+    "(()=>{\n let rows=i5bBank('compare'),equals=rows.filter(r=>i5bCmp(r[2],r[3])===0);\n for(let [m,fmt,a,b] of equals)for(let l of ['es','en'])if(i5bLabel(a,fmt[0],l)===i5bLabel(b,fmt[1],l))return false;\n let q=i5bQuestion(-1,'compare','cmp','af',F(-3,2),F(-3,2)),w=i5bWorked(q);\n if(!w.steps[0][0].includes('entre 2')||!w.steps[0][0].includes('−6/4')||!w.steps[0][1].includes('by 2'))return false;\n let old=i5bQuestion(-1,'compare','cmp','fd',F(-1),F(-1));\n if(!validQuestion(old)||!assess(old,{draft:'1'}).ok)return false;\n let d=i5bQuestion(-1,'compare','cmp','fd',F(3,4),F(3,4));\n return i5bWorked(d).steps[0][0].includes('3 ÷ 4')&&i5bWorked(d).steps[0][0].includes('0,75')\n})()"
+  ],
+  [
+    "Revisión visual: huecos inequívocos, números originales y conversiones asociadas",
+    "(()=>{\n let q=i5bQuestion(-1,'order','up','fdfdf',F(-3,4),F(1,5),F(-1,2),F(0),F(2,3)),x=item(q);x.draft='0,2';\n let h=i5bInput(q,x),w=i5bWorked(q);\n if(!h.includes('aria-label=\"Posición vacía 3\">—')||!h.includes('Si quieres quitar uno')||!w.steps[1][0].includes('−3/4 = -45/60')&&!w.steps[1][0].includes('−3/4 = −45/60'))return false;\n let p=i5bQuestion(-1,'order','up','ddf',F(-8,5),F(-3,4),F(-5,4)),svg=i5bPicture(p,{},true);\n return svg.includes('−1,6')&&svg.includes('−0,75')&&svg.includes('−5/4')&&!svg.includes('A =')\n})()"
+  ],
+  [
+    "Revisión visual: la respuesta real precede a otros ejemplos de densidad",
+    "(()=>{\n state=fresh();let q=i5bQuestion(-1,'between','between','dd',F(2,5),F(1,2)),x=item(q);\n Object.assign(x,{draft:'0,43',ok:true,finished:true,checked:true,attempts:1});\n let h=questionHTML(q,x,'practice');\n return h.includes('Tu número: 0,43')&&h.indexOf('Tu número: 0,43')<h.indexOf('Otras formas de encontrar un número intermedio')&&h.indexOf('Otras formas de encontrar un número intermedio')<h.indexOf('i2b-worked')&&(h.match(/class=\"i5a-picture\"/g)||[]).length===1\n})()"
+  ],
+  [
+    "Revisión visual: instrucción y recuento de marcas en ambas subdivisiones",
+    "(()=>{\n state=fresh();state.onboard=true;startExplore(9);let z=state.densityLab;\n i5bLabAction('i5b-lpred',1);i5bLabAction('i5b-lnext');z.draft1='0,43';i5bLabAction('i5b-lcheck');\n let h=i5bLabHTML();if(!h.includes('Toca 10 partes para ver la otra subdivisión')||!h.includes('Hay una marca nueva')||!h.includes('De 0,43 a 0,5'))return false;\n i5bLabAction('i5b-lsub',1);h=i5bLabHTML();if(!h.includes('Hay nueve marcas nuevas')||h.includes('Toca 10 partes para ver la otra subdivisión'))return false;\n state.lang='en';h=i5bLabHTML();return h.includes('There are nine new ticks')&&validState(state)\n})()"
   ]
+
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot()(code),true));
