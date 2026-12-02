@@ -88,7 +88,7 @@ def run(page,device):
     add_card(page,device,2)
     capture(page,device,"06_ordenacion_parcial")
     click(page,"lang")
-    expect(page.locator(".i5b-order")).to_contain_text("Selected")
+    expect(page.locator(".i5b-order")).to_contain_text("Your order")
     page.reload()
     assert page.evaluate("state.lang==='en' && current().draft==='0,2'")
     click(page,"lang")
