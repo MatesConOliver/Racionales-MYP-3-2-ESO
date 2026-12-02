@@ -92,3 +92,14 @@ test('Arranque simulado desde el almacenamiento: investigación I4c, idioma, par
  assert.equal(restarted("JSON.stringify([state.upLab,state.upLabSeen,state.equivInvestigation,state.unitLab,state.work['practice:family:upbar']])"),before);
  assert.equal(restarted("app.innerHTML.includes('Build another fraction') && screenName()==='Explore: rebuild a whole' && validState(state)"),true);
 });
+
+for(const [name,code] of [
+  [
+    "Presentación de longitud: escala basada en dato público, límites originales y respuesta única",
+    "(()=>{\n let q=i4cQuestion(-1,'uptarget',5,3,5,'strip','length',3,4),z=i4cData(q),x=item(q);\n let first=i4cStripSVG(z,5,1),sub=i4cStripSVG(z,5,4),answer=i4cStripSVG(z,9/4,4);\n let widths=h=>[...h.matchAll(/<rect x=\"[^\"]+\" y=\"[^\"]+\" width=\"([^\"]+)\"/g)].map(m=>Number(m[1]));\n let w=widths(first)[0];\n if(widths(first).length!==5||widths(sub).length!==20||widths(answer).length!==9||widths(sub).some(n=>Math.abs(n*4-w)>1e-8)||widths(answer).some(n=>Math.abs(n*4-w)>1e-8))return false;\n if((sub.match(/class=\"i4c-original-line\"/g)||[]).length!==6)return false;\n let solution=i4cSolution(q),input=i4cInput(q,x);\n if(widths(solution)[0]!==w||!solution.includes('Unidad subdividida')||(input.match(/id=\"i4c-preview\"/g)||[]).length!==1||input.includes('data-act=\"i4c-end\"')||!input.includes('id=\"buildrange\"'))return false;\n return i4cLengthScale(z)===i4cLengthScale({...z,whole:24,target:[19,1]})&&i4cStripSVG(z,0,1).includes('>0</text>');\n})()"
+  ],
+  [
+    "Investigación y triángulo: modelo compacto, sin duplicados ni resultado prematuro",
+    "(()=>{\n state=fresh();state.onboard=true;startExplore(5);let l=state.upLab;\n i4cLabAction('i4c-lpred',2);i4cLabAction('i4c-lcheck');l.draft='1';i4cLabAction('i4c-lcheck');l.draft='3';i4cLabAction('i4c-lcheck');i4cLabAction('i4c-lsub',4);l.draft='9';\n let h=i4cLabHTML(),z=i4cLabCase(0).z,unit=i4cSolution(i4cLabCase(0).q,3,4);\n let widths=h=>[...h.matchAll(/<rect x=\"[^\"]+\" y=\"[^\"]+\" width=\"([^\"]+)\"/g)].map(m=>Number(m[1]));\n if((h.match(/class=\"i4c-model\"/g)||[]).length!==1||(h.match(/class=\"i4c-length-svg\"/g)||[]).length!==2||widths(unit).some(w=>Math.abs(w-i4cLengthScale(z)/4)>1e-8)||h.includes('Fracción buscada'))return false;\n let q=i4cQuestion(-1,'uptriangle',2,3,8,'tri4','area'),s=i4cSolution(q);\n return s.includes('i4c-partition')&&!s.includes('i4c-length-svg')&&s.includes('Una construcción posible')&&(s.match(/<polygon /g)||[]).length===16&&validState(state);\n})()"
+  ]
+])test(name,()=>assert.equal(boot(html)(code),true));
