@@ -63,8 +63,25 @@ def run(page, device):
     expect(page.locator("#visual svg")).to_be_visible()
     expect(page.locator('[data-act="hint"]')).to_have_count(0)
     capture(page, device, "01_microleccion")
-    tap(page, "i4c-end", 6)
+    # One live construction, controlled by a native accessible range.
+    expect(page.locator('[data-act="i4c-end"]')).to_have_count(0)
+    expect(page.locator("#i4c-preview svg")).to_have_count(1)
+    slider = page.locator("#buildrange")
+    slider.focus()
+    slider.press("Home")
+    for _ in range(6):
+        slider.press("ArrowRight")
+    expect(slider).to_be_focused()
     expect(page.locator("#answer")).to_have_value("6")
+    assert page.evaluate("""() => {
+        let given=document.querySelector('#visual svg rect');
+        let built=document.querySelector('#i4c-preview svg rect');
+        return Math.abs(given.getBoundingClientRect().width-built.getBoundingClientRect().width)<0.1;
+    }""")
+    tap(page, "i4c-step", 1)
+    expect(slider).to_have_value("7")
+    tap(page, "i4c-step", -1)
+    expect(slider).to_have_value("6")
     tap(page, "check")
     expect(page.locator("#i2c-feedback")).to_contain_text("figura inicial")
     tap(page, "hint")
@@ -134,8 +151,13 @@ def run(page, device):
     fixture(page, "uptarget", 5, 3, 5, "strip", "length", 3, 4)
     answer(page, 2)
     expect(page.locator("#i2c-feedback")).to_contain_text("subdividir")
+    before = page.locator("#visual svg rect").first.evaluate("(e)=>e.getBoundingClientRect().width")
     tap(page, "i4c-sub", 4)
+    expect(page.locator("#visual svg rect")).to_have_count(20)
+    expect(page.locator("#visual .i4c-original-line")).to_have_count(6)
+    assert abs(page.locator("#visual svg rect").first.evaluate("(e)=>e.getBoundingClientRect().width")*4-before)<0.1
     page.locator("#answer").fill("8")
+    expect(page.locator("#buildrange")).to_have_value("8")
     assert page.evaluate("current().subdivision===4 && current().draft==='8'")
     snap = page.evaluate("JSON.stringify(current())")
     tap(page, "lang")
@@ -144,6 +166,10 @@ def run(page, device):
     expect(page.locator("#answer")).to_have_value("8")
     tap(page, "lang")
     page.locator("#answer").fill("9")
+    expect(page.locator("#i4c-preview svg rect")).to_have_count(9)
+    expect(page.locator("#buildrange")).to_have_value("9")
+    assert page.evaluate("""() => Math.abs(document.querySelector('#visual svg rect').getBoundingClientRect().width-
+        document.querySelector('#i4c-preview svg rect').getBoundingClientRect().width)<0.1""")
     capture(page, device, "06_subdivision")
     tap(page, "check")
     assert page.evaluate("current().ok")
@@ -210,6 +236,10 @@ def run(page, device):
     assert page.evaluate("JSON.stringify(state.upLab)") == snap
     tap(page, "lang")
     page.locator("#i4c-lanswer").fill("9")
+    expect(page.locator(".i4c-model .i4c-length-svg")).to_have_count(1)
+    expect(page.locator("#i4c-lpreview svg rect")).to_have_count(9)
+    assert page.evaluate("""() => Math.abs(document.querySelector('.i4c-model svg rect').getBoundingClientRect().width-
+        document.querySelector('#i4c-lpreview svg rect').getBoundingClientRect().width)<0.1""")
     capture(page, device, "09_investigacion")
     page.locator("#i4c-lanswer").press("Enter")
     expect(page.locator("#i4c-lstep")).to_have_text("Descubre la regla")
