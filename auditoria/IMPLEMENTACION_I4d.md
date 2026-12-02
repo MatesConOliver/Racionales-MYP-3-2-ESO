@@ -41,3 +41,18 @@ Decimal: 248 df, 1312 fd, 442 lectura, 122 construcción. Unidad: 248 pequeña�
 ## Validación pendiente antes de PR
 
 En Codespaces: `node --test auditoria/scripts/i*_logica.js` (129 esperadas = 110 anteriores + 19 nuevas) y `for f in auditoria/scripts/i*_navegador.py; do .venv/bin/python "$f" || break; done` (45 recorridos esperados = 42 anteriores + 3 nuevos). Revisión visual especialmente de cuadrícula de cien, recta negativa, ejemplo de equivalencias, porcentaje fraccionario, tablas de restos, navegación entre rondas y cambio de unidad. No fusionar hasta confirmar. Safari/WebKit, iPad físico y lectores de pantalla reales siguen pendientes de validación general.
+
+
+## Revisión de capturas y validación de Codespaces (2 de diciembre de 2026)
+
+El profesor proporcionó el registro completo de Node (129/129, sin fallos ni omisiones) y Chromium (45/45, I1–I4d) de la versión anterior a esta revisión visual, junto con diez capturas de iPad. Quedan validadas las regresiones, migración, respaldo, dominio, investigación y generador PKM de esa versión.
+
+Correcciones posteriores, sin modificar IDs, firmas, requisitos de dominio ni formato de guardado:
+- Equivalencias: presentar las partes decimales primero cuando se parte de un decimal; mostrar el divisor o multiplicador numérico concreto y corregir el singular. Eliminar la igualdad duplicada dentro del dibujo.
+- Recta negativa: orientar la pista hacia las marcas visibles, contar intervalos desde el extremo izquierdo.
+- Centrar las cuadrículas de 10 y 100 partes; explicar 100 % por cuadrícula y 1 % por casilla, incluida la fracción de una casilla.
+- Minecraft: bloques colocados respecto al plan inicial (admite superar la previsión); cadena de igualdad incluye la fracción original.
+- Exactitud: feedback adecuado a la decisión, expresar el decimal exacto que resulta de la división e identificar el período.
+- Desafío: mostrar progreso acumulado 3/6, etc., con mensaje breve, sin cambiar el conteo de evidencias.
+- Investigación: mantener la misma unidad cuadrada, el mismo tamaño, posición y región sombreada al agrupar 100 partes en 4 o 5. Precisar diferencia entre unidad de referencia y medida en cm.
+- Se añadieron tres pruebas lógicas y se ampliaron las de navegador. 22/22 pruebas específicas I4d ejecutadas en el entorno simulado tras las correcciones. Pendiente repetir Node real (132 esperadas) y los tres recorridos I4d (o las 45 regresiones completas) en Chromium. Nueva captura `ipad_12a_particion_100.png` para comparar con `ipad_12_particion.png`. HTML revisado en commit `92a78c0`. No se ha fusionado.
