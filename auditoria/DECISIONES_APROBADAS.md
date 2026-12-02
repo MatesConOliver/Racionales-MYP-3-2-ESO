@@ -74,3 +74,45 @@ El profesor aprueba las seis propuestas sin cambios. Durante la implementación 
 - g: seis destrezas de dominio repartidas en dos rondas cortas de Desafío, conservar cuatro familias y reconocimientos anteriores. Porcentajes y aproximación con un acierto cada uno, conversiones principales en ambos sentidos.
 
 El profesor aprueba las siete propuestas sin cambios. No se autoriza todavía I5.
+
+
+## I5a — aprobación expresa (2 de diciembre de 2026)
+
+- a: distinguir lectura y colocación; toque directo sobre una marca, teclado y alternativa de selección que exija interpretar la escala.
+- b: referencias variadas, intervalos mayores que una unidad, escalas decimales y tramos sin cero; empezar con referencias 0 y 1.
+- c: comprensión, construcción y diagnóstico, con diferencia entre marcas e intervalos.
+- d: microlecciones independientes, apoyos graduados y feedback prudente; segunda pista resalta los intervalos conocidos sin señalar la posición buscada.
+- e: recta configurable, reutilizable y accesible, sin anticipar funcionalidades de I5b–I5f.
+- f: tres evidencias autónomas: lectura deduciendo la escala, colocación deduciendo la escala y transferencia a una escala significativamente diferente. Migración prospectiva y conservación de logros.
+
+El profesor aprueba las seis propuestas con los matices de ChatGPT. Se aprueba la subdivisión I5a–I5f sin aumentar los objetivos del menú. El alumnado usa iPad y los docentes ordenador: ambos son prioritarios y bloqueantes. Las incidencias exclusivamente móviles se registran, pero no bloquean. Se conserva el generador PKM. No se autoriza I5b todavía.
+
+
+## I5b — aprobación expresa (2 de diciembre de 2026)
+
+- a: comparación con igualdad real, equivalencias, decimales, signos, referencia a 0 y 1, denominador/numerador común; elección de argumento y detección de errores.
+- b: ordenar construyendo la secuencia mediante selección táctil o teclado, variar signos, incluir cero, tres a cinco números y ambos sentidos. Para ordenación estricta, valores distintos; la igualdad se trabaja en comparación.
+- c: densidad mediante subdivisión decimal, equivalencias y media. Aceptar cualquier racional estrictamente intermedio.
+- d: reconstruir «¿Siempre hay otro número?» en cinco fases: predicción, número elegido, zoom/subdivisión, otro número, síntesis y transferencia; el nuevo intervalo utiliza la respuesta real del alumno.
+- e: tres microlecciones independientes, apoyos graduados y feedback específico sin anticipar respuestas en el desafío.
+- f: contextos de los doce mundos y modo directo, sin convertir un cambio narrativo en evidencia matemática nueva.
+- g: tres destrezas de dominio (comparación, ordenación y densidad); mantener reconocimiento histórico y separar investigación y práctica del dominio autónomo. Productos cruzados exactos y conservar b4_o2_validador.js.
+
+El profesor aprueba las siete propuestas sin cambios. Mantener la prioridad de iPad y ordenador; móvil no bloqueante. Se trabaja directamente desde ChatGPT y GitHub, sin usar Codex, con validación independiente en Codespaces. No se autoriza I5c todavía.
+
+
+## I5c — aprobación expresa (2 de diciembre de 2026)
+
+- a: opuesto como simetría respecto de cero, cálculo, interpretación, razonamiento inverso y detección de errores.
+- b: valor absoluto como distancia al cero; positivos, negativos, cero, dos números con la misma magnitud y contraste de orden y magnitud.
+- c: contraste explícito entre opuesto y valor absoluto dentro de las familias existentes, sin expresiones anidadas innecesarias.
+- d: distancias a ambos lados y al mismo lado del cero, posiciones iguales y cero; desplazamiento con signo como puente hacia las operaciones aditivas.
+- e: tres microlecciones y exploración manipulativa integrada, recta común, predicción, apoyos graduados y feedback específico.
+- f: doce mundos y modo directo cuando corresponda; admitir la unidad correcta opcional en respuestas numéricas, y tratar la unidad incorrecta como formato, sin gastar intento matemático.
+- g: seis destrezas en dos rondas iniciales de tres preguntas de desafío, priorizar las pendientes, conservar objetivos históricos y reconocer únicamente las destrezas verificables. No acreditar por cambiar formato o temática.
+
+El profesor aprueba las siete propuestas sin matices ni revisiones. Se mantiene la prioridad de iPad y ordenador, móvil no bloqueante. Implementación directa en ChatGPT y GitHub sin Codex; validación independiente en Codespaces. No se autoriza I5d todavía.
+
+## I5d — Signos y significado de las operaciones
+
+Aprobación docente: a, b, c, d, e, f, g, sin revisiones. Se conservan las dos familias `signadd` y `signsub`, y los 67 tipos de la app. Se aprueban cambios orientados, laboratorio de predicción, modalidades variadas, ampliación y traslado de Deshacer un cambio, contextos y feedback graduado, seis destrezas en dos rondas. Se conserva el identificador histórico 13 de la investigación, también para recompensas; sus sesiones antiguas pueden retomarse. I5e/I5f fuera de alcance. No fusionar hasta revisión de pruebas y capturas.
