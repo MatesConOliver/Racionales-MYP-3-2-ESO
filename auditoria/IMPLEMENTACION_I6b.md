@@ -20,3 +20,6 @@ Objetivo interno 16; cinco familias existentes: inverse, divzero, divide, divcon
 
 ## Estado
 Rama chatgpt/i6b-division. No fusionar hasta revisión de resultados y capturas. No abrir una ronda cosmética sin motivo pedagógico o técnico relevante.
+
+## Revisión visual localizada aprobada
+La ejecución independiente anterior confirmó 251/251 pruebas lógicas y 3/3 recorridos de I6b e I6a. Las diez capturas fueron revisadas. Único ajuste aprobado: contextos de medida más naturales, porciones completas numeradas cuando hay espacio y sobrante diferenciado mediante color y borde discontinuo; leyenda con medida total, unidad del sobrante y fracción de una porción. No cambia la lógica de dominio, firmas, unidades originales ni navegación. Los enunciados ya guardados se conservan. Se comprobaron 12/12 pruebas I6b en entorno simulado, incluida la nueva comprobación de proporcionalidad y textos en 13 configuraciones y dos idiomas. Pendiente repetir la suite I6b en Codespaces tras el ajuste (solo hacen falta las dos capturas de medida y tramos completos). No se ha abierto un bloque I6b-R.
