@@ -47,4 +47,5 @@ const cases=[
     "(()=>{state=fresh();state.onboard=true;go('objective',17);return app.innerHTML.includes('0/4')&&app.innerHTML.includes('destrezas conseguidas')&&app.innerHTML.includes('Elegir la operación adecuada')})()"
   ]
 ];
+cases.push(["Historial decimal válido y formato de signos", "(()=>{state=fresh();let q=i6cQuestion(-1,'mixed','decimal','d',F(25,10),F(4,10),F(-3));if(!validQuestion(q)||!assess(q,{draft:'3,7'}).ok)return false;record('mixed').practiced.push(q.signature);return i6cHistoryKey('mixed',q.signature)===q.signature&&seenInHistory(q)&&validState(state)})()"]);
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
