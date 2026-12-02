@@ -43,3 +43,12 @@ En `uptarget` hay 1269 filas de área y 578 filas de longitud que requieren subd
 ## Validación pendiente antes de PR
 
 En Codespaces: `node --test auditoria/scripts/i*_logica.js` (108 pruebas esperadas = 89 anteriores + 19 nuevas) y `for f in auditoria/scripts/i*_navegador.py; do .venv/bin/python "$f" || break; done` (42 recorridos esperados = 39 anteriores + 3 nuevos). Revisar capturas, tamaños de botones, visualización de los diagramas y cuadrícula, feedback, selección y partición al recargar. No fusionar hasta comprobar resultados y revisar capturas. Safari/WebKit, iPad físico y lectores de pantalla reales siguen pendientes de validación general.
+
+
+## Primera validación en Codespaces y adaptación de regresiones
+
+El profesor ejecutó la batería completa de lógica: 107/108 aprobadas (19/19 I4c). I1 falló porque su prueba de preferencias creaba una nueva exploración 5 y esperaba el antiguo `state.work['explore:5']`; I4c abre `uplab` para las nuevas exploraciones. Se conserva la prueba original mediante una partida histórica explícita (incluido cambio de gustos antes y después de comenzar), y se comprueba además la nueva investigación, su borrador, reservas y cambios de tema/idioma. La prueba actualizada pasó en el entorno JavaScript con DOM simulado; falta repetirla en Node real. Commit `e8b3804`.
+
+En navegador pasaron I1, I2a e I2b. I2c se detuvo al buscar el enunciado y los controles anteriores de `uparea`. Se mantiene el recorrido original con una pregunta histórica explícita y se añaden comprobaciones del nuevo control de área libre (teclado, foco, aria-pressed, campo numérico, dimensiones de 44 px y ausencia de desbordamiento) y del stepper de longitud (teclado, foco y sincronización con el deslizador). Commit `936d858`. No se ha ejecutado Playwright aquí. No se ha cambiado el HTML ni eliminado una aserción de cobertura histórica.
+
+Pendiente: repetir Node y la batería de navegador en Codespaces; no hay resultados todavía de I2c completo ni de los recorridos posteriores de esa ejecución. No fusionar hasta completar pruebas y revisar las capturas de I4c.
