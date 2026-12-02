@@ -1,4 +1,4 @@
-"""I7b: patterns and square roots. Run from repository root with .venv/bin/python auditoria/scripts/i7c_navegador.py"""
+"""I7c: patterns and square roots. Run from repository root with .venv/bin/python auditoria/scripts/i7c_navegador.py"""
 from pathlib import Path
 import json
 import os
@@ -54,14 +54,23 @@ def run(page,device):
     capture(page,device,"00_objetivo")
     page.evaluate("""teaching('root');state.lessons.root={item:item(i7cQuestion(-1,'root','calc',F(7,11))),example:i7cQuestion(-1,'root','calc',F(3,4)),done:false};render()""")
     expect(page.locator(".i7c-square")).to_be_visible()
+    expect(page.locator("msqrt").first).to_be_visible()
+    expect(page.locator(".i7c-square")).to_contain_text("9 de 16 casillas")
     capture(page,device,"01_microleccion")
     page.locator("#answer").fill("1/")
     sig=page.evaluate("current().q.signature")
     page.locator(".i7c-model summary").click()
     click(page,"i7c-model",0)
+    width1=float(page.locator(".i7c-model .i7c-filled-square").first.get_attribute("width"))
     click(page,"i7c-model",1)
+    width2=float(page.locator(".i7c-model .i7c-filled-square").first.get_attribute("width"))
+    assert abs(width2/width1-1.5)<1e-8
     assert page.evaluate("current().draft==='1/'&&current().q.signature==="+json.dumps(sig))
     capture(page,device,"02_modelo")
+    for _ in range(3):
+        click(page,"i7c-model",-1)
+    expect(page.locator(".i7c-model")).to_contain_text("9 de 16 casillas")
+    capture(page,device,"02b_modelo_fraccion")
     click(page,"lang")
     page.reload()
     assert page.evaluate("state.lang==='en'&&current().draft==='1/'&&current().q.signature==="+json.dumps(sig))
@@ -85,6 +94,7 @@ def run(page,device):
     click(page,"hint")
     expect(page.locator(".i7c-square")).to_be_visible()
     expect(page.locator(".i7c-square")).to_contain_text("Lado: ?")
+    expect(page.locator(".i2b-hints")).to_contain_text("entre 10 y 15")
     capture(page,device,"07_ayuda")
     num(page,"12")
     assert page.evaluate("current().ok")
@@ -93,13 +103,17 @@ def run(page,device):
     num(page,"2/9")
     assert not page.evaluate("current().ok")
     solve(page)
+    expect(page.locator(".i7c-square")).to_contain_text("4 de 9 casillas")
+    expect(page.locator("mfrac > msqrt").first).to_be_visible()
     capture(page,device,"09_raiz_fraccion")
     fixture(page,"root","calc",[3,10],fmt="d")
     num(page,"0,3")
     assert page.evaluate("current().ok")
+    expect(page.locator(".i7c-square")).to_contain_text("9 de 100 casillas")
     capture(page,device,"10_raiz_decimal")
     fixture(page,"root","reverse",[3,5])
     solve(page)
+    expect(page.locator(".i7c-square")).to_contain_text("Del lado al área")
     capture(page,device,"11_radicando")
     for mode,a,name in [
         ("both",[7,1],"12_dos_numeros"),
@@ -112,6 +126,7 @@ def run(page,device):
     fixture(page,"root","calc",[9,1],world=3)
     num(page,"9 bloques")
     assert page.evaluate("current().ok")
+    expect(page.locator(".i7c-square")).to_contain_text("81 bloques en una capa")
     capture(page,device,"15_minecraft")
     page.evaluate("""i7cEstimate();state.work['practice:i7c-estimate'].items=[item(i7cQuestion(-1,'root','estimate',F(30)))];state.work['practice:i7c-estimate'].index=0;render()""")
     before=page.evaluate("JSON.stringify(state.errors)")
@@ -149,14 +164,19 @@ def run(page,device):
     assert page.evaluate("validState(state)")
     page.evaluate("startExplore(20)")
     assert page.evaluate("current().draft==='1/'&&state.work[state.active].index===1")
+    expect(page.locator(".i7c-phases")).to_contain_text("Fase 1/5")
     capture(page,device,"17_investigacion")
     for j in range(1,8):
         solve(page)
         click(page,"next")
     assert page.evaluate("i7cGoal().total===0&&validState(state)")
+    expect(page.locator(".i7c-explore-conclusion")).to_contain_text("Base −1")
     capture(page,device,"18_investigacion_completa")
     for length,total,name in [(3,3,"19_dominio_parcial"),(2,5,"20_dominio_completo")]:
-        page.evaluate("start(20,'auto')")
+        if total==3:
+            click(page,"start",20)
+        else:
+            click(page,"repeat")
         assert page.evaluate("state.work[state.active].items.length")==length
         for j in range(length):
             expect(page.locator("#visual")).to_be_empty()
