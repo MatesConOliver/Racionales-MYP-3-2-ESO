@@ -164,3 +164,10 @@ El profesor aprueba a–g sin revisión: interpretación de potencias como produ
 ## I7b — aprobación docente
 
 Propuestas a–g aprobadas sin cambios: modelos de factores, operaciones en ambos sentidos, huecos, elección de propiedad y no aplicación, bases racionales con signo, verificación numérica, diagnóstico y contextos significativos, seis destrezas en dos rondas. Sin exponentes negativos/fraccionarios ni notación científica. Conservar partidas históricas y PKM.
+
+## I7c — aprobación docente
+
+Propuestas a–g aprobadas sin revisión: patrones y casos especiales; investigación conectada en cinco fases; raíz como lado de un cuadrado de área dada; raíces exactas variadas y cálculo inverso; raíz principal y contraste de signos; estimación exclusivamente opcional; contextualización y cinco destrezas en rondas de tres y dos. Mantener las familias pattern, root y rootmeaning, objetivo 20, identificador de exploración, partidas históricas y generador PKM. Sin exponentes negativos/fraccionarios ni operaciones avanzadas con radicales. Validación independiente pendiente antes de fusionar.
+
+### Revisión visual I7c
+Docente aprueba R1–R9 íntegramente: MathML, método de raíces de fracciones, unidad de referencia y escala, pistas progresivas, conexión decimal-fracción, dirección de cálculo, unidades, continuidad de investigación y conclusión con acceso al desafío. Sin cambios de dominio o alcance curricular.
