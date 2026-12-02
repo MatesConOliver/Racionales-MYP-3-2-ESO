@@ -40,3 +40,14 @@ anterior y aprobación de su alcance pedagógico.
 - e: introducir la fracción completa correcta en lugar del término solicitado es una incidencia de formato, sin consumir intento.
 
 El profesor aprueba las cinco propuestas sin cambios. Alcance exclusivo de I4a; I4b y posteriores requieren su propia revisión.
+
+## I4b — aprobación expresa (2 de diciembre de 2026)
+
+- a: transformar `part`, `meaning` y `wholecheck` sin nuevos objetivos.
+- b: incorporar figuras de igual área y distinta forma, partes desiguales e impropias; interpretación y construcción de representaciones con la unidad conocida.
+- c: sustituir la clasificación de significados por tareas de reparto, medida, operador y número.
+- d: investigación guiada sobre los dos efectos de cambiar la unidad.
+- e: conservar el mínimo de tres aciertos nuevos, los objetivos históricos y los aciertos parciales; exigir una evidencia nueva de aplicación en `meaning` para objetivos todavía no alcanzados.
+- f: reservar la reconstrucción de unidades desconocidas para I4c.
+
+El profesor aprueba las seis propuestas y confirma que la interpretación del material «Significado fracción.pdf» es adecuada: representar una fracción con la unidad conocida y reconstruir la unidad a partir de una figura fraccionaria. No es necesario volver a adjuntar el PDF. I4c requerirá su propio alcance y aprobación.
