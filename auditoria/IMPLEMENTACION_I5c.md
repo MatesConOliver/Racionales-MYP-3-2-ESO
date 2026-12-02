@@ -47,3 +47,7 @@ Desde la raíz, tras hacer checkout de chatgpt/i5c-opuesto-distancia:
     .venv/bin/python auditoria/scripts/i5a_navegador.py
 
 Capturas previstas en auditoria/capturas/i5c. No fusionar hasta revisión de resultados y capturas. No iniciar I5d.
+
+## Revisión final de las 22 capturas
+
+Tras la validación independiente comunicada por el profesor (178/178; I5a, I5b e I5c PASS en iPad, PC y móvil), se aprobaron siete ajustes: mantener decimales exactos y sus equivalencias, separar métodos de distancia, etiquetar respuestas dobles sin modificar las opciones persistidas, precisar el feedback de predicción y el cero, adaptar las pistas, eliminar lista duplicada y recta coincidente repetida, y mejorar notación y espaciado. Se aplicaron solo a I5c. Las 162 pruebas I2–I5c previas pasaron en V8 simulado; añadidas cuatro pruebas específicas, 19/19 I5c. Total comprobado por suites: 166/166. Pendiente Node completo (182 esperadas) y navegador de la versión revisada. Se mantiene el PR en borrador hasta validación. No se inicia I5d.
