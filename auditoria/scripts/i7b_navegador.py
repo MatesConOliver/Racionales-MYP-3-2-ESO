@@ -1,4 +1,4 @@
-"""I7a: power laws. Run from repository root with .venv/bin/python auditoria/scripts/i7b_navegador.py"""
+"""I7b: power laws. Run from repository root with .venv/bin/python auditoria/scripts/i7b_navegador.py"""
 from pathlib import Path
 import json
 import os
@@ -54,9 +54,9 @@ def run(page,device):
     expect(page.locator(".i5c-skills li")).to_have_text([
         "○ Multiplicar potencias de igual base",
         "○ Dividir potencias de igual base",
-        "○ Resolver potencias de potencias",
         "○ Multiplicar potencias de igual exponente",
         "○ Dividir potencias de igual exponente",
+        "○ Resolver potencias de potencias",
         "○ Elegir propiedades y detectar errores",
     ])
     capture(page,device,"00_objetivo")
