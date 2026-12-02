@@ -129,21 +129,34 @@ def run(page, device):
     capture(page,device,"05_solucion_rectangulos")
 
     # Challenge has a blank grid but no calculator of possible positions.
-    page.evaluate("""() => {start(2,'auto');let w=state.work[state.active];
-        let a=rectQ(-1,2,5),b=rectQ(-1,5,2);
-        for(let q of [a,b]){q.id='rect';q.signature=coreSig(q)}
-        w.items=[item(a),item(b)];w.index=0;render()}""")
+    # The generated lesson may have reserved 2×5 (or its rotation) as a
+    # retired worked example. Choose a genuinely unseen non-square grid.
+    cols, rows = page.evaluate("""() => {
+        start(2,'auto');let w=state.work[state.active];
+        let candidates=[[2,5],[2,6],[3,5],[3,6],[4,5],[4,6]];
+        for(let [x,y] of candidates){
+            let a=rectQ(-1,x,y),b=rectQ(-1,y,x);
+            for(let q of [a,b]){q.id='rect';q.signature=coreSig(q)}
+            if(seenInHistory(a)||seenInHistory(b))continue;
+            w.items=[item(a),item(b)];w.index=0;render();
+            return [x,y];
+        }
+        throw Error('No unseen grid for rotation regression');
+    }""")
+    # Independent oracle: choose two vertical and two horizontal grid lines.
+    total = (cols * (cols + 1) // 2) * (rows * (rows + 1) // 2)
+    assert page.evaluate("!current().seenBefore")
     expect(page.locator("#visual .i3c-grid")).to_be_visible()
     expect(page.locator("#visual .i3c-tool")).to_have_count(0)
     expect(page.locator(".i3c-rect-table")).to_have_count(0)
     expect(page.locator('[data-act="hint"]')).to_have_count(0)
     page.locator(".i3-organizer summary").click()
-    page.locator("#count-notes").fill("15 × 3")
-    page.locator("#answer").fill("45")
+    page.locator("#count-notes").fill(f"{rows * (rows + 1) // 2} × {cols * (cols + 1) // 2}")
+    page.locator("#answer").fill(str(total))
     tap(page,"check")
     assert page.evaluate("current().ok && record('rect').auto.length===1 && !current().hints")
     tap(page,"next")
-    page.locator("#answer").fill("45")
+    page.locator("#answer").fill(str(total))
     tap(page,"check")
     assert page.evaluate("current().ok && current().seenBefore && record('rect').auto.length===1 && validState(state)")
 
