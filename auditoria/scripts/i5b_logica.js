@@ -18,7 +18,7 @@ const cases=[
   ],
   [
     "Igualdad real: equivalentes fraccionarios, decimal y signos; no doble evidencia",
-    "(()=>{\n let a=i5bQuestion(-1,'compare','cmp','fa',F(2,7),F(2,7)),b=i5bQuestion(-1,'compare','cmp','fd',F(3,4),F(3,4)),c=i5bQuestion(-1,'compare','cmp','ff',F(-5,8),F(-3,8));\n return a.correct[0]==='='&&a.ask[0].includes('4/14')&&b.correct[0]==='='&&b.ask[0].includes('0,75')&&c.correct[0]==='<'&&i5bReason(i5bData(c),'es').includes('denominador')&&i5bPicture(a,{},true).includes('A = B');\n})()"
+    "(()=>{\n let a=i5bQuestion(-1,'compare','cmp','fa',F(2,7),F(2,7)),b=i5bQuestion(-1,'compare','cmp','fd',F(3,4),F(3,4)),c=i5bQuestion(-1,'compare','cmp','ff',F(-5,8),F(-3,8));\n return a.correct[0]==='='&&a.ask[0].includes('4/14')&&b.correct[0]==='='&&b.ask[0].includes('0,75')&&c.correct[0]==='<'&&i5bReason(i5bData(c),'es').includes('denominador')&&i5bPicture(a,{},true).includes('2/7 = 4/14');\n})()"
   ],
   [
     "Comparación exacta de densidad: extremos, equivalencias y muestras próximas",
