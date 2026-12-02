@@ -104,14 +104,14 @@ test('Parser y condiciones de forma con oráculos racionales',()=>{
  assert.deepEqual(assess(pct,'25 %'),{ok:true});assert.deepEqual(assess(pct,'0,25'),{ok:false});
  assert.deepEqual(assess({...pct,percentPoints:false},'25 %'),{invalid:true});
 });
-test('Potencias, exponentes y base positiva en ambos idiomas',()=>{
- const app=boot();assert.deepEqual(app.run(`(()=>{let ones=0,even=0;
+test('Potencias, exponentes y base positiva o con signo explícito en ambos idiomas',()=>{
+ const app=boot();assert.deepEqual(app.run(`(()=>{let ones=0,even=0,signed=0;
  for(let i=0;i<150;i++){for(let id of ['samebase','samebasediv','powerpower']){
- let q=make(id,-1),[a,n,m]=q.mathData;if(a[0]===a[1]||q.answer[0]!==({samebase:n+m,samebasediv:n-m,powerpower:n*m})[id])throw Error(id)}
- for(let id of ['sameexp','sameexpdiv']){let q=make(id,-1),[[a,b],[c,d],n]=q.mathData;
+ let q=i7bGenerate(-1,id,[],'direct'),{a,n,k:m}=i7bData(q);if([0,1,-1].includes(val(a))||q.answer[0]!==({samebase:n+m,samebasediv:n-m,powerpower:n*m})[id])throw Error(id)}
+ for(let id of ['sameexp','sameexpdiv']){let q=i7bGenerate(-1,id,[],'direct'),{a:[a,b],b:[c,d],n}=i7bData(q);
  let num=id==='sameexp'?a*c:a*d,den=id==='sameexp'?b*d:b*c;if(q.answer[0]*den!==num*q.answer[1])throw Error(id);
- if(n%2===0)even++;if(!q.ask[0].includes('positiva')||!q.ask[1].includes('positive'))throw Error(id)}
- let q=i7aGenerate(-1,'zero',[],'special'),z=i7aData(q);if(z&&eq(z.a,F(1))&&eq(z.result,F(1)))ones++}return [even>0,ones>0]})()`),[true,true]);
+ if(n%2===0)even++;if(a<0||c<0){signed++;if(!q.ask[0].includes('signos')||!q.ask[1].includes('signed'))throw Error(id)}else if(!q.ask[0].includes('positiva')||!q.ask[1].includes('positive'))throw Error(id)}
+ let q=i7aGenerate(-1,'zero',[],'special'),z=i7aData(q);if(z&&eq(z.a,F(1))&&eq(z.result,F(1)))ones++}return [even>0,ones>0,signed>0]})()`),[true,true,true]);
 });
 test('Dominio, recuperación, asistencia, global y repaso a las 24 horas',()=>{
  const app=boot();assert.deepEqual(app.run(`(()=>{state.onboard=true;state.plain=true;
