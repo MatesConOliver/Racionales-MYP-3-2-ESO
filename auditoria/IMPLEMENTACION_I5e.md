@@ -16,3 +16,15 @@ Objetivo 12 (índice interno), tres familias originales add/sub/decadd; sin nuev
 
 ## Estado
 Rama chatgpt/i5e-suma-resta, pendiente validación independiente y aprobación de fusión.
+
+## I5e-R — revisión de las 18 capturas
+
+Aprobación docente expresa de R1–R6, sin reservas. La primera batería de Codespaces dio 210/211 en lógica y 9/9 en navegador (I5e, I5d, I5c). La única regresión, I2b, suponía que `add` carecía de pedagogía específica. Se conserva la prueba y se amplía: equivalencia histórica sin mathData, suma anterior con y sin mathData, suma nueva con pedagogía y familia no migrada. Las nueve pruebas I2b pasan en JavaScript con DOM simulado.
+
+- R2: equivalencias en líneas separadas, sin punto de multiplicación entre igualdades.
+- R3: justificar el múltiplo elegido por el alumno, mostrar las equivalencias correspondientes y después el denominador mínimo; preservar el aviso de repaso.
+- R4: microlecciones decimales con dos operandos positivos no nulos, diferente precisión y hasta centésimas; ejemplos independientes.
+- R5: recursos plegables, repaso independiente y ayuda específica con la misma política de acceso y dominio; prueba de navegador adaptada al desplegable.
+- R6: resta como suma del opuesto; valores absolutos, signos iguales/distintos y cero, sin mostrar resultado numérico durante la pista.
+
+Validación directa: 17/17 I5e y 9/9 I2b, con almacenamiento y DOM simulados; cinco pruebas nuevas R2–R6. Se esperan 216 pruebas en la batería general. Pendiente ejecución independiente de la batería completa y navegador, y revisión de capturas. No fusionar hasta entonces.
