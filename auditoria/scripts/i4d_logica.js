@@ -92,3 +92,28 @@ test('Arranque simulado: investigación I4d, borrador, particiones y tres invest
  assert.equal(restarted("JSON.stringify([state.conversionLab,state.conversionLabSeen,state.equivInvestigation,state.unitLab,state.upLab,state.work['practice:7']])"),before);
  assert.equal(restarted("app.innerHTML.includes('Change the whole') && screenName()==='Explore: one amount, three languages' && validState(state)"),true);
 });
+
+test('Revisión de capturas: la partición conserva tamaño, posición y región coloreada',()=>{
+ assert.equal(boot(html)(`(()=>{
+  for(let i=0;i<4;i++){let c=i4dLabCase(i),d=c.a[1],fine=i4dLabRegions(100,d),coarse=i4dLabRegions(d,d);
+   if(new Set(fine.map(r=>r.index)).size!==100||new Set(coarse.map(r=>r.index)).size!==d)return false;
+   for(let r of fine){let owner=coarse.filter(s=>r.x>=s.x&&r.y>=s.y&&r.x+r.w<=s.x+s.w&&r.y+r.h<=s.y+s.h);
+    if(owner.length!==1||owner[0].index!==Math.floor(r.index/(100/d))||(r.index<c.amount)!==(owner[0].index<c.a[0]))return false;}
+   if(fine.reduce((n,r)=>n+r.w*r.h,0)!==25600||coarse.reduce((n,r)=>n+r.w*r.h,0)!==25600)return false;
+   if(!i4dLabPartition(c.amount,100,d).includes('viewBox="0 0 360 176"')||!i4dLabPartition(c.a[0],d,d).includes('viewBox="0 0 360 176"'))return false;
+  }return true
+ })()`),true);
+});
+test('Revisión de capturas: simplificación explicada, orden de modelos y recta ampliada',()=>{
+ assert.equal(boot(html)(`(()=>{
+  let df=i4dQuestion(-1,'decimal','df',6,10),fd=i4dQuestion(-1,'decimal','fd',3,5),r=i4dQuestion(-1,'decimal','read',-47,100);
+  let pic=i4dPicture(df,true),rev=i4dPicture(fd,true);
+  return i4dWorked(df).steps[0][0].includes('1 cifra decimal')&&i4dWorked(df).steps[1][0].includes('6 ÷ 2 = 3')&&pic.indexOf('Partes decimales')<pic.indexOf('Fracción irreducible')&&rev.indexOf('Fracción irreducible')<rev.indexOf('Partes decimales')&&i4dWorked(fd).steps[0][0].includes('por 2')&&i4dWorked(r).steps[1][0].includes('Desde −0,5, avanza 3 intervalos')&&r.hint[0].includes('extremos');
+ })()`),true);
+});
+test('Revisión de capturas: sentido de la centésima, período explícito y contexto',()=>{
+ assert.equal(boot(html)(`(()=>{
+ let p=i4dQuestion(-1,'percent','fp',1,200),q=i4dQuestion(-1,'recurring','compare',5,6,833,3),v=i4dQuestion(3,'percent','ratio',150,200),pic=i4dPicture(q,true);
+ return i4dPicture(p,true).includes('Cada casilla representa el 1 %')&&pic.includes('0,833…')&&pic.includes('Se repite el bloque de cifras 3')&&i4dFeedback(q,{ok:true})[0].includes('aproximación')&&v.ask[0].includes('colocado 150')&&i4dWorked(v).formulas[0].startsWith('150/200 = 3/4')&&i4dGrid(63,100).includes('x="100" y="8" width="160" height="160"');
+ })()`),true);
+});
