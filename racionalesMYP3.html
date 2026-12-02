@@ -1008,6 +1008,7 @@ def('equiv','Amplificar fracciones','Scale fractions up','Amplificar es multipli
 def('reduce','Simplificar fracciones','Simplify fractions','Simplificar es dividir numerador y denominador por un divisor común. El valor no cambia. Si ya no hay divisor común mayor que 1, es irreducible.','Simplifying means dividing numerator and denominator by a common factor. The value is unchanged. With no common factor greater than 1, it is in simplest form.',w=>{let d=ri(2,8),kind=ri(0,19),n=kind===0?d:kind<=4?-ri(1,d-1):kind<=7?ri(d+1,2*d):kind===8?-ri(d+1,2*d):ri(1,d-1),a=F(n,d),k=ri(2,5);return i4aContext(Q(`Simplifica completamente ${a[0]*k}/${a[1]*k}.`,`Fully simplify ${a[0]*k}/${a[1]*k}.`,a,`Divide ambos entre ${k}: ${a[0]}/${a[1]}. El valor no cambia.`,`Divide both by ${k}: ${a[0]}/${a[1]}. The value is unchanged.`,'Busca un divisor común para el numerador y el denominador.','Find a common factor of numerator and denominator.',{mathData:[a[0]*k,a[1]*k],irreducible:true,world:-1,...(a[0]>0&&a[0]<a[1]?{visual:{kind:'equivalence',n:a[0]*k,d:a[1]*k,m:a[0],e:a[1]}}:{})}),w,a[0]*k,a[1]*k)});
 function i4dUnits(){return [[60,'s','min'],[60,'min','h'],[100,'cm','m'],[1000,'m','km'],[1000,'g','kg'],[1000,'mL','L'],[100,'¢','€']]}
 function i4dUnitName(unit,lang){return unit==='¢'?(lang==='es'?'céntimos':'cents'):unit}
+function i4dRounded(n,d,p){return Math.floor((2*n*10**p+d)/(2*d))}
 function i4dPlaces(a){let d=a[1],t=0,f=0;while(d%2===0){d/=2;t++}while(d%5===0){d/=5;f++}return d===1?Math.max(t,f):-1}
 function i4dDec(a,lang='es',digits=null){
  let p=digits===null?i4dPlaces(a):digits;if(p<0||p>7)throw Error('nonterminating');
@@ -1034,7 +1035,7 @@ function i4dSpec(id,m,n,d,k=0,p=0){
  }else if(id==='recurring'){
   if(!['compare','classify'].includes(m)||d<2||d>40||n<=0||n>2*d||gcd(n,d)!==1)return null;skill='recurring';type='choice';
   if(m==='classify'){if(k||p)return null;exact=places>=0;}
-  else{if(p<1||k!==Math.round(val(a)*10**p))return null;exact=eq(a,F(k,10**p));}
+  else{if(p<1||k!==i4dRounded(n,d,p))return null;exact=eq(a,F(k,10**p));}
  }else return null;
  return {id,m,n,d,k,p,a,answer,type,form,skill,unit,exact,places};
 }
@@ -1179,7 +1180,7 @@ function i4dFeedback(q,x){
  return B('Comprueba que la fracción y el decimal representan la misma cantidad.','Check that the fraction and decimal represent the same amount.')
 }
 function i4dBank(id){
- let cache=i4dBank.cache??={};if(cache[id])return cache[id];let out=[],seen=new Set(),add=(...p)=>{let key=i4dKey(id,...p);if(key&&!seen.has(key)){seen.add(key);out.push(p)}};
+ let cache=i4dBank.cache??={};if(cache[id])return cache[id];let out=[],seen=new Set(),add=(...p)=>{let key=i4dKey(id,...p),row=p[0]==='ratio'?JSON.stringify(p):key;if(key&&!seen.has(row)){seen.add(row);out.push(p)}};
  if(id==='decimal'){
   for(let d of [10,100,1000,10000])for(let n of [-20000,-10500,-10000,-9001,-7005,-1001,-505,-105,-101,-99,-95,-83,-75,-45,-25,-11,-10,-9,-8,-7,-5,-4,-3,-2,-1,0,1,2,3,4,5,7,8,9,10,11,12,15,17,19,21,24,25,27,32,35,36,37,42,45,48,51,54,63,65,72,75,83,87,89,95,99,101,105,110,125,150,175,201,205,250,375,500,505,750,875,1001,1005,1250,2505,5005,7005,7500,9001,10500,17500,25000]){if(Math.abs(n/d)>8)continue;add('df',n,d);let a=F(n,d);add('fd',...a)}
   for(let d of [2,4,5,8,10,16,20,25,40,50,80,100,125,200,250,500,625,1000])for(let n=-Math.min(2*d,100);n<=Math.min(3*d,100);n++)if(gcd(n,d)===1)add('fd',n,d);
@@ -1193,7 +1194,7 @@ function i4dBank(id){
   for(let d of [2,4,5,8,10,16,20,25,40,50,80,100,200,1000,10000])for(let n=0;n<=Math.min(2*d,250);n++){let a=F(n,d);for(let m of ['fp','dp','pf','pd'])add(m,...a)}
   for(let n of [0,1,5,10,12,25,50,75,100,125,150,175,200])for(let m of ['fp','dp','pf','pd'])add(m,n,100);for(let d of [20,25,40,50,80,100,125,200,250,400,500])for(let n=0;n<=2*d;n+=Math.max(1,Math.floor(d/20)))add('ratio',n,d)
  }else if(id==='recurring'){
-  for(let d=2;d<=32;d++)for(let n=1;n<=Math.min(2*d,25);n++)if(gcd(n,d)===1){add('classify',n,d);for(let p=1;p<=4;p++)add('compare',n,d,Math.round(n/d*10**p),p)}
+  for(let d=2;d<=32;d++)for(let n=1;n<=Math.min(2*d,25);n++)if(gcd(n,d)===1){add('classify',n,d);for(let p=1;p<=4;p++)add('compare',n,d,i4dRounded(n,d,p),p)}
  }
  i4dBank.keys??=new Map();for(let p of out)i4dBank.keys.set(p,i4dKey(id,...p));return cache[id]=out
 }
