@@ -146,3 +146,8 @@ El profesor aprueba a–g sin revisiones: (a) paréntesis y signos con estructur
 ## I6a — aprobación docente
 
 El profesor aprueba a–f sin revisiones: (a) productos variados; (b) simplificación cruzada y procedimiento decimal; (c) predicción del efecto del producto; (d) signos, varios factores y cero; (e) contextos breves y significativos; (f) tres destrezas y navegación simple. Se conserva el objetivo interno 15 y las familias multiply, effect, signmul. El explorador de escala queda integrado en la microlección, no es un objetivo ni una investigación nueva. Sin requisitos de dominio o recompensas adicionales. I6b–I6f quedan fuera del alcance.
+
+
+## I6b — aprobación docente
+
+El profesor aprueba a–g sin revisiones: (a) inverso multiplicativo y contraste con opuesto; (b) cuatro casos del cero; (c) división de racionales con procedimiento y simplificación cruzada; (d) significado de medida, porciones completas y reparto; (e) detección de errores plausibles; (f) reconstrucción breve de la investigación existente sobre inversos; (g) contextos significativos y cinco destrezas en rondas de tres y dos. Mantener el criterio transversal de contención y carga cognitiva, objetivos y familias existentes, generador PKM y compatibilidad histórica. I6c y posteriores fuera de alcance.
