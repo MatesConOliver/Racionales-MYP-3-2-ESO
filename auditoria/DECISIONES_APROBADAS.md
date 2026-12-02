@@ -74,3 +74,15 @@ El profesor aprueba las seis propuestas sin cambios. Durante la implementación 
 - g: seis destrezas de dominio repartidas en dos rondas cortas de Desafío, conservar cuatro familias y reconocimientos anteriores. Porcentajes y aproximación con un acierto cada uno, conversiones principales en ambos sentidos.
 
 El profesor aprueba las siete propuestas sin cambios. No se autoriza todavía I5.
+
+
+## I5a — aprobación expresa (2 de diciembre de 2026)
+
+- a: distinguir lectura y colocación; toque directo sobre una marca, teclado y alternativa de selección que exija interpretar la escala.
+- b: referencias variadas, intervalos mayores que una unidad, escalas decimales y tramos sin cero; empezar con referencias 0 y 1.
+- c: comprensión, construcción y diagnóstico, con diferencia entre marcas e intervalos.
+- d: microlecciones independientes, apoyos graduados y feedback prudente; segunda pista resalta los intervalos conocidos sin señalar la posición buscada.
+- e: recta configurable, reutilizable y accesible, sin anticipar funcionalidades de I5b–I5f.
+- f: tres evidencias autónomas: lectura deduciendo la escala, colocación deduciendo la escala y transferencia a una escala significativamente diferente. Migración prospectiva y conservación de logros.
+
+El profesor aprueba las seis propuestas con los matices de ChatGPT. Se aprueba la subdivisión I5a–I5f sin aumentar los objetivos del menú. El alumnado usa iPad y los docentes ordenador: ambos son prioritarios y bloqueantes. Las incidencias exclusivamente móviles se registran, pero no bloquean. Se conserva el generador PKM. No se autoriza I5b todavía.
