@@ -1,0 +1,76 @@
+# Decisiones aprobadas por el profesor — 1 de diciembre de 2026
+
+- Desafío global: mantener 18 preguntas, 3 por espacio,
+  al menos 15 aciertos al primer intento sin ayuda y
+  al menos 2 por espacio. Priorizar preguntas nuevas.
+  Las repetidas no conceden nuevas evidencias de dominio.
+
+- Recuperación de errores: reconocer la mejora también
+  fuera del apartado Repasar, sin incentivar errores
+  deliberados.
+
+- Progreso: conservar los logros y las partidas existentes
+  durante la migración. No revocar objetivos conseguidos
+  por errores posteriores.
+
+- Raíces aproximadas: ampliación opcional, no contenido
+  obligatorio. Priorizar raíces racionales exactas.
+
+- Números mixtos: no incorporarlos como contenido obligatorio.
+  Evitar que su sintaxis se interprete como otro número.
+
+- Recuperar las mejoras de la versión 1.6 sin sustituir
+  indiscriminadamente el HTML auditado.
+
+- Pokemáticos debe permanecer sin activar hasta acordar
+  los identificadores correspondientes.
+
+Se autoriza iniciar exclusivamente el paquete I1 del
+PLAN_IMPLEMENTACION.md.
+
+Los paquetes posteriores requieren revisión del resultado
+anterior y aprobación de su alcance pedagógico.
+
+## I4a — aprobación expresa (1 de diciembre de 2026)
+
+- a: conservar `equiv` y `reduce`; cálculo, reconocimiento, construcción, detección de errores y preparación para denominadores comunes.
+- b: para nuevos dominios, exigir evidencia autónoma nueva de comprensión, amplificación y simplificación (mínimo tres); no retirar dominios previamente conseguidos.
+- c: investigación guiada y explorador libre dentro de la misma experiencia.
+- d: incluir fracciones impropias, negativas y equivalentes a enteros.
+- e: introducir la fracción completa correcta en lugar del término solicitado es una incidencia de formato, sin consumir intento.
+
+El profesor aprueba las cinco propuestas sin cambios. Alcance exclusivo de I4a; I4b y posteriores requieren su propia revisión.
+
+## I4b — aprobación expresa (2 de diciembre de 2026)
+
+- a: transformar `part`, `meaning` y `wholecheck` sin nuevos objetivos.
+- b: incorporar figuras de igual área y distinta forma, partes desiguales e impropias; interpretación y construcción de representaciones con la unidad conocida.
+- c: sustituir la clasificación de significados por tareas de reparto, medida, operador y número.
+- d: investigación guiada sobre los dos efectos de cambiar la unidad.
+- e: conservar el mínimo de tres aciertos nuevos, los objetivos históricos y los aciertos parciales; exigir una evidencia nueva de aplicación en `meaning` para objetivos todavía no alcanzados.
+- f: reservar la reconstrucción de unidades desconocidas para I4c.
+
+El profesor aprueba las seis propuestas y confirma que la interpretación del material «Significado fracción.pdf» es adecuada: representar una fracción con la unidad conocida y reconstruir la unidad a partir de una figura fraccionaria. No es necesario volver a adjuntar el PDF. I4c requerirá su propio alcance y aprobación.
+
+## I4c — aprobación expresa (2 de diciembre de 2026)
+
+- a: cuatro familias activas; variar independientemente figura, fracción y magnitud unitaria.
+- b: figuras T, L, rectángulos y triángulos con distintas dimensiones y particiones.
+- c: aceptar todas las construcciones que cumplan las condiciones expresas; comprobar continuidad, inclusión o posición solo cuando se soliciten.
+- d: subdivisión interactiva y transformación entre fracciones con distinto denominador.
+- e: investigación de seis fases, cuatro casos, predicción, manipulación, síntesis y transferencia.
+- f: cuatro destrezas de dominio, conservar logros anteriores y exigir evidencia nueva de geometría y transformación en objetivos no alcanzados.
+
+El profesor aprueba las seis propuestas sin cambios. Durante la implementación se constata que `uptransfer` se añadía posteriormente como quinto identificador histórico: se integra su contenido de áreas y décimos en `uptarget`; se conserva el identificador para partidas y registros antiguos. No se autoriza todavía I4d.
+
+## I4d — aprobación expresa (2 de diciembre de 2026)
+
+- a: fracción ↔ decimal exacto, lectura y construcción de representaciones, signos, ceros, propios e impropios.
+- b: cinco magnitudes y siete relaciones de unidades, ambos sentidos, conservar la cantidad al cambiar de unidad.
+- c: porcentajes como conexión secundaria; seis direcciones entre las tres representaciones, sin unidad formal de proporcionalidad o descuentos.
+- d: exactitud, aproximación y comprobación por multiplicación y restos de división; distinguir decimal periódico exacto de aproximación finita; no generatrices algebraicas.
+- e: contextos variados y significativos, situaciones simuladas y fuentes heredadas cuando coinciden los datos.
+- f: investigación breve de cuatro fases como cierre del espacio 2, con predicción, construcción y partición, cambio de unidad y aplicación.
+- g: seis destrezas de dominio repartidas en dos rondas cortas de Desafío, conservar cuatro familias y reconocimientos anteriores. Porcentajes y aproximación con un acierto cada uno, conversiones principales en ambos sentidos.
+
+El profesor aprueba las siete propuestas sin cambios. No se autoriza todavía I5.

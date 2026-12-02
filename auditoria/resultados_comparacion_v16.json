@@ -1,0 +1,81 @@
+{
+  "B8-01_explored_null": {
+    "accepted": true,
+    "error": "Cannot read properties of null (reading 'length')"
+  },
+  "B8-01_rewardConfig_incomplete": {
+    "accepted": true,
+    "error": "Cannot read properties of undefined (reading 'space1')"
+  },
+  "B8-02_novelty_stale": {
+    "queuedSeen": false,
+    "practicedBeforeChallenge": true,
+    "credited": true,
+    "ask": "Calcula -9/5 + (3/10)."
+  },
+  "B8-03_global_repeats": {
+    "total": 18,
+    "allPreviouslySeen": true,
+    "globalDone": true,
+    "auto": 0
+  },
+  "B8-04_reviewed_outside_review": {
+    "distinct": true,
+    "reviewed": true,
+    "errorCleared": true
+  },
+  "B8-positive_spaced": {
+    "mastered": true,
+    "before": 0,
+    "due": [
+      "signadd",
+      "signsub"
+    ],
+    "firstPreserved": true,
+    "items": 2,
+    "resume": true
+  },
+  "B8-positive_assisted": {
+    "practiced": 1,
+    "auto": 0
+  },
+  "B9_theme_preview": {
+    "before": 5,
+    "after": 7,
+    "prefs": [
+      7
+    ],
+    "draft": ""
+  },
+  "B8-positive_pkm": {
+    "configurationDefault": null,
+    "deterministic": true,
+    "length": 34,
+    "differentActivity": true
+  },
+  "B8-positive_error_preserves_mastery": {
+    "before": true,
+    "after": true,
+    "errorPending": true
+  },
+  "B8-02_real_queues": {
+    "matched": true,
+    "practiceCorrect": true,
+    "challengeCorrect": true,
+    "seenBefore": false,
+    "credited": true
+  },
+  "B7-01_even_exponent_base": {
+    "ask": "Expresa (1/2)^4 × (1)^4 como una sola potencia de exponente 4. Escribe la base.",
+    "expected": "1/2",
+    "negativeBase": "-1/2",
+    "result": {
+      "ok": false
+    }
+  },
+  "B8-05_corrupt_save_overwritten": {
+    "overwritten": true,
+    "notice": "",
+    "storageWarn": false
+  }
+}

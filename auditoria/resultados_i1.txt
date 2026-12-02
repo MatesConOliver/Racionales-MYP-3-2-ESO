@@ -1,0 +1,53 @@
+I1 · 2026-12-01 · perfiles ficticios · semilla 314159
+Playwright 1.62.0
+
+$ node --version
+v24.22.3
+
+$ python --version
+Python 3.12.14
+
+$ sha256sum racionalesMYP3.html referencias/level-up-racionales-2eso-v1.6.html
+8977e22a0ef9f780cf856da78b1a909cc2bae3e46d2df4bbf36655c1aec7fdae  racionalesMYP3.html
+8e924188930bab4f205d6bcd997fed1d81b9dfae131b7dec0552c64745db401e  referencias/level-up-racionales-2eso-v1.6.html
+
+$ node --test auditoria/scripts/i1_logica.js
+✔ Base auditada y generador PKM byte por byte (25.087308ms)
+✔ Migrar perfil ficticio 1.5 y recargar (25.184846ms)
+✔ Migrar perfil ficticio 1.6 y recargar (24.00326ms)
+✔ Bloqueo de lectura, JSON corrupto, cuota y conflicto entre pestañas (26.364997ms)
+✔ Validación anidada antes de sustituir (18.02838ms)
+✔ 67 familias × 13 mundos × 3 muestras y seis exploraciones: identidad y esquema (173.647264ms)
+✔ Rutas 3×2 y 3×3, reservas y desafío practicado entre medias (14.538404ms)
+✔ Parser y condiciones de forma con oráculos racionales (9.157729ms)
+✔ Potencias, exponentes y base positiva en ambos idiomas (17.565242ms)
+✔ Dominio, recuperación, asistencia, global y repaso a las 24 horas (12.230048ms)
+✔ Preferencias de cada modo, lección, ejemplo retirado y exploración enlazada (12.787257ms)
+✔ Novedad de ejemplos, banco agotado y límites del logro global (34.721866ms)
+✔ Firmas históricas equivalentes conservan ambos créditos y bloquean otro (7.344605ms)
+✔ Reemplazo que falla conserva la última copia legible y la sesión en memoria (7.351298ms)
+✔ Operandos con igual resultado, operaciones conmutativas y representación (3.53326ms)
+✔ Borrador histórico de potencia con base 1 y exponente par abierto (8.491011ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 598.603165
+
+$ python auditoria/scripts/i1_navegador.py
+Chromium 156.0.8078.79
+PASS iPad emulado · preferencias y respaldo
+PASS iPad emulado · parser y potencias
+PASS iPad emulado · almacenamiento
+PASS iPad emulado · novedad y repaso
+PASS iPad emulado · v1.5
+PASS iPad emulado · v1.6
+PASS Escritorio · preferencias y respaldo
+PASS Escritorio · parser y potencias
+PASS Escritorio · almacenamiento
+PASS Escritorio · novedad y repaso
+PASS Escritorio · v1.5
+PASS Escritorio · v1.6
