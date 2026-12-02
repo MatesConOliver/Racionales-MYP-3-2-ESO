@@ -129,3 +129,10 @@ Aprobación docente: a, b, c, d, e, f, g, sin revisiones. Se conservan las dos f
 - g: seis destrezas en dos rondas iniciales de tres, conservar logros anteriores y reconocer evidencia histórica verificable.
 
 El profesor aprueba las siete propuestas sin cambios. Mantener el generador PKM y la prioridad de iPad/PC. I5f fuera de alcance. No fusionar hasta revisión de pruebas y capturas.
+
+
+## Criterio transversal desde I5f — contención y carga cognitiva (2 de diciembre de 2026)
+
+Acuerdo docente: mantener la exhaustividad matemática y técnica sin trasladar complejidad al alumnado de 2.º ESO. Priorizar una pregunta cada vez, una acción principal clara, feedback breve y desarrollo detallado opcional cuando aporte valor. Reutilizar la navegación y los recursos existentes; no añadir objetivos, investigaciones, mecánicas, logros o requisitos de dominio por defecto. Contextos naturales y breves cuando den sentido a la matemática; conservar ejercicios directos cuando sean preferibles. Corregir fallos matemáticos, pedagógicos, de accesibilidad y de guardado; no abrir rondas de revisión únicamente por retoques cosméticos. Mantener pruebas de regresión, compatibilidad histórica y separación de ayuda, esfuerzo y dominio.
+
+Filtro de nuevas propuestas: ¿mejora la comprensión, autonomía o recuperación de errores?, ¿se entiende sin instrucciones adicionales?, ¿aporta algo que no existe? Si no aporta valor claro, no incorporar. Al cierre, auditoría de simplicidad/carga cognitiva con cuatro perspectivas (dificultades lectoras, de atención, conocimientos insuficientes y alumno competente que avanza rápido), orientada a quitar, agrupar y simplificar; contrastar posteriormente con uso real del alumnado. Principio: sofisticada por dentro, sencilla por fuera. No supone autorización para modificar contenidos aún no aprobados.
