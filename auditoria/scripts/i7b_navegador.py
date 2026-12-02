@@ -62,6 +62,7 @@ def run(page,device):
     capture(page,device,"00_objetivo")
     page.evaluate("""teaching('samebase');state.lessons.samebase={item:item(i7bQuestion(-1,'samebase','direct',F(3),F(1),4,2)),example:i7bQuestion(-1,'samebase','direct',F(2),F(1),3,2),done:false};render()""")
     expect(page.locator(".i7b-factors")).to_have_count(1)
+    expect(page.locator(".example")).to_contain_text("Regla general")
     page.locator("#answer").fill("1/")
     sig=page.evaluate("current().q.signature")
     click(page,"lang")
@@ -155,6 +156,7 @@ def run(page,device):
         for j in range(3):
             expect(page.locator("#visual")).to_be_empty()
             expect(page.locator(".i7b-factors")).to_have_count(0)
+            assert page.evaluate("![\'verify\',\'judge\'].includes(i7bData(current().q).m)")
             solve(page)
             assert page.evaluate("current().attempts===1&&!current().hints&&!current().seenBefore")
             click(page,"next")
