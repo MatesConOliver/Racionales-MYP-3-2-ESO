@@ -160,3 +160,7 @@ El profesor aprueba a–g sin revisión: variedad de jerarquía (sin potencias p
 ## I7a — aprobación docente
 
 El profesor aprueba a–g sin revisión: interpretación de potencias como producto, bases enteras/fraccionarias/decimales, signos y paréntesis, exponentes 0 y 1, bases 0/1/−1, feedback, contextualización selectiva y cinco destrezas en dos rondas. Mantener tres familias, progreso histórico y PKM. Sin exponentes negativos ni notación científica. Propiedades, patrones y raíces se reservan para I7b/I7c.
+
+## I7b — aprobación docente
+
+Propuestas a–g aprobadas sin cambios: modelos de factores, operaciones en ambos sentidos, huecos, elección de propiedad y no aplicación, bases racionales con signo, verificación numérica, diagnóstico y contextos significativos, seis destrezas en dos rondas. Sin exponentes negativos/fraccionarios ni notación científica. Conservar partidas históricas y PKM.
