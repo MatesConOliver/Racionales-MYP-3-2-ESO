@@ -720,6 +720,7 @@ function i4cQuestion(w,id,a,b,g,shape,condition,c=1,d=1){
  q.signature=coreSig(q);let worked=i4cWorked(q);q.solution=B(worked.steps.map(x=>x[0]).join(' ')+' '+worked.formula,worked.steps.map(x=>x[1]).join(' ')+' '+worked.formula);return q;
 }
 function i4cBank(id){
+ i4cBank.cache??=Object.create(null);if(i4cBank.cache[id])return i4cBank.cache[id];
  let out=[],add=(a,b,g,shape,condition,c=1,d=1)=>{if(i4cSpec(id,a,b,g,shape,condition,c,d))out.push([a,b,g,shape,condition,c,d])};
  if(id==='upbar'||id==='uptarget'){
   for(let a=1;a<=7;a++)for(let b=2;b<=9;b++)for(let k=1;k<=4;k++){
@@ -732,11 +733,11 @@ function i4cBank(id){
    for(let a=1;a<=9;a++)for(let b=2;b<=9;b++)for(let cond of id==='uparea'?['area','continuous','include','inside']:['area','continuous'])add(a,b,g,shape,cond);
   }
  }
- return out;
+ return i4cBank.cache[id]=out;
 }
 function i4cGenerate(w,id,avoid=[],filter=null){
  let rows=i4cBank(id).filter(p=>!filter||filter(p)),pool=rows.length?rows:i4cBank(id),used=new Set(avoid);
- let fresh=pool.filter(p=>!used.has(i4cSig(id,p)));
+ let fresh=used.size?pool.filter(p=>!used.has(i4cSig(id,p))):pool;
  return i4cQuestion(w,id,...pick(fresh.length?fresh:pool));
 }
 function i4cSig(id,p){
@@ -892,8 +893,13 @@ function i4cGoal(){
  return {total,minimum:4,missing:complete?[]:missing,remaining:complete?0:Math.max(0,4-total,missing.length),complete};
 }
 function i4cEnsureExample(l){
- let q=l.item.q,z=i4cData(q),e=i4cData(l.example);
- if(!e||l.example.signature===q.signature||e.condition!==z.condition){let old=l.example.signature;l.example=i4cGenerate(q.world,q.id,avoidFor(q.id,[q.signature]),p=>p[4]===z.condition);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])];}
+ let q=l.item.q,z=i4cData(q),e=i4cData(l.example),similar=t=>t&&t.condition===z.condition&&(z.id!=='uptarget'||(t.target[1]>1)===(z.target[1]>1))&&(z.id!=='uptriangle'||(t.a===1)===(z.a===1));
+ if(!similar(e)||l.example.signature===q.signature||!allowedWorld(l.example.world)){
+  let old=l.example.signature,avoid=new Set(avoidFor(q.id,[q.signature])),pool=i4cBank(q.id).filter(p=>i4cSig(q.id,p)!==q.signature&&similar(i4cSpec(q.id,...p)));
+  if(!pool.length)pool=i4cBank(q.id).filter(p=>i4cSig(q.id,p)!==q.signature);
+  let fresh=pool.filter(p=>!avoid.has(i4cSig(q.id,p))),w=allowedWorld(q.world)?q.world:preferredWorlds().length?pick(preferredWorlds()):-1;
+  l.example=i4cQuestion(w,q.id,...pick(fresh.length?fresh:pool));l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])];
+ }
 }
 function i4cLabCases(){return [
  {base:['upbar',5,3,5,'strip','length'],target:[3,4],transfer:[3,4,9]},
@@ -963,7 +969,7 @@ function i4cLabHTML(){
 }
 function i4cLessonHTML(id,l){
  let x=l.item,q=x.q,e=l.example,ready=x.checked||x.attempts||x.hints||x.finished,retry=x.finished&&!x.ok;
- return `<section class="panel lesson i2b-lesson i4b-lesson"><div class="tag">⭐ ${T('Aprende con Nova','Learn with Nova')}</div><h2>${esc(titleOf(id))}</h2>${nova(esc(tr(family[id].teach)))}<details class="example i2b-example" ${ready?'':'open'}><summary><strong>${T('Observa un ejemplo','Study an example')}</strong></summary>${themedQuestion(e,'p')}${i4cGiven(e)}${workedHTML(e)}${i4cSolution(e)}</details><h3>${T('Ahora tú','Your turn')}</h3>${questionHTML(q,x,'learn')}<div class="row">${ready?(retry?btn(T('Probar otra pregunta','Try another question'),'learnretry','primary'):btn(T('Practicar','Practise'),'family','primary',`data-id="${id}"`)+btn(T('Ir al desafío','Go to challenge'),'start','secondary','data-i="5" data-mode="auto"')):''}${btn(T('Volver al objetivo','Back to objective'),'objective','secondary','data-i="5"')}</div></section>`;
+ return `<section class="panel lesson i2b-lesson i4b-lesson"><div class="tag">⭐ ${T('Aprende con Nova','Learn with Nova')}</div><h2>${esc(titleOf(id))}</h2>${nova(esc(tr(family[id].teach)))}<details class="example i2b-example" ${ready?'':'open'}><summary><strong>${T('Observa un ejemplo','Study an example')}</strong></summary>${themedQuestion(e,'p')}${i4cGiven(e)}${workedHTML(e)}${i4cSolution(e)}</details><h3>${T('Ahora tú','Your turn')}</h3>${questionHTML(q,x,'learn')}<div class="row">${ready?(retry?btn(T('Probar otra pregunta','Try another question'),'learnretry','primary'):btn(T('Practicar','Practise'),'family','primary',`data-id="${id}"`)+btn(T('Ir al desafío','Go to challenge'),'start','secondary','data-i="5" data-mode="auto"')):''}${btn(T('Volver al objetivo','Back to objective'),'objective','secondary','data-i="5"')}</div>${ready?`<details class="i2b-more"><summary>${T('Otras opciones','Other options')}</summary><div class="row">${retry?btn(T('Practicar','Practise'),'family','secondary',`data-id="${id}"`)+btn(T('Ir al desafío','Go to challenge'),'start','secondary','data-i="5" data-mode="auto"'):''}${x.ok&&x.finished&&objectives[5][2].indexOf(id)<3?btn(T('Siguiente microlección','Next micro-lesson'),'learn','secondary',`data-id="${objectives[5][2][objectives[5][2].indexOf(id)+1]}"`):''}</div></details>`:''}</section>`;
 }
 def('upbar','Reconstruir una longitud','Rebuild a length','Encuentra una parte de la fracción dada. Usa el denominador para reconstruir la unidad.','Find one part of the given fraction. Use the denominator to rebuild the whole.',w=>i4cGenerate(w,'upbar'));
 def('uparea','Reconstruir una superficie','Rebuild an area','Reconstruye el área de la unidad. La forma puede cambiar, salvo que el enunciado pida una condición concreta.','Rebuild the area of the whole. The shape can change unless the question states a condition.',w=>i4cGenerate(w,'uparea'));
@@ -1373,7 +1379,7 @@ function pairAlias(key){
  }catch{}return null;
 }
 function avoidFor(id,extra=[]){let r=record(id),keys=[...r.auto,...r.practiced,...(r.legacySeen||[]),...lessonSignatures(id),...(state.upLabSeen||[]),...Object.values(state.work).flatMap(w=>w.items.filter(x=>x.q.id===id).map(x=>x.q.signature)),...extra].filter(Boolean);return [...new Set(keys.flatMap(k=>[k,pairAlias(k),i4cHistoryKey(id,k)].filter(Boolean)))]}
-function replacementItem(x,strict=false){let avoid=avoidFor(x.q.id,[x.q.signature]),q=i4aConceptData(x.q)?makeI4aConcept(avoid,i4aConceptData(x.q).mode):make(x.q.id,undefined,avoid);if(avoid.includes(q.signature)&&q.world>=0)q=make(x.q.id,-1,avoid);if(strict&&avoid.includes(q.signature))return null;return item(q)}
+function replacementItem(x,strict=false){let avoid=avoidFor(x.q.id,[x.q.signature]),z=i4cData(x.q),q=z?i4cGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,p=>p[4]===z.condition&&(z.id!=='uptarget'||(i4cSpec(z.id,...p).target[1]>1)===(z.target[1]>1))):i4aConceptData(x.q)?makeI4aConcept(avoid,i4aConceptData(x.q).mode):make(x.q.id,undefined,avoid);if(avoid.includes(q.signature)&&q.world>=0&&!z)q=make(x.q.id,-1,avoid);if(strict&&avoid.includes(q.signature))return null;return item(q)}
 function refreshLessonThemes(id){let l=state.lessons[id];if(!l)return;if(!allowedWorld(l.item.q.world)&&!startedItem(l.item)){l.retiredExamples=[...new Set([...(l.retiredExamples||[]),l.item.q.signature])];l.item=replacementItem(l.item)}if(!allowedWorld(l.example.world)){let avoid=avoidFor(id);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),l.example.signature])];l.example=make(id,undefined,avoid);if(l.example.signature===l.item.q.signature)l.example=make(id,-1,avoid)}}
 function refreshWorkThemes(s){if(!s||s.index>=s.items.length)return;let pending=s.items.slice(s.index);if(!pending.some(x=>!allowedWorld(x.q.world)&&!startedItem(x)))return;
  if(s.mode==='explore'){
