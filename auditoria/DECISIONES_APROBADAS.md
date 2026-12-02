@@ -156,3 +156,7 @@ El profesor aprueba a–g sin revisiones: (a) inverso multiplicativo y contraste
 ## I6c — aprobación docente
 
 El profesor aprueba a–g sin revisión: variedad de jerarquía (sin potencias por ahora), diagnóstico, fracción de cantidades y de fracciones, cambio de referencia, elección entre las cuatro operaciones, contextos breves y cuatro destrezas con desafío en rondas de tres y una. No crear familias, objetivos, investigaciones ni recompensas. Preservar el progreso histórico, los borradores y el generador PKM. Pendiente validación independiente de navegador antes de fusionar.
+
+## I7a — aprobación docente
+
+El profesor aprueba a–g sin revisión: interpretación de potencias como producto, bases enteras/fraccionarias/decimales, signos y paréntesis, exponentes 0 y 1, bases 0/1/−1, feedback, contextualización selectiva y cinco destrezas en dos rondas. Mantener tres familias, progreso histórico y PKM. Sin exponentes negativos ni notación científica. Propiedades, patrones y raíces se reservan para I7b/I7c.
