@@ -85,8 +85,17 @@ def run(page, device):
     assert page.evaluate("current().draft!=='' && current().hints===0")
     expect(page.locator("#i2c-live")).to_contain_text("Tu respuesta:")
 
-    # Native controls and an alternative to painting cells.
-    page.evaluate("start(5,'practice','uparea')")
+    # Historical saved exercise: keep testing the original native controls.
+    page.evaluate("""() => {
+        start(5,'practice','uparea');
+        let q={...Q('Una figura representa 3/4 de una unidad. La figura ocupa 6 casillas. Construye la unidad completa.',
+          'A shape represents 3/4 of a whole. It covers 6 cells. Build the whole.',
+          8,'6 ÷ 3 × 4 = 8.','6 ÷ 3 × 4 = 8.','Encuentra una parte.','Find one part.',
+          {mathData:[3,4,6,1,1],world:-1,sim:true,visual:{kind:'area',given:6,triangle:false,max:13},type:'build',reason:true}),id:'uparea'};
+        q.signature=coreSig(q);
+        if(!validQuestion(q)||i4cData(q))throw Error('historical fixture');
+        state.work[state.active].items[0]=item(q);render();
+    }""")
     expect(page.locator(".question")).to_contain_text("Una figura representa")
     expect(page.locator(".drawbox")).to_contain_text("Selecciona las casillas necesarias para representar la unidad")
     cell = page.get_by_role("button",name="Casilla 1",exact=True)
@@ -102,6 +111,41 @@ def run(page, device):
     boxes=page.locator(".paintcell").evaluate_all("(a)=>a.map(x=>({w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height}))")
     assert min(b["w"] for b in boxes)>=44 and min(b["h"] for b in boxes)>=44, boxes[0]
     capture(page, device, "03_piezas")
+
+    # Current I4c construction: keyboard, numeric alternative, selected state and target size.
+    # Free area has a numeric alternative; geometric constraints deliberately require cells.
+    page.evaluate("""() => {
+        let q=i4cQuestion(-1,'uparea',3,4,6,'T6','area');
+        let s=state.work[state.active];s.items[0]=item(q);s.index=0;render();
+    }""")
+    expect(page.locator(".question")).to_contain_text("La figura morada representa")
+    expect(page.locator("#answer")).to_have_attribute("inputmode","numeric")
+    expect(page.locator("#answer")).to_have_attribute("aria-describedby","i2c-question")
+    cell=page.get_by_role("button",name="Fila 1, columna 1",exact=True)
+    cell.focus()
+    page.keyboard.press("Space")
+    expect(cell).to_be_focused()
+    expect(cell).to_have_attribute("aria-pressed","true")
+    assert page.evaluate("current().draft==='1'")
+    page.locator("#answer").fill("2")
+    assert page.evaluate("current().draft==='2'")
+    expect(page.locator(".i4c-grid .i4c-cell[aria-pressed=true]")).to_have_count(2)
+    boxes=page.locator(".i4c-grid .i4c-cell").evaluate_all("(a)=>a.map(x=>({w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height}))")
+    assert len(boxes)==48 and min(b["w"] for b in boxes)>=44 and min(b["h"] for b in boxes)>=44
+    capture(page, device, "03b_piezas_i4c")
+
+    # Current I4c length: the stepper remains available and usable by keyboard.
+    page.evaluate("""() => {
+        start(5,'practice','upbar');
+        let s=state.work[state.active];s.items[0]=item(i4cQuestion(-1,'upbar',3,4,6,'strip','length'));s.index=0;render();
+    }""")
+    plus=page.get_by_role("button",name="Añadir una parte",exact=True)
+    plus.focus()
+    page.keyboard.press("Enter")
+    expect(plus).to_be_focused()
+    expect(page.locator("#answer")).to_have_value("1")
+    assert page.evaluate("current().draft==='1' && current().hints===0")
+    expect(page.locator("#buildrange")).to_have_value("1")
 
     # Integer fields and percentage keypad. Clear stale error on keypad use.
     page.evaluate("start(1,'practice','code')")

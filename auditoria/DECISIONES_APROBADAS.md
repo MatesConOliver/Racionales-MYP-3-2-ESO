@@ -51,3 +51,14 @@ El profesor aprueba las cinco propuestas sin cambios. Alcance exclusivo de I4a; 
 - f: reservar la reconstrucción de unidades desconocidas para I4c.
 
 El profesor aprueba las seis propuestas y confirma que la interpretación del material «Significado fracción.pdf» es adecuada: representar una fracción con la unidad conocida y reconstruir la unidad a partir de una figura fraccionaria. No es necesario volver a adjuntar el PDF. I4c requerirá su propio alcance y aprobación.
+
+## I4c — aprobación expresa (2 de diciembre de 2026)
+
+- a: cuatro familias activas; variar independientemente figura, fracción y magnitud unitaria.
+- b: figuras T, L, rectángulos y triángulos con distintas dimensiones y particiones.
+- c: aceptar todas las construcciones que cumplan las condiciones expresas; comprobar continuidad, inclusión o posición solo cuando se soliciten.
+- d: subdivisión interactiva y transformación entre fracciones con distinto denominador.
+- e: investigación de seis fases, cuatro casos, predicción, manipulación, síntesis y transferencia.
+- f: cuatro destrezas de dominio, conservar logros anteriores y exigir evidencia nueva de geometría y transformación en objetivos no alcanzados.
+
+El profesor aprueba las seis propuestas sin cambios. Durante la implementación se constata que `uptransfer` se añadía posteriormente como quinto identificador histórico: se integra su contenido de áreas y décimos en `uptarget`; se conserva el identificador para partidas y registros antiguos. No se autoriza todavía I4d.
