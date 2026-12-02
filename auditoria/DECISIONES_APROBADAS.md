@@ -99,3 +99,16 @@ El profesor aprueba las seis propuestas con los matices de ChatGPT. Se aprueba l
 - g: tres destrezas de dominio (comparación, ordenación y densidad); mantener reconocimiento histórico y separar investigación y práctica del dominio autónomo. Productos cruzados exactos y conservar b4_o2_validador.js.
 
 El profesor aprueba las siete propuestas sin cambios. Mantener la prioridad de iPad y ordenador; móvil no bloqueante. Se trabaja directamente desde ChatGPT y GitHub, sin usar Codex, con validación independiente en Codespaces. No se autoriza I5c todavía.
+
+
+## I5c — aprobación expresa (2 de diciembre de 2026)
+
+- a: opuesto como simetría respecto de cero, cálculo, interpretación, razonamiento inverso y detección de errores.
+- b: valor absoluto como distancia al cero; positivos, negativos, cero, dos números con la misma magnitud y contraste de orden y magnitud.
+- c: contraste explícito entre opuesto y valor absoluto dentro de las familias existentes, sin expresiones anidadas innecesarias.
+- d: distancias a ambos lados y al mismo lado del cero, posiciones iguales y cero; desplazamiento con signo como puente hacia las operaciones aditivas.
+- e: tres microlecciones y exploración manipulativa integrada, recta común, predicción, apoyos graduados y feedback específico.
+- f: doce mundos y modo directo cuando corresponda; admitir la unidad correcta opcional en respuestas numéricas, y tratar la unidad incorrecta como formato, sin gastar intento matemático.
+- g: seis destrezas en dos rondas iniciales de tres preguntas de desafío, priorizar las pendientes, conservar objetivos históricos y reconocer únicamente las destrezas verificables. No acreditar por cambiar formato o temática.
+
+El profesor aprueba las siete propuestas sin matices ni revisiones. Se mantiene la prioridad de iPad y ordenador, móvil no bloqueante. Implementación directa en ChatGPT y GitHub sin Codex; validación independiente en Codespaces. No se autoriza I5d todavía.
