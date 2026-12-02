@@ -111,7 +111,7 @@ test('Potencias, exponentes y base positiva en ambos idiomas',()=>{
  for(let id of ['sameexp','sameexpdiv']){let q=make(id,-1),[[a,b],[c,d],n]=q.mathData;
  let num=id==='sameexp'?a*c:a*d,den=id==='sameexp'?b*d:b*c;if(q.answer[0]*den!==num*q.answer[1])throw Error(id);
  if(n%2===0)even++;if(!q.ask[0].includes('positiva')||!q.ask[1].includes('positive'))throw Error(id)}
- let q=make('power',-1);if(q.mathData[0][0]===q.mathData[0][1])ones++}return [even>0,ones>0]})()`),[true,true]);
+ let q=i7aGenerate(-1,'zero',[],'special'),z=i7aData(q);if(z&&eq(z.a,F(1))&&eq(z.result,F(1)))ones++}return [even>0,ones>0]})()`),[true,true]);
 });
 test('Dominio, recuperación, asistencia, global y repaso a las 24 horas',()=>{
  const app=boot();assert.deepEqual(app.run(`(()=>{state.onboard=true;state.plain=true;
