@@ -56,3 +56,5 @@ const cases=[
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
+
+test("I6b ajuste visual: tramos, resto exacto, etiquetas, unidades y ES/EN",()=>assert.equal(boot(html)(`(()=>{state=fresh();for(let w=-1;w<12;w++)for(let l of ['es','en']){state.lang=l;let u=i6bMeasureUnit(w),a=F(5,2),b=F(2,3),m=i6bQuestion(w,'divcontext','measure','f',a,b),c=i6bQuestion(w,'divcontext','full','f',a,b),exact=i6bQuestion(w,'divcontext','measure','f',F(2),b);let v=i6bPicture(m,true),p=i6bPicture(c,true),e=i6bPicture(exact,true);let width=Number(v.match(/data-part="remainder"[^>]*width="([^"]+)"/)?.[1]);let checks=[validQuestion(m),validQuestion(c),eq(m.answer,F(15,4)),eq(c.answer,F(3)),Math.abs(width-56)<1e-8,v.includes('1/2 '+u),p.includes('3/4'),workedHTML(c).includes('1/2 '+u),workedHTML(m).includes('3/4'),!e.includes('data-part="remainder"'),!i6bPicture(m,false)];if(checks.some(x=>!x))throw Error(JSON.stringify({w,l,checks,width,v,p,work:workedHTML(c)}))}return true})()`),true));
