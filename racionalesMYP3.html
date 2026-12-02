@@ -2815,8 +2815,23 @@ function i6bChoice(z){
  let n=Math.abs(z.a[0]+z.b[0]+z.a[1])%v.length;return {choices:[...v.slice(n),...v.slice(0,n)],correct:v[idx]}
 }
 function i6bData(q){if(q?.mathData?.[0]!=='i6b'||q.mathData.length!==5)return null;let z=i6bSpec(q.id,...q.mathData.slice(1));if(!z||q.type!==z.type||q.signature!==i6bKey(q.id,...q.mathData.slice(1))||q.world>=0&&q.id!=='divcontext')return null;if(z.type==='choice'){let v=i6bChoice(z);return JSON.stringify(v.choices)===JSON.stringify(q.choices)&&JSON.stringify(v.correct)===JSON.stringify(q.correct)?z:null}return rational(q.answer)&&eq(q.answer,z.answer)?z:null}
+const i6bScenes=[
+ ['Una cinta decorativa mide ','A decorative ribbon measures ','cm'],
+ ['Un fragmento de una canción dura ','A song clip lasts ','s'],
+ ['Un vídeo dura ','A video lasts ','s'],
+ ['Un camino de Minecraft mide ','A Minecraft path measures ','m'],
+ ['Una pista de entrenamiento Pokémon mide ','A Pokémon training track measures ','m'],
+ ['Una tira de papel para un manga mide ','A strip of paper for a manga measures ','cm'],
+ ['Un cable para una maqueta de Iron Man mide ','A cable for an Iron Man model measures ','cm'],
+ ['Una ruta de entrenamiento mide ','A training route measures ','km'],
+ ['Una ruta de montaña mide ','A mountain route measures ','km'],
+ ['Una tira de plástico para una maqueta mide ','A plastic strip for a model measures ','cm'],
+ ['Una tira de papel para un plano de Jujutsu High mide ','A strip of paper for a Jujutsu High plan measures ','cm'],
+ ['Una cinta del Distrito 8 mide ','A District 8 ribbon measures ','m']
+];
+function i6bMeasureUnit(w){return w>=0?i6bScenes[w][2]:'m'}
 function i6bUnit(q){let z=i6bData(q);return z?.id==='divcontext'&&z.m==='share'?(q.world>=0?i6aScenes[q.world][2]:'m'):''}
-function i6bExplanation(z,l){
+function i6bExplanation(z,l,u='m'){
  let es=l==='es',f=v=>i6bLabel(z,v,l),e=i6bExpr(z,l),steps=[],formula='',note='',inv=v=>F(v[1],v[0]),p=(a,b)=>fs(a)+' × ('+fs(b)+')';
  if(z.id==='inverse'){if(!z.a[0]){steps.push(es?'Ningún número multiplicado por 0 da 1.':'No number multiplied by 0 gives 1.');formula=es?'0 no tiene inverso.':'0 has no reciprocal.'}
  else {steps.push(es?'Escribe el número como fracción y, si no es cero, intercambia numerador y denominador. Conserva el signo.':'Write the number as a fraction and, if nonzero, swap numerator and denominator. Keep the sign.');formula=p(z.a,z.answer)+' = 1';note=es?'El inverso multiplicativo no es el opuesto.':'The reciprocal is not the opposite.';if(z.m==='predict')steps.push(es?'El inverso es '+['menor','igual','mayor'][i5bCmp(z.answer,z.a)+1]+' que el número original.':'The reciprocal is '+['smaller than','equal to','greater than'][i5bCmp(z.answer,z.a)+1]+' the original number.')}}
@@ -2844,7 +2859,9 @@ function i6bExplanation(z,l){
  formula=e+' = '+p(a,inv(b))+(x.steps.length?' = '+reduced:'')+' = '+fs(r);
  if(z.id==='divide')note=(es?'Comprueba: el cociente por el divisor da el dividendo. ':'Check: the quotient times the divisor gives the dividend. ')+fs(r)+' × ('+fs(b)+') = '+fs(a)+'.';
  }
- if(z.m==='full'){let rem=sub(a,mul(b,z.answer));note=es?'Caben '+fs(z.answer)+' porciones completas. Sobra '+fs(rem)+' de la unidad de medida.':'There are '+fs(z.answer)+' complete portions, with '+fs(rem)+' of the measurement unit left.'}
+ if(z.id==='divcontext'&&z.m!=='share'){let whole=F(Math.floor(val(r))),part=sub(r,whole),rem=sub(a,mul(b,whole)),n=fs(whole);
+ if(z.m==='full')note=es?'Caben '+n+' porciones completas. Sobran '+fs(rem)+' '+u+'.':'There are '+n+' complete portions, with '+fs(rem)+' '+u+' left.';
+ else note=part[0]?(es?n+' porciones completas y '+fs(part)+' de otra porción.':n+' complete portions and '+fs(part)+' of another portion.'):(es?'Equivale a '+n+' porciones completas.':'Equivalent to '+n+' complete portions.');}
  }
  return {steps,formula,note}
 }
@@ -2856,13 +2873,13 @@ function i6bQuestion(w,id,m,fmt,a,b=F(1)){
  if(id==='divzero')return m==='reciprocal'?(es?'¿Cuál es el inverso de 0?':'What is the reciprocal of 0?'):(es?'¿Cuál es el valor de ':'What is the value of ')+e+'?';
  if(id==='divide')return (es?'Calcula ':'Calculate ')+e+'.';
  if(id==='diverror'){let wrong=m==='opposite'?(es?'Un alumno dice que el inverso de ':'A student says the reciprocal of ')+f(a)+(es?' es ':' is ')+fs(neg(a)):m==='sign'?e+' = '+fs(neg(div(a,b))):m==='effect'?(es?'Un alumno cree que ':'A student thinks ')+e+(es?' es menor que ':' is smaller than ')+f(a):e+' = '+fs(F(a[1],a[0]))+' × ('+fs(m==='both'?F(b[1],b[0]):b)+')';return wrong+'. '+(es?'¿Qué debes corregir?':'What should you correct?')}
- let scene=w>=0?i6aScenes[w]:[ 'Una cinta mide ','A ribbon measures ','m'],u=scene[2],head=scene[es?0:1]+f(a)+' '+u+'. ';
+ let scene=w>=0?i6bScenes[w]:[ 'Una cinta mide ','A ribbon measures ','m'],u=scene[2],head=scene[es?0:1]+f(a)+' '+u+'. ';
  if(m==='share')return head+(es?'Divide esa cantidad en ':'Divide that amount into ')+f(b)+(es?' partes iguales. ¿Cuánto mide cada parte en '+u+'?':' equal parts. How much does each part measure in '+u+'?');
- return head+(es?(u==='s'?'Cada fragmento dura ':'Cada tramo mide '):(u==='s'?'Each clip lasts ':'Each section measures '))+f(b)+' '+u+'. '+(m==='full'?(es?(u==='s'?'¿Cuántos fragmentos completos caben?':'¿Cuántos tramos completos caben?'):(u==='s'?'How many complete clips fit?':'How many complete sections fit?')):(es?'¿A cuántas porciones equivale la cantidad total? Puedes usar una fracción.':'How many portions is the total equivalent to? You may use a fraction.'))});
+ return head+(es?(u==='s'?'Cada fragmento dura ':'Cada tramo mide '):(u==='s'?'Each clip lasts ':'Each section measures '))+f(b)+' '+u+'. '+(m==='full'?(es?(u==='s'?'¿Cuántos fragmentos completos caben?':'¿Cuántos tramos completos caben?'):(u==='s'?'How many complete clips fit?':'How many complete sections fit?')):(es?(u==='s'?'¿A cuántos fragmentos equivale la duración total? Puedes usar una fracción.':'¿A cuántos tramos equivale la longitud total? Puedes usar una fracción.'):(u==='s'?'How many clips is the total duration equivalent to? You may use a fraction.':'How many sections is the total length equivalent to? You may use a fraction.')))});
  let ex=['es','en'].map(l=>i6bExplanation(z,l)),q={id,world:w,type:z.type,ask,hint:B(i6bHint(z,'es'),i6bHint(z,'en')),solution:B(ex[0].formula,ex[1].formula),mathData:['i6b',m,fmt,a,b],signature:i6bKey(id,m,fmt,a,b)};
  if(w>=0)q.sim=true;return z.type==='choice'?Object.assign(q,i6bChoice(z)):Object.assign(q,{answer:z.answer})
 }
-function i6bWorked(q){let z=i6bData(q),e=i6bExplanation(z,'es'),n=i6bExplanation(z,'en');return {steps:e.steps.map((v,i)=>B(v,n.steps[i])),formula:state.lang==='en'?n.formula:e.formula,conclusion:B(e.note,n.note)}}
+function i6bWorked(q){let z=i6bData(q),e=i6bExplanation(z,'es',i6bMeasureUnit(q.world)),n=i6bExplanation(z,'en',i6bMeasureUnit(q.world));return {steps:e.steps.map((v,i)=>B(v,n.steps[i])),formula:state.lang==='en'?n.formula:e.formula,conclusion:B(e.note,n.note)}}
 function i6bHints(q){let z=i6bData(q);return [false,true].map(s=>({text:B(i6bHint(z,'es',s),i6bHint(z,'en',s))}))}
 function i6bFeedback(q,x){let z=i6bData(q),p=parseNum(x.draft)?.v;if(x.ok)return z.answer&&p&&p[1]!==1&&x.draft.trim()!==fs(z.answer)?B('¡Correcto! También puedes escribirlo como '+fs(z.answer)+'.','Correct! You can also write it as '+fs(z.answer)+'.'):B('¡Correcto!','Correct!');
  if(p&&z.answer&&eq(p,neg(z.answer)))return B('Revisa el signo del resultado.','Check the sign of the result.');
@@ -2878,7 +2895,13 @@ function i6bPicture(q,reveal){
  }
  if(!reveal)return '';
  if(z.id==='divcontext'&&z.m==='share'){let n=val(z.b);if(n>12)return '';let u=q.world>=0?i6aScenes[q.world][2]:'m';return '<div class="mini"><svg viewBox="0 0 320 56" role="img" aria-label="'+esc(T('Partes iguales: ','Equal parts: ')+n)+'" style="width:100%;max-width:520px;display:block;margin:auto">'+Array.from({length:n},(_,i)=>'<rect x="'+(20+i*280/n)+'" y="10" width="'+(280/n)+'" height="30" fill="'+(i%2?'#8ad8c4':'#b6a0e4')+'" stroke="#6741b5"/>').join('')+'</svg><p class="small">'+T('Cada parte: ','Each part: ')+math(fs(z.answer))+' '+u+'</p></div>'}
- if(z.id==='divcontext'&&z.m!=='share'){let n=val(div(z.a,z.b)),whole=Math.floor(n);if(n>12)return '';let scale=280/n;return '<div class="mini"><svg viewBox="0 0 320 70" role="img" aria-label="'+esc(T('Porciones: ','Portions: ')+fs(div(z.a,z.b)))+'" style="width:100%;max-width:520px;display:block;margin:auto">'+Array.from({length:Math.ceil(n)},(_,i)=>'<rect x="'+(20+i*scale)+'" y="16" width="'+(Math.min(1,n-i)*scale)+'" height="28" fill="'+(i%2?'#8ad8c4':'#b6a0e4')+'" stroke="#6741b5"/>').join('')+'</svg><p class="small">'+T('Cada porción completa mide ','Each full portion measures ')+math(fs(z.b))+' '+(q.world>=0?i6aScenes[q.world][2]:'m')+'.</p></div>'}
+ if(z.id==='divcontext'&&z.m!=='share'){
+ let quotient=div(z.a,z.b),n=val(quotient),whole=Math.floor(n),part=sub(quotient,F(whole)),rem=sub(z.a,mul(z.b,F(whole))),u=i6bMeasureUnit(q.world);if(n>12)return '';
+ let scale=280/n,numbered=whole<=8,desc=T('Total: ','Total: ')+fs(z.a)+' '+u+'; '+T('porciones completas: ','complete portions: ')+whole+'; '+T('sobrante: ','remainder: ')+fs(rem)+' '+u+'; '+fs(part)+T(' de una porción',' of one portion');
+ let rects=Array.from({length:whole},(_,k)=>'<rect x="'+(20+k*scale)+'" y="12" width="'+scale+'" height="28" fill="'+(k%2?'#8ad8c4':'#b6a0e4')+'" stroke="#6741b5"/>'+(numbered?'<text x="'+(20+(k+.5)*scale)+'" y="30" text-anchor="middle" font-size="12" fill="#30234c">'+(k+1)+'</text>':'')).join('');
+ if(part[0])rects+='<rect data-part="remainder" x="'+(20+whole*scale)+'" y="12" width="'+(val(part)*scale)+'" height="28" fill="#f8dbaa" stroke="#6741b5" stroke-dasharray="3 2"/>';
+ return '<div class="mini"><p class="small">'+T('Total: ','Total: ')+math(fs(z.a))+' '+u+'</p><svg viewBox="0 0 320 52" role="img" aria-label="'+esc(desc)+'" style="width:100%;max-width:520px;display:block;margin:auto">'+rects+'</svg><p class="small">'+T('Porciones completas: ','Complete portions: ')+whole+' · '+T('Cada una: ','Each: ')+math(fs(z.b))+' '+u+'</p>'+(part[0]?'<p class="small">'+T('Sobrante: ','Remainder: ')+math(fs(rem))+' '+u+' ('+math(fs(part))+T(' de una porción',' of one portion')+')</p>':'<p class="small">'+T('No sobra nada.','Nothing left over.')+'</p>')+'</div>'
+ }
  if(z.id==='divide'&&z.fmt==='f'&&z.a[0]>0&&z.b[0]>0&&i6aSpec('multiply','f',z.a,F(z.b[1],z.b[0]),F(1),2)){let p=i6aQuestion(-1,'multiply','f',z.a,F(z.b[1],z.b[0]));return i6aPicture(p,true)}
  return ''
 }
