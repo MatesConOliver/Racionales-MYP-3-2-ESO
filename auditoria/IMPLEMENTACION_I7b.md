@@ -17,3 +17,8 @@ Propuestas a–g aprobadas sin cambios. Atiende B7-03 y la ausencia de explicaci
 - Regresión inmediata en el mismo entorno: I6a 11/11, I6b 12/12, I6c 13/13, I7a 10/10; total junto con I7b 58/58.
 - Preparado el recorrido Playwright en iPad (820×1180), PC y móvil, con 16 capturas iPad. Comprueba microlección, feedback, pistas, todas las propiedades, aplicación inversa, condición de signo, exponente cero, contraste y juicio de igualdad, elección de propiedad, contexto, guardado/exportación/importación e itinerario de dos rondas.
 - Node real en Codespaces: 287/287 pruebas superadas, sin fallos ni omisiones. Primera ejecución de Playwright: los tres dispositivos se detienen en la comprobación inicial por discrepancia en el orden esperado de las seis destrezas; las seis etiquetas reales son correctas. Se corrige únicamente el orden de la expectativa de Playwright, sin modificar HTML. Pendiente repetir Playwright y revisar las capturas. No se ha fusionado.
+
+## I7b-R1 — Validación real y ajustes visuales
+- Segunda ejecución de navegador sobre 7242b63: PASS iPad, PC y móvil, 16/16 capturas iPad revisadas. Regresión Node anterior 287/287 sobre el mismo HTML.
+- Reunir factores conserva los dos colores; cancelar factores marca cada factor con una línea diagonal sin tachar los operadores. Se explicita que el denominador queda en 1, y en cancelación completa se enlaza la potencia de exponente cero con el valor 1.
+- 13/13 pruebas específicas I7b superadas en entorno JS y DOM simulados tras R1. Se actualizan las aserciones visuales de Playwright. Pendiente nueva ejecución de Node y navegador real (288 pruebas esperadas), y revisión de capturas 03–05. No se modifican generadores, firmas, dominio ni PKM en R1.
