@@ -116,9 +116,9 @@ test('Potencias, exponentes y base positiva en ambos idiomas',()=>{
 test('Dominio, recuperación, asistencia, global y repaso a las 24 horas',()=>{
  const app=boot();assert.deepEqual(app.run(`(()=>{state.onboard=true;state.plain=true;
  function finish(id,mode,extra={}){let x=item(make(id,-1,avoidFor(id)));Object.assign(x,{ok:true,attempts:1,finished:true},extra);evidence(x,mode);return x}
- finish('signadd','auto');finish('signsub','auto');finish('signadd','auto');let first=record('signadd').first;
+ for(let round=0;round<2;round++){for(let x of i5dRound('auto')){Object.assign(x,{ok:true,attempts:1,finished:true});evidence(x,'auto')}if(round===0&&i5dGoal().complete)throw Error('Premature signs mastery')};if(!i5dGoal().complete)throw Error('Signs mastery not reached');let first=record('signadd').first,subCount=record('signsub').auto.length;
  finish('signadd','auto',{ok:false});let kept=mastered(11);finish('signadd','practice');let recovered=state.reviewed.includes('signadd')&&!state.errors.signadd;
- finish('signsub','auto',{assisted:true});let assisted=record('signsub').auto.length===1;
+ finish('signsub','auto',{assisted:true});let assisted=record('signsub').auto.length===subCount;
  let before=dueSkills(first+86400000-1);for(let id of objectives[11][2])record(id).first=first;
  let at=dueSkills(first+86400000);for(let id of at)record(id).first-=86400001;
  startSpaced();let s=state.work.spaced,saved=JSON.stringify(s);go('home');startSpaced();let same=JSON.stringify(s)===saved;

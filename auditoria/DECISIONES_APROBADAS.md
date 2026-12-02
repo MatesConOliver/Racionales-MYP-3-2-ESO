@@ -112,3 +112,7 @@ El profesor aprueba las siete propuestas sin cambios. Mantener la prioridad de i
 - g: seis destrezas en dos rondas iniciales de tres preguntas de desafío, priorizar las pendientes, conservar objetivos históricos y reconocer únicamente las destrezas verificables. No acreditar por cambiar formato o temática.
 
 El profesor aprueba las siete propuestas sin matices ni revisiones. Se mantiene la prioridad de iPad y ordenador, móvil no bloqueante. Implementación directa en ChatGPT y GitHub sin Codex; validación independiente en Codespaces. No se autoriza I5d todavía.
+
+## I5d — Signos y significado de las operaciones
+
+Aprobación docente: a, b, c, d, e, f, g, sin revisiones. Se conservan las dos familias `signadd` y `signsub`, y los 67 tipos de la app. Se aprueban cambios orientados, laboratorio de predicción, modalidades variadas, ampliación y traslado de Deshacer un cambio, contextos y feedback graduado, seis destrezas en dos rondas. Se conserva el identificador histórico 13 de la investigación, también para recompensas; sus sesiones antiguas pueden retomarse. I5e/I5f fuera de alcance. No fusionar hasta revisión de pruebas y capturas.
