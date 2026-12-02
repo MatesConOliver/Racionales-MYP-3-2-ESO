@@ -116,3 +116,16 @@ El profesor aprueba las siete propuestas sin matices ni revisiones. Se mantiene 
 ## I5d — Signos y significado de las operaciones
 
 Aprobación docente: a, b, c, d, e, f, g, sin revisiones. Se conservan las dos familias `signadd` y `signsub`, y los 67 tipos de la app. Se aprueban cambios orientados, laboratorio de predicción, modalidades variadas, ampliación y traslado de Deshacer un cambio, contextos y feedback graduado, seis destrezas en dos rondas. Se conserva el identificador histórico 13 de la investigación, también para recompensas; sus sesiones antiguas pueden retomarse. I5e/I5f fuera de alcance. No fusionar hasta revisión de pruebas y capturas.
+
+
+## I5e — aprobación expresa (2 de diciembre de 2026)
+
+- a: conservar `add`, `sub`, `decadd`; cálculo, denominador común y equivalencias intermedias.
+- b: comprender cualquier denominador común positivo y la ventaja del mínimo.
+- c: barras para positivas propias/impropias y recta para negativos.
+- d: cálculo decimal por valor posicional, alineación, ceros, llevadas y reagrupaciones.
+- e: ayudas graduadas; repaso independiente sin penalización y ayuda con los operandos actuales identificada como específica.
+- f: contextos de los doce mundos y modo directo, con datos matemáticos comunes.
+- g: seis destrezas en dos rondas iniciales de tres, conservar logros anteriores y reconocer evidencia histórica verificable.
+
+El profesor aprueba las siete propuestas sin cambios. Mantener el generador PKM y la prioridad de iPad/PC. I5f fuera de alcance. No fusionar hasta revisión de pruebas y capturas.

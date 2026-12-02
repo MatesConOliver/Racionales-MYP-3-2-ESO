@@ -33,7 +33,7 @@ const cases=[
   ],
   [
     "Compatibilidad sin mathData y resto de familias",
-    "(()=>{let q=explicitEquiv(2,3,2,true);delete q.mathData;q.signature='old-test';let z=equivData(q);return !!z&&z.top&&z.n===2&&!pedagogyFor(make('add',-1))&&workedHTML(make('add',-1)).includes('<p>')})()"
+    "(()=>{let q=explicitEquiv(2,3,2,true);delete q.mathData;q.signature='old-test';let z=equivData(q);let legacy={...family.add.gen(-1),id:'add'};legacy.signature=coreSig(legacy);let historical=validQuestion(legacy)&&!pedagogyFor(legacy)&&workedHTML(legacy).includes('<p>')&&assess(legacy,{draft:fs(legacy.answer)}).ok;delete legacy.mathData;legacy.signature='old-add-test';let modern=make('add',-1),other=make('multiply',-1);return !!z&&z.top&&z.n===2&&historical&&validQuestion(legacy)&&!pedagogyFor(legacy)&&assess(legacy,{draft:fs(legacy.answer)}).ok&&!!pedagogyFor(modern)&&workedHTML(modern).includes('i2b-worked')&&!pedagogyFor(other)&&workedHTML(other).includes('<p>')})()"
   ],
   [
     "Revisión visual: feedback antes del dibujo y solución sin penalización visual",
