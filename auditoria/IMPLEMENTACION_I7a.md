@@ -17,3 +17,9 @@ Propuestas a–g aprobadas sin cambios. Atiende B7-02, manteniendo las correccio
 - Durante la implementación se detectaron y corrigieron un distractor ambiguo (2^2 como 2 × 2) y un desbordamiento de la precisión decimal permitida.
 - Script de navegador I7a preparado para 3 tamaños, 14 capturas iPad, cálculo, error, pistas, ejemplos, idioma, contexto, guardado/importación y dominio. Pendiente ejecutar Node y navegador real en Codespaces; no hay resultados de navegador aún.
 - Ejecutar desde raíz: node --test auditoria/scripts/i*_logica.js y .venv/bin/python auditoria/scripts/i7a_navegador.py. Revisar capturas antes de fusionar. No se ha modificado main.
+
+## I7a-R1 — Validación real y corrección de diagnóstico
+- Primera ejecución en Codespaces: 274/274 pruebas Node; los tres navegadores se detuvieron en la misma aserción del feedback de (2/3)^2 = 4/3. Las capturas iniciales confirman menú, microlección, interpretación y diseño adaptable.
+- 4/3 puede corresponder tanto a multiplicar la base por el exponente como a elevar solo el numerador. Feedback ES/EN neutral que contempla ambas causas; diagnósticos individuales formulados como posibilidades.
+- Navegador: comprobar colisión y separar los dos errores con (3/5)^2, respuestas 6/5 y 9/5. Conservar los 14 nombres de capturas.
+- 10/10 pruebas específicas en entorno JS simulado después de corregir. Pendiente nueva ejecución real completa (esperadas 275 pruebas lógicas y 3 recorridos).
