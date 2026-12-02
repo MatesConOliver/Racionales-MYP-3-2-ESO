@@ -142,11 +142,24 @@ test('Preferencias de cada modo, lección, ejemplo retirado y exploración enlaz
   let old=l.example.signature,oldItem=l.item.q.signature;state.prefs=[7];render();
   if(l.item.q.world!==7||l.example.world!==7||![old,oldItem].every(k=>lessonSignatures('uparea').includes(k)))throw Error('lesson');
   l.item.draft='4';l.item.hints=1;state.plain=true;render();if(l.item.q.world!==7||l.item.hints!==1||l.example.world!==-1)throw Error('started lesson');
-  state.plain=false;state.prefs=[5];startExplore(5);let e=state.work['explore:5'];e.items[0].draft='2';
+  // I4c replaces NEW objective-5 explorations with the independent uplab.
+  // Keep the original regression for saved, three-question historical explorations.
+  state.plain=false;state.prefs=[5];
+  state.work['explore:5']={mode:'explore',objective:5,items:exploreItems(5),index:0,created:Date.now()};
+  startExplore(5);let e=state.work['explore:5'];e.items[0].draft='2';
+  if(state.screen!=='exercise'||state.active!=='explore:5')throw Error('historical exploration not resumed');
   let sigs=e.items.map(x=>x.q.signature);state.prefs=[7];render();
   if(e.items[0].q.world!==5||e.items[1].q.world!==-1||e.items[2].q.world!==-1||e.items.some((x,i)=>x.q.signature!==sigs[i]))throw Error('linked');
-  delete state.work['explore:5'];startExplore(5);state.prefs=[5];render();
+  state.work['explore:5']={mode:'explore',objective:5,items:exploreItems(5),index:0,created:Date.now()};
+  startExplore(5);state.prefs=[5];render();
   if(state.work['explore:5'].items.some(x=>x.q.world!==5))throw Error('unstarted exploration');
+  delete state.work['explore:5'];startExplore(5);
+  if(state.screen!=='uplab'||state.active!==null||state.work['explore:5']||!validState(state))throw Error('new exploration');
+  i4cLabAction('i4c-lpred',2);i4cLabAction('i4c-lcheck');state.upLab.draft='1';
+  let lab=JSON.stringify(state.upLab),reserved=JSON.stringify(state.upLabSeen);
+  state.prefs=[7];render();state.plain=true;render();state.lang='en';render();
+  if(state.screen!=='uplab'||JSON.stringify(state.upLab)!==lab||JSON.stringify(state.upLabSeen)!==reserved||!validState(state))throw Error('I4c linked case');
+  state.plain=false;state.lang='es';
   state.prefs=[];return [preferredWorlds().length,allowedWorld(-1),validState(JSON.parse(JSON.stringify(state)))]
  })()`),[12,true,true]);
 });
