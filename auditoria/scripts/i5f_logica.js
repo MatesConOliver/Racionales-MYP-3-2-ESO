@@ -53,4 +53,14 @@ const cases=[
     "(()=>{state=fresh();state.onboard=true;state.plain=true;for(let id of i5fIds){let q={...family[id].gen(-1),id};q.signature=coreSig(q);if(!validQuestion(q)||pedagogyFor(q))return false;let r=record(id);r.auto.push(q.signature);r.first=r.last=Date.now()}if(!mastered(13)||!mastered(14)||!validState(state))return false;let q=i5fQuestion(-1,'missing','initial','f',F(-2),F(5));if(validQuestion({...q,answer:F(99)}))return false;let c=i5fQuestion(-1,'estimate','compare','f',F(1,2),F(1,2),F(1),1);if(validQuestion({...c,correct:c.choices.find(v=>JSON.stringify(v)!==JSON.stringify(c.correct))}))return false;start(14,'practice','missing');let x=current();x.draft='1/';let sig=x.q.signature;state=migrateSave(JSON.parse(JSON.stringify(state)));return current().draft==='1/'&&current().q.signature===sig&&validState(state)})()"
   ]
 ];
+cases.push(...[
+  [
+    "Estimación con referencias sencillas y reflexión opcional plegada",
+    "(()=>{state=fresh();let q=i5fQuestion(-1,'estimate','compare','f',F(7,8),F(5,6),F(1),1),x=item(q);x.finished=true;x.ok=true;x.draft=String(q.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(q.correct)));return workedHTML(q).includes('Los dos sumandos son mayores')&&reasonHTML(x).includes('Explica tu estrategia')&&!reasonHTML(x).includes(' open')&&i5fWorked(i5fQuestion(-1,'balance','final','f',F(-3),F(1))).conclusion[0].includes('ha aumentado')})()"
+  ],
+  [
+    "Oráculo entero independiente: productos cruzados de seis estructuras",
+    "(()=>{state=fresh();for(let n=0;n<200;n++)for(let id of i5fIds){let q=make(id,-1),z=i5fData(q),d=z.a[1]*z.b[1]*z.c[1],a=z.a[0]*(d/z.a[1]),b=z.b[0]*(d/z.b[1]),c=z.c[0]*(d/z.c[1]);let expected=id==='brackets'?[a-b-c,a-b+c,a+b+c,a+b-c,a-b-c+d,a+b-c-d][z.k]:id==='strategy'?a+b+c:id==='erroradd'?z.k===3?a-b:a+b:id==='balance'?a+b:id==='missing'?z.m==='initial'?a:b:z.k===1?a+b:a-b;if(z.answer[0]*d!==expected*z.answer[1])return false;if(id==='estimate'&&Math.sign(expected-c)!==z.compare)return false}return true})()"
+  ]
+]);
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
