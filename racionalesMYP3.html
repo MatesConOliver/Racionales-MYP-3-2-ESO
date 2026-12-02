@@ -1903,7 +1903,7 @@ function i5cQuestion(w,id,m,fmt,...v){
 }
 function i5cBank(id){
  i5cBank.cache??=new Map();i5cBank.meta??=new Map();if(i5cBank.cache.has(id))return i5cBank.cache.get(id);
- let rows=[],seen=new Set(),put=(m,fmt,...v)=>{let z=i5cSpec(id,m,fmt,...v);if(!z)return;let k=JSON.stringify([m,fmt,...v]);if(!seen.has(k)){seen.add(k);let r=[m,fmt,...v];rows.push(r);i5cBank.meta.set(r,{...z,key:JSON.stringify(['math2',id,'num',['i5c',z.keymode,...z.values]]),group:id==='dist'?(eq(z.a,z.b)?'equal':!z.a[0]||!z.b[0]?'zero':z.a[0]*z.b[0]<0?'cross':z.a[0]<0?'negative':'positive'):(z.a[0]<0?'negative':z.a[0]>0?'positive':'zero')})}};
+ let rows=[],seen=new Set(),put=(m,fmt,...v)=>{if(v.some((a,i)=>fmt[i]==='d'&&a[1]===1))return;let z=i5cSpec(id,m,fmt,...v);if(!z)return;let k=JSON.stringify([m,fmt,...v]);if(!seen.has(k)){seen.add(k);let r=[m,fmt,...v];rows.push(r);i5cBank.meta.set(r,{...z,key:JSON.stringify(['math2',id,'num',['i5c',z.keymode,...z.values]]),group:id==='dist'?(eq(z.a,z.b)?'equal':!z.a[0]||!z.b[0]?'zero':z.a[0]*z.b[0]<0?'cross':z.a[0]<0?'negative':'positive'):(z.a[0]<0?'negative':z.a[0]>0?'positive':'zero')})}};
  let values=new Map();for(let d of [1,2,3,4,5,7,8,10,12])for(let n=-Math.min(18,6*d);n<=Math.min(18,6*d);n++){let a=F(n,d);values.set(fs(a),a)}
  for(let n of [-12,-10,-9,9,10,12])values.set(String(n),F(n));
  if(id==='opp'||id==='abs'){
@@ -1960,11 +1960,11 @@ function i5cPicture(q,reveal=true){
  let mark=(name,value)=>{points.push({v:value,name});legend.push(name+' = '+lab(value))};
  if(id==='opp'){
   if(m==='sym'){points=[{v:neg(p),name:a[0]<0?'A / P':'A'},{v:zero,name:'B'},{v:p,name:a[0]>0?'C / P':'C'}];if(reveal){highlight=[neg(p),p];desc=T('Marca correcta: ','Correct mark: ')+(a[0]>0?'A':'C')}}
-  else{mark('P',a);if(reveal)mark('O',neg(a));highlight=reveal?[neg(p),p]:[a,zero].sort(i5bCmp);desc=reveal?T('P y O tienen la misma distancia al cero.','P and O are the same distance from zero.'):T('Busca la posición a la misma distancia, en el lado contrario si P no es cero.','Find the position at the same distance, on the opposite side if P is nonzero.')}
+  else{mark('P',a);if(reveal)mark('Q',neg(a));highlight=reveal?[neg(p),p]:[a,zero].sort(i5bCmp);desc=reveal?T('Q es el opuesto de P: ambos están a la misma distancia del cero.','Q is the opposite of P: both are the same distance from zero.'):T('Busca la posición a la misma distancia, en el lado contrario si P no es cero.','Find the position at the same distance, on the opposite side if P is nonzero.')}
  }else if(id==='abs'){
   if(m==='magnitude'){mark('A',a);mark('B',b);desc=T('Compara las dos distancias al cero, no solo el orden.','Compare the two distances from zero, not just the order.')}
   else if(m==='pair'){if(reveal){mark('A',neg(p));mark('B',p);highlight=[neg(p),p];desc=T('Distancia al cero: ','Distance from zero: ')+lab(p)}else desc=T('Busca dos puntos simétricos a la distancia dada.','Find two symmetric points at the given distance.')}
-  else if(m==='contrast'){mark('P',a);if(reveal)mark('O',neg(a));highlight=reveal?[neg(p),p]:[a,zero].sort(i5bCmp);desc=reveal?T('Distancia al cero: ','Distance from zero: ')+lab(p):T('El opuesto es una posición; el valor absoluto es una distancia.','The opposite is a position; absolute value is a distance.')}
+  else if(m==='contrast'){mark('P',a);if(reveal)mark('Q',neg(a));highlight=reveal?[neg(p),p]:[a,zero].sort(i5bCmp);desc=reveal?T('Distancia al cero: ','Distance from zero: ')+lab(p):T('El opuesto es una posición; el valor absoluto es una distancia.','The opposite is a position; absolute value is a distance.')}
   else{mark('P',a);highlight=[a,zero].sort(i5bCmp);desc=reveal?T('Distancia al cero: ','Distance from zero: ')+lab(p):''}
  }else{mark('A',a);mark('B',b);highlight=[a,b].sort(i5bCmp);desc=reveal?T('Distancia: ','Distance: ')+lab(i5cAbs(sub(b,a)))+(i5cUnit(q.world)?' '+i5cUnit(q.world):''):T('Observa el tramo entre A y B.','Look at the interval between A and B.');if(!measure&&reveal)desc+=' · '+T('Cambio de A a B: ','Change from A to B: ')+(i5bCmp(b,a)>0?'+':'')+lab(sub(b,a))}
  points.push({v:zero,name:'0'});
@@ -1991,7 +1991,7 @@ function i5cWorked(q){
   steps.push(eq(a,b)?(es?'A y B coinciden: no hay separación.':'A and B coincide: there is no separation.'):a[0]*b[0]<0?(es?'Los puntos están a lados distintos del cero. Puedes sumar sus distancias al cero.':'The points lie on opposite sides of zero. You can add their distances from zero.'):(es?'Mide solo el tramo entre A y B, sin pasar por cero si no hace falta.':'Measure only the interval between A and B; do not go via zero if unnecessary.'));
   if(den>1&&a[1]!==b[1])steps.push((es?'Usa partes del mismo tamaño: ':'Use equal-sized parts: ')+f(a)+' = '+a[0]*(den/a[1])+'/'+den+' ; '+f(b)+' = '+b[0]*(den/b[1])+'/'+den+'.');
   steps.push(es?'Para ir de A a B, resta posición final menos inicial. La distancia es el tamaño de ese cambio.':'To go from A to B, subtract initial position from final position. Distance is the size of that change.');
-  formula=y+' − ('+x+') = '+f(delta)+(m==='shift'?'':'\n|'+f(delta)+'| = '+f(distance));conclusion=['dist','measure'].includes(m)?(es?'La distancia no depende del sentido.':'Distance does not depend on direction.'):(es?'El desplazamiento tiene sentido; la distancia nunca es negativa.':'Displacement has direction; distance is never negative.');if(m==='both')formula+='\n'+(es?'Distancia y cambio: ':'Distance and change: ')+f(distance)+' ; '+f(delta);
+  formula=(['dist','measure'].includes(m)&&a[0]*b[0]<0?f(i5cAbs(a))+' + '+f(i5cAbs(b))+' = '+f(distance)+'\n':'')+y+' − ('+x+') = '+f(delta)+(m==='shift'?'':'\n|'+f(delta)+'| = '+f(distance));conclusion=['dist','measure'].includes(m)?(es?'La distancia no depende del sentido.':'Distance does not depend on direction.'):(es?'El desplazamiento tiene sentido; la distancia nunca es negativa.':'Displacement has direction; distance is never negative.');if(m==='both')formula+='\n'+(es?'Distancia y cambio: ':'Distance and change: ')+f(distance)+' ; '+f(delta);
  }return {steps,formula,conclusion}});
  let steps=result[0].steps.map((v,i)=>B(v,result[1].steps[i])),formulas=B(result[0].formula,result[1].formula),conclusion=B(result[0].conclusion,result[1].conclusion);return {steps,formulas,formula:tr(formulas),conclusion}
 }
@@ -2008,6 +2008,7 @@ function i5cFeedback(q,x){
  if(m==='shift'&&p&&eq(p,neg(d)))return B('Revisa el sentido: de A a B, no de B a A.','Check direction: from A to B, not from B to A.');
  if(['dist','measure'].includes(m)&&p&&p[0]<0)return B('Revisa si estás calculando la distancia o el desplazamiento.','Check whether you are finding distance or displacement.');
  if(['dist','measure'].includes(m)&&p&&a[0]*b[0]>0&&eq(p,add(i5cAbs(a),i5cAbs(b))))return B('Ambos puntos están al mismo lado del cero. ¿Necesitas llegar hasta él?','Both points are on the same side of zero. Do you need to go all the way to it?');
+ if(['dist','measure'].includes(m)&&p&&a[0]*b[0]<0&&eq(p,i5cAbs(sub(i5cAbs(a),i5cAbs(b)))))return B('Los puntos están a lados distintos del cero. Recorre los dos tramos hasta el cero.','The points are on opposite sides of zero. Measure both intervals to zero.');
  if(p&&eq(p,add(a,b)))return B('Comprueba la separación entre las posiciones, no su suma.','Check the separation between positions, not their sum.');
  if(p&&(eq(p,i5cAbs(a))||eq(p,i5cAbs(b))))return B('Usa las dos posiciones, no solo una.','Use both positions, not just one.');
  return B('Localiza A y B y comprueba el tramo y el sentido pedido.','Locate A and B and check the interval and the requested direction.')
