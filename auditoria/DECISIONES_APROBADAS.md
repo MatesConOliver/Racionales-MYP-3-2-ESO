@@ -141,3 +141,8 @@ Filtro de nuevas propuestas: ¿mejora la comprensión, autonomía o recuperació
 ## I5f — aprobación docente
 
 El profesor aprueba a–g sin revisiones: (a) paréntesis y signos con estructuras variadas; (b) estrategias de cancelación y agrupación de enteros; (c) detectar y corregir errores plausibles; (d) problemas de cambios con inicio, cambio o final desconocidos; (e) estimación con referencias sencillas y más de dos opciones; (f) contextos breves y significativos, cálculo directo cuando conviene; (g) tres destrezas por cada uno de los dos objetivos. No añadir familias, objetivos, investigaciones, recompensas ni requisitos de dominio. Aplicar el criterio transversal de contención y carga cognitiva. Pendiente validación independiente antes de fusionar; I6 queda fuera del alcance.
+
+
+## I6a — aprobación docente
+
+El profesor aprueba a–f sin revisiones: (a) productos variados; (b) simplificación cruzada y procedimiento decimal; (c) predicción del efecto del producto; (d) signos, varios factores y cero; (e) contextos breves y significativos; (f) tres destrezas y navegación simple. Se conserva el objetivo interno 15 y las familias multiply, effect, signmul. El explorador de escala queda integrado en la microlección, no es un objetivo ni una investigación nueva. Sin requisitos de dominio o recompensas adicionales. I6b–I6f quedan fuera del alcance.
