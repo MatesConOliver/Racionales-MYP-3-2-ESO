@@ -50,3 +50,16 @@ Desde la raíz, tras hacer checkout de chatgpt/i5b-orden-densidad:
     .venv/bin/python auditoria/scripts/i5a_navegador.py
 
 Se generan 17 capturas previstas en auditoria/capturas/i5b. iPad y ordenador son bloqueantes; móvil se ejecuta al final y se registra separadamente. No se han generado capturas ficticias. Mantener PR en borrador hasta revisión y aprobación; no fusionar en main ni iniciar I5c.
+
+
+## Validación independiente inicial y revisión de capturas
+
+El profesor aportó el 2/12/2026 la ejecución de Codespaces y las 17 capturas previstas. Resultado de la versión inicial: Node 159/159, prueba histórica 6.286.269 comparaciones y cero discrepancias; Playwright I5a e I5b PASS en iPad, PC y móvil. El comando inicial copilotgit no se encontró, pero no impidió el cambio de rama ni las pruebas posteriores.
+
+Ajustes derivados de la inspección de capturas, sin modificar las reglas de dominio ni las firmas históricas:
+- Se excluyen del banco las comparaciones de igualdad que muestran exactamente la misma escritura (p. ej. -1 y -1). Se conservan las preguntas antiguas válidas. Banco actualizado: compare 9.111 filas/605 firmas; order 540/135; between 1.071/360; total 10.722 filas/1.100 firmas.
+- La igualdad muestra las operaciones de simplificación o división; las conversiones de ordenación asocian cada número original con su equivalente. En ejemplos de ordenación se ven los valores antes del gráfico; las rectas muestran los valores directamente cuando caben, y mantienen leyenda de letras cuando podrían solaparse.
+- Los huecos de ordenación dejan de mostrar números que podrían confundirse con respuestas, se separa el botón borrar y se conserva el contraste de la respuesta final.
+- El zoom explica cómo desbloquear Continuar y distingue las marcas añadidas de la cantidad de racionales. Se escribe el intervalo como «De ... a ...».
+- En densidad, la respuesta propia aparece antes de las otras estrategias. El mensaje de repaso de I5b evita el tecnicismo «evidencia».
+- Se añaden cuatro casos de lógica y comprobaciones de navegador. En V8 con DOM simulado: 128 regresiones I2–I5a y 19 I5b, 147/147. La nueva ejecución independiente debe alcanzar 163 casos de Node (incluidos los 16 de I1), y repetir Playwright I5b/I5a. No se afirma que estas nuevas capturas ya se hayan revisado. PR #15 permanece sin fusionar.
