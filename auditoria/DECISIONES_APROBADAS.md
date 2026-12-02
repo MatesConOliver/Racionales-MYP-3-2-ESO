@@ -86,3 +86,16 @@ El profesor aprueba las siete propuestas sin cambios. No se autoriza todavía I5
 - f: tres evidencias autónomas: lectura deduciendo la escala, colocación deduciendo la escala y transferencia a una escala significativamente diferente. Migración prospectiva y conservación de logros.
 
 El profesor aprueba las seis propuestas con los matices de ChatGPT. Se aprueba la subdivisión I5a–I5f sin aumentar los objetivos del menú. El alumnado usa iPad y los docentes ordenador: ambos son prioritarios y bloqueantes. Las incidencias exclusivamente móviles se registran, pero no bloquean. Se conserva el generador PKM. No se autoriza I5b todavía.
+
+
+## I5b — aprobación expresa (2 de diciembre de 2026)
+
+- a: comparación con igualdad real, equivalencias, decimales, signos, referencia a 0 y 1, denominador/numerador común; elección de argumento y detección de errores.
+- b: ordenar construyendo la secuencia mediante selección táctil o teclado, variar signos, incluir cero, tres a cinco números y ambos sentidos. Para ordenación estricta, valores distintos; la igualdad se trabaja en comparación.
+- c: densidad mediante subdivisión decimal, equivalencias y media. Aceptar cualquier racional estrictamente intermedio.
+- d: reconstruir «¿Siempre hay otro número?» en cinco fases: predicción, número elegido, zoom/subdivisión, otro número, síntesis y transferencia; el nuevo intervalo utiliza la respuesta real del alumno.
+- e: tres microlecciones independientes, apoyos graduados y feedback específico sin anticipar respuestas en el desafío.
+- f: contextos de los doce mundos y modo directo, sin convertir un cambio narrativo en evidencia matemática nueva.
+- g: tres destrezas de dominio (comparación, ordenación y densidad); mantener reconocimiento histórico y separar investigación y práctica del dominio autónomo. Productos cruzados exactos y conservar b4_o2_validador.js.
+
+El profesor aprueba las siete propuestas sin cambios. Mantener la prioridad de iPad y ordenador; móvil no bloqueante. Se trabaja directamente desde ChatGPT y GitHub, sin usar Codex, con validación independiente en Codespaces. No se autoriza I5c todavía.
