@@ -184,6 +184,8 @@ def run(page, device):
     tap(page, "lang")
     page.reload()
     expect(page.locator("#i4b-step")).to_have_text("Apply: fixed amount")
+    assert page.evaluate("state.screen==='unitlab' && state.lang==='en' && validState(state)")
+    expect(page.locator("#app")).to_have_attribute("aria-label","Explore: change the whole")
     expect(page.locator("#i4b-answer")).to_have_value("5/")
     assert page.evaluate("JSON.stringify(i4bLabData())") == snapshot
     tap(page, "lang")
