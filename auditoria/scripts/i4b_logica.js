@@ -62,3 +62,18 @@ const cases=[
   ]
 ];
 for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
+
+test('Restauración real al arrancar: investigación I4b, idioma, fase y borrador',()=>{
+ const store=new Map(), first=boot(html,store);
+ first(`(()=>{state=fresh();state.onboard=true;go('unitlab');i4bLabAction('i4b-pred1',0);i4bLabAction('i4b-check1');i4bLabAction('i4b-unit1',2);i4bLabAction('i4b-next1');i4bLabAction('i4b-pred2',2);i4bLabAction('i4b-check2');i4bLabAction('i4b-unit2',1);i4bLabAction('i4b-next2');state.unitLab.draft1='5/';state.lang='en';render();return validState(state)})()`);
+ const before=first("JSON.stringify(state.unitLab)"), restarted=boot(html,store);
+ assert.equal(restarted("state.screen"),"unitlab");
+ assert.equal(restarted("state.lang"),"en");
+ assert.equal(restarted("JSON.stringify(state.unitLab)"),before);
+ assert.equal(restarted("app.innerHTML.includes('Apply: fixed amount') && screenName()==='Explore: change the whole' && validState(state)"),true);
+});
+test('Textos de representación: una parte en singular y unidad explícita',()=>{
+ const r=boot(html);
+ assert.equal(r("i4bWorked(i4bQuestion(-1,'part','area',1,4,0)).steps[1][0]"),"Hay una parte coloreada.");
+ assert.equal(r("i4bQuestion(-1,'part','bar',7,4).ask[0].includes('tramo de 0 a 1')"),true);
+});
