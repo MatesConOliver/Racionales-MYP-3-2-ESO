@@ -1496,11 +1496,11 @@ function i5aGoal(){
 }
 function i5aRound(mode){
  let g=i5aGoal(),seen=[],items=[],w=()=>preferredWorlds().length?pick(preferredWorlds()):-1;
- function put(id,m,groups){let q=i5aGenerate(w(),id,avoidFor(id,seen),p=>p[0]===m&&(!groups||groups.includes(i5aSpec(id,...p).group)));seen.push(q.signature);items.push(item(q));return i5aData(q)}
- if(mode==='practice'){put('line','read',['unit']);put('place','place');put('line','step');put('line','diagnose');return items}
+ function put(id,m,groups,allowOther=false){let avoid=avoidFor(id,seen),world=w(),q=i5aGenerate(world,id,avoid,p=>p[0]===m&&(!groups||groups.includes(i5aBank.meta.get(p).group)));if(allowOther&&groups&&avoid.includes(q.signature))q=i5aGenerate(world,id,avoid,p=>p[0]===m);seen.push(q.signature);items.push(item(q));return i5aData(q)}
+ if(mode==='practice'){put('line','read',['unit'],true);put('place','place');put('line','step');put('line','diagnose');return items}
  let r=g.pair?.[0]||g.reads[0],p=g.pair?.[1]||g.places[0];
- if(g.complete){r=put('line','read');p=put('place','place',[r.group])}
- else{if(!r)r=put('line','read',p?[p.group]:['unit']);if(!p)p=put('place','place',[r.group])}
+ if(g.complete){r=put('line','read');p=put('place','place',[r.group],true)}
+ else{if(!r)r=put('line','read',p?[p.group]:['unit'],true);if(!p)p=put('place','place',[r.group],true)}
  if(g.complete||g.missingSkills.includes('transfer')){
   let groups=['unit','negative','local','decimal','fraction','large'].filter(k=>k!==r.group&&k!==p.group),id=pick(['line','place']);put(id,id==='line'?'read':'place',groups)
  }
@@ -2630,7 +2630,7 @@ function pilotLessonHTML(id,l){
 function retryLesson(){
   if(state.screen!=='learn')return;let l=state.lessons[state.active],x=l?.item;
   if(!x?.finished||x.ok||!pedagogyFor(x.q))return;
-  l.retiredExamples=[...new Set([...(l.retiredExamples||[]),x.q.signature])];let q=i5aData(x.q)?i5aGenerate(x.q.world,x.q.id,avoidFor(x.q.id),p=>p[0]===i5aData(x.q).m):i4dData(x.q)?i4dGenerate(x.q.world,x.q.id,avoidFor(x.q.id),p=>p[0]===i4dData(x.q).m):x.q.id==='equiv'?equivLessonQuestion(avoidFor('equiv'),x.q):i4bData(x.q)?i4bLessonQuestion(x.q.id,avoidFor(x.q.id),i4bData(x.q).mode,null,true):make(x.q.id,undefined,avoidFor(x.q.id));
+  l.retiredExamples=[...new Set([...(l.retiredExamples||[]),x.q.signature])];let q=i5aData(x.q)?i5aGenerate(allowedWorld(x.q.world)?x.q.world:preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoidFor(x.q.id),p=>p[0]===i5aData(x.q).m):i4dData(x.q)?i4dGenerate(x.q.world,x.q.id,avoidFor(x.q.id),p=>p[0]===i4dData(x.q).m):x.q.id==='equiv'?equivLessonQuestion(avoidFor('equiv'),x.q):i4bData(x.q)?i4bLessonQuestion(x.q.id,avoidFor(x.q.id),i4bData(x.q).mode,null,true):make(x.q.id,undefined,avoidFor(x.q.id));
   l.item=item(q);l.done=false;if(countData(q))ensureCountExample(l);else ensurePilotExample(l);save();render();window.scrollTo(0,0);focusScreen();
 }
 function reinforceCurrent(){
