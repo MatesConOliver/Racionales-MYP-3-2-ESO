@@ -51,7 +51,20 @@ def run(page,device):
     click(page,"finishworld")
     page.evaluate("go('objective',17)")
     expect(page.locator(".i2-goal")).to_contain_text("0/4")
-    expect(page.locator(".i5c-skills li")).to_have_count(4)
+    expect(page.locator(".i5c-skills li")).to_have_text([
+        "○ Respetar la jerarquía de operaciones",
+        "○ Calcular una fracción de una cantidad",
+        "○ Comprender la fracción de lo que queda",
+        "○ Elegir la operación adecuada",
+    ])
+    click(page,"lang")
+    expect(page.locator(".i5c-skills li")).to_have_text([
+        "○ Follow the order of operations",
+        "○ Find a fraction of an amount",
+        "○ Understand fractions of what remains",
+        "○ Choose the appropriate operation",
+    ])
+    click(page,"lang")
     capture(page,device,"00_objetivo")
     page.evaluate("teaching('mixed')")
     expect(page.get_by_text("Ahora tú",exact=True)).to_be_visible()
@@ -78,12 +91,14 @@ def run(page,device):
     assert page.evaluate("current().ok && validState(state)")
     capture(page,device,"05_decimales")
     fixture(page,"fractionof","amount",[24,1],[3,8],world=0)
+    expect(page.locator(".exercise h2")).to_have_text("Fracción de una cantidad")
     num(page,"9 m")
     assert page.evaluate("current().attempts===0")
     num(page,"9 cm")
     assert page.evaluate("current().ok")
     capture(page,device,"06_cantidad")
     fixture(page,"fractionof","part",[3,4],[2,3],world=3)
+    expect(page.locator(".exercise h2")).to_have_text("Fracción de una fracción")
     solve(page)
     expect(page.locator(".feedback svg")).to_be_visible()
     capture(page,device,"07_fraccion_de_fraccion")
@@ -100,6 +115,17 @@ def run(page,device):
     for mode in ["+","−","×","÷"]:
         fixture(page,"model",mode,[6,1],[3,4],kind=1,world=1)
         expect(page.locator(".choices label")).to_have_count(4)
+        expect(page.locator(".question")).to_contain_text("Una grabación musical dura 6 s.")
+        if mode=="÷":
+            expect(page.locator(".question")).to_contain_text("Cada fragmento dura")
+            sig=page.evaluate("current().q.signature")
+            # Una pregunta guardada conserva su firma y se muestra con el texto actualizado.
+            page.evaluate("""current().q.ask=B('Un fragmento de una canción dura 6 s. Cada fragmento dura 3/4 s.','A song clip lasts 6 s. Each clip lasts 3/4 s.');render()""")
+            expect(page.locator(".question")).to_contain_text("Una grabación musical dura 6 s.")
+            click(page,"lang")
+            expect(page.locator(".question")).to_contain_text("A music recording lasts 6 s.")
+            click(page,"lang")
+            assert page.evaluate("current().q.signature")==sig
         solve(page)
         if mode=="÷":
             capture(page,device,"10_elegir_operacion")
