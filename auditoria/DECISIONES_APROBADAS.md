@@ -171,3 +171,19 @@ Propuestas a–g aprobadas sin revisión: patrones y casos especiales; investiga
 
 ### Revisión visual I7c
 Docente aprueba R1–R9 íntegramente: MathML, método de raíces de fracciones, unidad de referencia y escala, pistas progresivas, conexión decimal-fracción, dirección de cálculo, unidades, continuidad de investigación y conclusión con acceso al desafío. Sin cambios de dominio o alcance curricular.
+
+## F1a — Disponibilidad e identidad matemática
+
+El profesor aprobó las siete propuestas para esta rama de revisión.
+
+| Propuesta | Decisión aprobada |
+| --- | --- |
+| a | Ampliar Caminos con cuadrículas manejables y recuento por suma de llegadas. |
+| b | Reservar ejercicios inéditos por destreza y ofrecer recuperación de dificultad comparable. |
+| c | Comprobar el agotamiento de las 67 familias, distinguiendo enumeración y muestreo. |
+| d | Compartir la identidad de un cálculo equivalente entre potencias I7a y patrones I7c. |
+| e | Distinguir la demanda pedagógica de los cálculos que revela la solución. |
+| f | Conservar el progreso histórico, los borradores, los logros y los códigos Pokemáticos. |
+| g | Ejecutar aceptación específica y regresión lógica y de navegador. |
+
+La aprobación final de la implementación corresponde al profesor y a ChatGPT.
