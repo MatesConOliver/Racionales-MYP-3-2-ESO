@@ -2402,7 +2402,7 @@ function i5fData(q){
 }
 const i5fScenes=[
  ['La posición de un icono respecto al centro','The position of an icon relative to the centre','cm'],
- ['El volumen relativo al nivel de referencia de una mezcla','The volume relative to the reference level of a mix','dB'],
+ ['El nivel sonoro respecto a la referencia de una mezcla','The sound level relative to the reference of a mix','dB'],
  ['La posición de un texto respecto al centro del vídeo','The position of text relative to the centre of a video','cm'],
  ['La altura respecto al nivel de referencia en Minecraft','The height relative to the reference level in Minecraft','m'],
  ['La posición de un Pokémon respecto al centro de una pista','The position of a Pokémon relative to the centre of a track','m'],
@@ -2441,11 +2441,10 @@ function i5fExplanation(z,l){
   let delta=z.k===3?neg(z.b):z.b,d=z.a[1]*delta[1]/gcd(z.a[1],delta[1]);formula=expr+' = '+(z.k<=1?z.a[0]*d/z.a[1]+'/'+d+' + '+delta[0]*d/delta[1]+'/'+d:i5fFlat(z,[z.a,delta],l))+' = '+f(z.answer)
  }else if(z.id==='estimate'){
   let delta=z.k===1?z.b:neg(z.b),need=sub(z.c,z.a),sign=z.compare<0?' < ':z.compare>0?' > ':' = ';
-  step=es?'Desde '+f(z.a)+' hasta '+f(z.c)+' faltan '+f(need)+'. Compara ese cambio con '+f(delta)+'.':'From '+f(z.a)+' to '+f(z.c)+' the required change is '+f(need)+'. Compare it with '+f(delta)+'.';
-  formula=f(delta)+sign+f(need)+(es?' ⇒ ':' ⇒ ')+expr+sign+f(z.c);note=(es?'Comprobación exacta: ':'Exact check: ')+f(z.answer)+'.'
+  if(z.k===1&&eq(z.c,F(1))&&i5bCmp(z.a,F(1,2))===i5bCmp(z.b,F(1,2))){let side=i5bCmp(z.a,F(1,2)),word=side<0?(es?'menores que':'less than'):side>0?(es?'mayores que':'greater than'):(es?'iguales a':'equal to');step=(es?'Los dos sumandos son ':'Both addends are ')+word+' '+f(F(1,2))+(es?'. Dos mitades suman 1.':'. Two halves make 1.');formula=expr+sign+f(z.c)}else if(z.k===-1&&eq(z.c,F(0))){step=es?'Para conocer el signo de una diferencia, compara el primer número con el segundo.':'To find the sign of a difference, compare the first number with the second.';formula=f(z.a)+sign+f(z.b)+' ⇒ '+expr+sign+'0'}else{step=es?'Desde '+f(z.a)+' hasta '+f(z.c)+', el cambio necesario es '+f(need)+'. Compáralo con '+f(delta)+'.':'From '+f(z.a)+' to '+f(z.c)+', the required change is '+f(need)+'. Compare it with '+f(delta)+'.';formula=f(delta)+sign+f(need)+' ⇒ '+expr+sign+f(z.c)}note=(es?'Comprobación exacta: ':'Exact check: ')+f(z.answer)+'.'
  }else{
   step=z.m==='final'?(es?'Aplica el cambio con su signo.':'Apply the signed change.'):z.m==='initial'?(es?'Deshaz el cambio para recuperar el inicio.':'Undo the change to recover the start.'):(es?'Resta el valor inicial al final.':'Subtract the starting value from the final value.');
-  formula=z.m==='final'?i5fFlat(z,[z.a,z.b],l):z.m==='initial'?f(z.final)+' − '+t(z.b):f(z.final)+' − '+t(z.a);formula+=' = '+f(z.answer)
+  formula=z.m==='final'?i5fFlat(z,[z.a,z.b],l):z.m==='initial'?f(z.final)+' − '+t(z.b):f(z.final)+' − '+t(z.a);formula+=' = '+f(z.answer);if(z.final[0]<0&&z.b[0]>0)note=es?'El valor ha aumentado, aunque sigue siendo negativo.':'The value increased, even though it is still negative.'
  }return {step,formula,note};
 }
 function i5fQuestion(w,id,m,fmt,a,b,c=F(0),k=0){
