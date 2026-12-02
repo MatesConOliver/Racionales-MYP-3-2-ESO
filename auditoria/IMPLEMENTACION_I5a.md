@@ -39,3 +39,14 @@ Capturas regenerables: auditoria/capturas/i5a. Se solicitan 14 capturas (objetiv
 ## Limitaciones y decisiones técnicas
 
 Las seis categorías son una operacionalización de la transferencia aprobada, no seis nuevos objetivos. Las zonas táctiles y radio nativo son dos vías del mismo control. El cálculo de escala en un punto marcado se acepta en formato equivalente, sin exigir una representación específica. El banco es finito y las repeticiones son repaso, no nuevas evidencias. No se ha implementado lupa independiente: se generan tramos locales directamente con las referencias exactas y con pocas marcas. No se ha ejecutado Playwright aquí; cualquier incidencia visual pendiente debe revisarse antes del merge.
+
+
+## Revisión pedagógica de capturas
+
+Validación independiente de la primera entrega (b4ca078), aportada por el profesor: Node 141/141; Playwright PASS en iPad, PC y móvil. Se revisan las 14 capturas iPad. No son pruebas en dispositivos físicos.
+
+La revisión detecta que los ejemplos iniciales podían usar 343/80 y -35/24, aunque la pregunta posterior era de escala 0–1. Se corrige el selector de ejemplos: referencias 0 y 1, tres o cuatro intervalos y punto interior en lectura/colocación, con preferencia por graduación distinta y firma independiente de la pregunta. Se conserva el borrador y se reserva la firma de ejemplos sustituidos. Se mantiene la exigencia del banco de práctica/desafío.
+
+También se mantiene la notación decimal exacta en el cálculo cuando la recta usa decimales, se explica la conversión a fracción si el intervalo no tiene decimal exacto, se separan las operaciones de escala y posición, se representan las fracciones de la conclusión con MathML, y la solución gráfica resalta los intervalos y muestra el valor de uno. Se acorta el diagnóstico marcas/intervalos, se elimina el ejemplo numérico fijo del campo de respuesta y se suprime la repetición del mensaje de objetivo conseguido y la nota de formato innecesaria en el resumen de I5a. No se altera el banco, el esquema de dominio ni PKM.
+
+Tres pruebas de regresión adicionales: ejemplos introductorios y conservación de borrador, coherencia decimal y gráfico de solución, resumen no redundante. Comprobación V8 con DOM simulado: 128 casos correctos (116 previos I2–I4d + 12 I5a), cero fallos; PKM idéntico. Pendiente nueva ejecución independiente de Node (144 casos esperados) y Playwright sobre la rama revisada. No fusionar hasta revisión.
