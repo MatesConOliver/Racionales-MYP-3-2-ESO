@@ -62,6 +62,7 @@ def run(page, device):
         l.item=item(i4dQuestion(-1,'decimal','df',45,100));render();
     }""")
     expect(page.locator(".i2b-example .i2b-picture svg")).to_have_count(2)
+    expect(page.locator(".i2b-example")).to_contain_text("6 ÷ 2 = 3")
     expect(page.locator('[data-act="hint"]')).to_have_count(0)
     capture(page, device, "01_microleccion")
     answer(page, "0,45")
@@ -132,6 +133,7 @@ def run(page, device):
     fixture(page, "percent", "fp", 1, 200)
     answer(page, "0,5 %")
     expect(page.locator(".feedback svg")).to_have_attribute("aria-label", __import__("re").compile("0,5 partes"))
+    expect(page.locator(".feedback")).to_contain_text("Cada casilla representa el 1 %")
     capture(page, device, "08_medio_por_ciento")
 
     # Finite exact decimal and rounded value; the explanation shows actual remainders.
@@ -142,6 +144,8 @@ def run(page, device):
     assert page.evaluate("current().ok")
     expect(page.locator(".feedback .i4d-remainders")).to_be_visible()
     expect(page.locator(".feedback")).to_contain_text("4,998")
+    expect(page.locator(".feedback")).to_contain_text("0,833…")
+    expect(page.locator(".feedback")).to_contain_text("Se repite el bloque de cifras 3")
     capture(page, device, "09_periodico_aproximado")
     fixture(page, "recurring", "compare", 3, 8, 375, 3)
     choose(page, True)
@@ -174,6 +178,7 @@ def run(page, device):
         if r == 0:
             expect(button(page, "repeat")).to_have_text("Siguiente ronda")
             expect(page.locator(".panel")).to_contain_text("Unidad grande → pequeña")
+            expect(page.locator(".panel")).to_contain_text("3/6 destrezas conseguidas")
             capture(page, device, "11_primera_ronda")
             tap(page, "repeat")
     assert len(set(completed)) == 6
@@ -195,7 +200,15 @@ def run(page, device):
     expect(page.locator("#i4d-lrange")).to_have_value("75")
     tap(page, "i4d-check")
     expect(button(page, "i4d-next")).to_be_disabled()
+    svg = page.locator("#i4d-lpreview svg")
+    expect(svg).to_have_attribute("viewBox", "0 0 360 176")
+    box_before = svg.bounding_box()
+    capture(page, device, "12a_particion_100")
     tap(page, "i4d-part", 4)
+    expect(svg).to_have_attribute("viewBox", "0 0 360 176")
+    box_after = svg.bounding_box()
+    assert abs(box_after["width"] - box_before["width"]) <= 1
+    assert abs(box_after["height"] - box_before["height"]) <= 1
     assert page.evaluate("state.conversionLab.draft==='3' && state.conversionLab.verified")
     capture(page, device, "12_particion")
     tap(page, "i4d-next")
