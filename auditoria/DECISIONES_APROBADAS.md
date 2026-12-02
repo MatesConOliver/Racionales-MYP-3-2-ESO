@@ -151,3 +151,8 @@ El profesor aprueba a–f sin revisiones: (a) productos variados; (b) simplifica
 ## I6b — aprobación docente
 
 El profesor aprueba a–g sin revisiones: (a) inverso multiplicativo y contraste con opuesto; (b) cuatro casos del cero; (c) división de racionales con procedimiento y simplificación cruzada; (d) significado de medida, porciones completas y reparto; (e) detección de errores plausibles; (f) reconstrucción breve de la investigación existente sobre inversos; (g) contextos significativos y cinco destrezas en rondas de tres y dos. Mantener el criterio transversal de contención y carga cognitiva, objetivos y familias existentes, generador PKM y compatibilidad histórica. I6c y posteriores fuera de alcance.
+
+
+## I6c — aprobación docente
+
+El profesor aprueba a–g sin revisión: variedad de jerarquía (sin potencias por ahora), diagnóstico, fracción de cantidades y de fracciones, cambio de referencia, elección entre las cuatro operaciones, contextos breves y cuatro destrezas con desafío en rondas de tres y una. No crear familias, objetivos, investigaciones ni recompensas. Preservar el progreso histórico, los borradores y el generador PKM. Pendiente validación independiente de navegador antes de fusionar.
