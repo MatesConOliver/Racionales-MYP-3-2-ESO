@@ -1,0 +1,21 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const html=fs.readFileSync('racionalesMYP3.html','utf8');
+function boot(html){
+ let nodes=new Map();function node(id){if(!nodes.has(id))nodes.set(id,{textContent:id==='embedded-art'?'{}':id==='remote-default'?'true':'',innerHTML:'',classList:{toggle(){}},addEventListener(){},focus(){},setAttribute(){},querySelector(){return null},insertAdjacentHTML(_,v){this.innerHTML+=v}});return nodes.get(id)}
+ let document={getElementById:node,addEventListener(){},documentElement:{},body:node('body')},storage=new Map(),localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},window={scrollTo(){},addEventListener(){}};
+ return new Function("document","localStorage","window","console","Math",html.match(/<script>\s*("use strict";[\s\S]*?)<\/script>/)[1]+"\nreturn code=>eval(code);")(document,localStorage,window,{log(){}},Math)
+}
+
+
+
+
+
+const cases=[];
+function add(name,code){cases.push([name,code])}
+add('I7a: banco exacto y bilingüe', `(()=>{state=fresh();let modes=new Set;for(let id of i7aIds)for(let j=0;j<150;j++){let q=i7aGenerate(j%13-1,id),z=i7aData(q);if(!z||!validQuestion(q))throw Error('invalid '+JSON.stringify(q));modes.add(z.m);if(z.result){let a=z.base[0]/z.base[1],r=a**z.n*(z.out?-1:1);if(Math.abs(val(z.result)-r)>1e-8)throw Error('oracle '+JSON.stringify(z))}for(let lang of ['es','en']){state.lang=lang;if(/undefined|NaN|Infinity/.test(workedHTML(q).replace('Not defined','')))throw Error(workedHTML(q))}}return modes.size===6})()`);
+add('I7a: signos, cero, uno y bases especiales', `(()=>{state=fresh();let a=F(2),p=i7aQuestion(-1,'powerneg','sign',a,4,0),n=i7aQuestion(-1,'powerneg','sign',a,4,1),c=i7aQuestion(-1,'powerneg','compare',a,3),zero=i7aQuestion(-1,'zero','special',F(0),0),u=i7aQuestion(-1,'zero','exponent',F(5),0,1);return eq(p.answer,F(16))&&eq(n.answer,F(-16))&&c.correct[0].includes('mismo')&&i7aData(zero).undefinedPower&&eq(u.answer,F(-1))&&i7aSpec('zero','exponent',F(0),0,0,'f')===null})()`);
+add('I7a: formato, ejemplos independientes, historial', `(()=>{state=fresh();let q=i7aQuestion(-1,'power','calc',F(2,3),2),p=i7aQuestion(-1,'power','product',F(2,3),2),d=i7aQuestion(-1,'power','calc',F(1,2),3,0,'d');if(!assess(q,{draft:'8/18'}).ok||!assess(d,{draft:'0,125'}).ok||!i7aSame(q.signature,p.signature))return false;record('power').practiced.push(q.signature);if(!seenInHistory(p))return false;let old={...family.power.gen(-1),id:'power'};old.signature=coreSig(old);if(!validQuestion(old))return false;for(let id of i7aIds){teaching(id);let l=state.lessons[id];if(i7aSame(l.item.q.signature,l.example.signature)||!validState(state))return false}return true})()`);
+add('I7a: cinco destrezas en dos rondas', `(()=>{state=fresh();state.onboard=true;state.plain=true;for(let r=0;r<2;r++){start(18,'auto');let s=state.work[state.active];if(s.items.length!==(r?2:3))return false;for(let j=0;j<s.items.length;j++){s.index=j;let x=current(),q=x.q;x.draft=q.type==='choice'?String(q.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(q.correct))):fs(q.answer);check();if(!x.ok||!validState(state))return false}s.index=s.items.length;render();if(i7aGoal().total!==(r?5:3))return false}return mastered(18)&&app.innerHTML.includes('Continuar al siguiente objetivo')})()`);
+add('I7a: migración y rechazo de manipulación', `(()=>{state=fresh();let q=i7aQuestion(-1,'power','calc',F(3),4);if(validQuestion({...q,answer:F(99)}))return false;let s=fresh();delete s.powerMasteryV;delete s.powerLegacyMastered;for(let id of i7aIds){let q={...family[id].gen(-1),id};q.signature=coreSig(q);s.records[id]={auto:[q.signature],practiced:[],first:1,last:1,consolidated:false}}state=migrateSave(s);return state.powerLegacyMastered&&mastered(18)&&validState(state)})()`);
+add('I7a: etiquetas en menú y sin solución antes de comprobar', `(()=>{state=fresh();state.onboard=true;go('objective',18);let h=app.innerHTML;if(!i7aSkills.every(v=>h.includes(v[2]))||!h.includes('0/5'))return false;start(18,'auto');return !app.innerHTML.includes('i2b-worked')&&!app.innerHTML.includes('i2b-hints')})()`);
+for(const [name,code] of cases)test(name,()=>assert.equal(boot(html)(code),true));
