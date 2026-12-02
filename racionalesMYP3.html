@@ -793,7 +793,7 @@ function i4cFeedback(q,x){
 function i4cWorked(q){
  let z=i4cData(q),{g,a,b,k,whole,c,d,target}=z,unit=z.area?B('casillas de área','cells of area'):B('segmentos','segments');
  let steps=[B(`${g} ${g===1?(z.area?'casilla de área':'segmento'):unit[0]} ${g===1?'representa':'representan'} ${a}/${b}. Divide ${g} entre ${a}: cada 1/${b} ocupa ${k}.`,`${g} ${g===1?(z.area?'cell of area':'segment'):unit[1]} ${g===1?'represents':'represent'} ${a}/${b}. Divide ${g} by ${a}: each 1/${b} has size ${k}.`),B(`La unidad contiene ${b} partes de tamaño ${k}.`,`The whole contains ${b} parts of size ${k}.`)];
- if(z.transform)steps.push(B(`Ahora divide la unidad en ${d} partes iguales y toma ${c}. Si es necesario, subdivide los segmentos.`,`Now split the whole into ${d} equal parts and take ${c}. Subdivide the segments if needed.`));
+ if(z.transform)steps.push(B(`Ahora divide la unidad en ${d} partes iguales y toma ${c}. ${z.area?'Agrupa casillas de igual área.':'Si es necesario, subdivide los segmentos.'}`,`Now split the whole into ${d} equal parts and take ${c}. ${z.area?'Group cells of equal area.':'Subdivide the segments if needed.'}`));
  return {steps,formula:z.transform?`${whole} ÷ ${d} × ${c} = ${fs(target)}`:`${g} ÷ ${a} × ${b} = ${whole}`,conclusion:B('Primero recuperas una parte unitaria. Después construyes la cantidad pedida.','First recover a unit fraction. Then build the requested amount.')};
 }
 function i4cHints(q){let z=i4cData(q);return [{text:q.hint},{text:B(`${z.g} ÷ ${z.a} = ${z.k}. Cada 1/${z.b} ocupa ${z.k}. ${z.transform?'Recupera la unidad y piensa cómo dividirla para obtener la nueva fracción.':'Reúne las partes que forman una unidad.'}`,`${z.g} ÷ ${z.a} = ${z.k}. Each 1/${z.b} has size ${z.k}. ${z.transform?'Recover the whole and think how to split it to obtain the new fraction.':'Combine the parts that make one whole.'}`)}]}
@@ -877,7 +877,7 @@ function i4cAction(act,i){
  if(act==='i4c-cell'&&z.area&&integer(i,0,47)){let cells=i4cSelection(x,z);x.cells=cells.includes(i)?cells.filter(j=>j!==i):[...cells,i];x.draft=String(x.cells.length);}
  else if(act==='i4c-copy'&&z.cells&&['include','inside'].includes(z.condition)){x.cells=z.cells.slice();x.draft=String(x.cells.length)}
  else if(act==='i4c-clear'&&z.area){x.cells=[];x.draft='0'}
- else if(act==='i4c-sub'&&z.id==='uptarget'&&integer(i,1,6)){let old=x.subdivision??1;if(old===i)return;let n=Number(x.draft)*i/old;x.subdivision=i;x.draft=x.draft!==''&&Number.isInteger(n)?String(n):'';}
+ else if(act==='i4c-sub'&&z.id==='uptarget'&&!z.area&&integer(i,1,6)){let old=x.subdivision??1;if(old===i)return;let n=Number(x.draft)*i/old;x.subdivision=i;x.draft=x.draft!==''&&Number.isInteger(n)?String(n):'';}
  else if(act==='i4c-end'&&!z.area&&integer(i,1,z.max*(x.subdivision??1)))x.draft=String(i);
  else if(act==='i4c-step'&&!z.area&&[-1,1].includes(i))x.draft=String(Math.max(0,Math.min(z.max*(x.subdivision??1),(Number(x.draft)||0)+i)));
  else return;
@@ -925,7 +925,7 @@ function i4cValidLab(z){
 }
 function i4cReserveLab(){
  let z=state.upLab??=i4cNewLab(),c=i4cLabCase(z.sample),keys=[c.q.signature,c.transferQ.signature];
- if(!c.z.area){let p=i4cSpec('uptarget',c.z.a,c.z.b,c.z.g,'strip','length',...c.target);if(p)keys.push(i4cSig('uptarget',[p.a,p.b,p.g,p.shape,p.condition,p.c,p.d]));}
+ let p=i4cSpec('uptarget',c.z.a,c.z.b,c.z.g,c.z.shape,c.z.area?'area':'length',...c.target);if(p)keys.push(i4cSig('uptarget',[p.a,p.b,p.g,p.shape,p.condition,p.c,p.d]));
  state.upLabSeen=[...new Set([...(state.upLabSeen||[]),...keys])];return z;
 }
 function i4cLabAction(act,i){
@@ -1398,7 +1398,7 @@ function refreshWorkThemes(s){if(!s||s.index>=s.items.length)return;let pending=
 }
 function preservedThemeNote(q,x){return !allowedWorld(q.world)&&startedItem(x)?`<p class="small" role="note">${T('Conservamos esta pregunta porque ya la habías empezado. Las siguientes se adaptan a tus gustos.','We kept this question because you had already started it. The next ones follow your interests.')}</p>`:''}
 function seenInHistory(q,own){
-  if(state.upLabSeen?.includes(q.signature))return true;
+  if(state.upLabSeen?.some(k=>k===q.signature||!!i4cData(q)&&i4cHistoryKey(q.id,k)===q.signature))return true;
   const r=record(q.id),l=state.lessons[q.id],key=q.signature,alias=pairAlias(key),same=k=>k===key||(!!alias&&k===alias)||!!i4cData(q)&&i4cHistoryKey(q.id,k)===key;
   if(r.practiced.some(same)||r.auto.some(same)||r.legacySeen?.some(same))return true;
   if(i4cData(q)?.area&&['uptarget','uptransfer'].includes(q.id)){let other=q.id==='uptarget'?'uptransfer':'uptarget',o=record(other);if([...o.auto,...o.practiced,...(o.legacySeen||[]),...lessonSignatures(other)].some(same))return true;}
