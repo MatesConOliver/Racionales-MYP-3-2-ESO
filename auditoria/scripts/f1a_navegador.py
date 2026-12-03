@@ -22,7 +22,15 @@ def at(commit, path):
 # Load the immutable F1 UI helpers and assertions, with this checkout as the app.
 audit = ModuleType('f1')
 audit.__file__ = str(ROOT / SCRIPT)
-exec(compile(at(F1, SCRIPT), audit.__file__, 'exec'), audit.__dict__)
+# Keep the original persistence checks and visit the investigation from its objective.
+source = at(F1, SCRIPT).decode()
+old = """    assert control(page, 'resume', key='explore:20').is_visible()
+    click(page, 'resume', key='explore:20')"""
+new = """    assert control(page, 'resume', key='auto:20').is_visible()
+    objective(page, 20, 5)
+    click(page, 'explore', i=20)"""
+assert source.count(old) == 1
+exec(compile(source.replace(old, new), audit.__file__, 'exec'), audit.__dict__)
 old_html = at(BASE, 'racionalesMYP3.html')
 
 

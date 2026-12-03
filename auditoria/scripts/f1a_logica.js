@@ -105,7 +105,7 @@ function auditBanks(){
 }
 function run(fn){return boot()('('+fn.toString()+')()')}
 
-if(process.argv.includes('--bancos')){
+if(require.main!==module){module.exports={run}}else if(process.argv.includes('--bancos')){
   process.stdout.write(JSON.stringify(run(auditBanks),null,2)+'\n');
 }else{
   test('Cuadrículas completas, comprobación por enumeración de palabras y rotación',()=>{
