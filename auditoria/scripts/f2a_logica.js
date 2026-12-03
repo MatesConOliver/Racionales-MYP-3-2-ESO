@@ -131,3 +131,34 @@ test('F2-02/05/07/09 y errata: etiquetas, mínimos con condiciones y sensor ES/E
     return objectives.length===21&&spaces.length===6&&Object.keys(family).length===67&&investigations.length===9;
   }),true);
 });
+
+test('F2-04: completar solo Equivalencias en el sexto espacio pendiente no otorga Paso a paso', () => {
+  assert.equal(run(() => {
+    state=fresh();state.onboard=true;
+    for (const [g,space] of spaces.entries()) if(g!==1){
+      const id=objectives[space[5][0]][2][0];
+      record(id).practiced.push(make(id,-1).signature);
+    }
+    const before=achievements.map(a=>a[5]());
+    const z=state.equivInvestigation=newI4aInvest();
+    Object.assign(z,{step:4,n:2,d:3,rule:1,pred:1,draft:'6'});
+    i4aInvestAction('i4a-appcheck',0);
+    if(!spaces.every(space=>space[5].some(visiblyStudied))||before[5]||achievements[5][5]())return false;
+    return validState(state)&&JSON.stringify(before)===JSON.stringify(achievements.map(a=>a[5]()));
+  }),true);
+});
+
+test('El bloque PKM coincide byte por byte con el HTML auditado', () => {
+  const {execFileSync}=require('node:child_process');
+  const fs=require('node:fs'),path=require('node:path');
+  const cwd=path.resolve(__dirname,'../..');
+  const previous=execFileSync('git',['show','95671d1d8ea8cdaae2619712e6553e219cb896c9:racionalesMYP3.html'],{cwd,maxBuffer:5000000});
+  function block(buffer){
+    const from=buffer.indexOf('function pkmCrc8'),end=buffer.indexOf('const mascot',from);
+    assert.ok(from>=0&&end>from);
+    return buffer.subarray(from,end);
+  }
+  const bytes=block(fs.readFileSync(path.join(cwd,'racionalesMYP3.html')));
+  assert.equal(bytes.length,1082);
+  assert.deepEqual(bytes,block(previous));
+});
