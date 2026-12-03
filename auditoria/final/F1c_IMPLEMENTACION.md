@@ -1,0 +1,18 @@
+# F1c · Regresión técnica y compatibilidad
+
+**F1-05 queda resuelto en Chromium.** Los guiones I1 e I2c se detenían en supuestos de interfaz anteriores a I5e e I5a. Se reprodujeron ambos fallos antes de editar los guiones. Las dos suites completas pasan ahora, incluidas las comprobaciones posteriores a esos puntos de parada. [Hallazgo original](https://github.com/MatesConOliver/Racionales-MYP-3-2-ESO/blob/e4ef42eeb651a1d77445ff1730d9b06396de7d95/auditoria/final/F1_AUDITORIA_TRANSVERSAL.md) · [Evidencia](F1c_EVIDENCIA.txt)
+
+La base es el merge de F1b en main, `2cd586e4d5c1470574177a97de6990c7a263c9ad`, descendiente de `12ab29f3af6dc4fe1e31e909aa4c2971953de17f`. La revisión utiliza los resultados de disponibilidad y novedad de F1a y las prioridades de continuidad de F1b. [F1a](F1a_PRUEBAS.md) · [F1b](F1b_PRUEBAS.md)
+
+| Suite | Expectativa anterior | Cambio aprobado y expectativa vigente | Comprobación conservada |
+|---|---|---|---|
+| I1 · fracciones | Botón del explorador siempre visible | I5e agrupa los recursos. Se abre el desplegable antes de entrar. | Amplificar, dividir y volver al borrador con su pista. |
+| I1 · potencias | Una pregunta aleatoria de cocientes pide siempre la base positiva y expone los operandos en el formato original. | I7b incorpora varias modalidades. Se genera explícitamente el ejercicio histórico con `lawQ` y se valida su firma. | Enunciado en ambos idiomas, cociente calculado independientemente y comprobación de la respuesta. |
+| I1 · caminos | Fijar el azar fuerza la cuadrícula 3 × 2 en dos temas. | F1a selecciona bancos y reservas por identidad. Ahora ambos ejercicios especifican 3 × 2. | Diez caminos, exposición cruzada y cero crédito por la repetición. |
+| I1 · repaso | Tres aciertos repartidos entre dos familias bastan para dominar el objetivo; la pregunta espaciada siempre es numérica con los operandos antiguos. | I5d exige seis destrezas. El recorrido obtiene evidencia mediante el registrador vigente para cada una y usa dos cálculos I5d inéditos para la prueba numérica. | Espera de 24 horas, borrador recargado, consolidación, error y conservación del dominio. |
+| I2c · recta | Modificar `q.visual` cambia el dibujo y la descripción. | I5a usa dos referencias estructuradas. Se comprueban nueve marcas entre −3 y −1, P en la cuarta marca, valor −2,25, selección de la marca y radio asociado. | Escala, posición visible y accesible, respuesta y manipulación. Dos preguntas históricas validadas comprueban además la descripción de −2 a 2 y el control por teclado con foco y anuncio. |
+| I3d · desafío | La lista fija de cinco dimensiones contiene alguna cuadrícula rectangular inédita. | F1a amplió el banco y protege la novedad transversal. El guion recorre las dimensiones admitidas hasta encontrar una pareja rotada inédita. | Ausencia de ayudas en desafío, un primer crédito y cero créditos adicionales por rotación. |
+
+El HTML publicado mantiene los mismos bytes que F1b. El recuento en ejecución dio 21 objetivos, seis espacios y 67 familias. La regresión incluye separación entre esfuerzo y dominio, novedades de F1a, prioridad de Nova, simultaneidad de actividades, crédito histórico, migraciones, 18 preguntas globales y logros. El bloque Pokemáticos de 1082 bytes conserva SHA-256 `b51714ed6188171cbf09517cb49b5e5a7fcd76c07dca6fe55198b58300ef7495`.
+
+Los guiones nuevos sirven únicamente para pruebas. El servidor HTTP de bucle local permite medir la recarga del documento y bloquear cada recurso externo de forma independiente. La aplicación sigue siendo un único HTML. [Matriz de cobertura](F1c_COBERTURA.csv) · [Procedimiento y límites](F1c_PRUEBAS.md)

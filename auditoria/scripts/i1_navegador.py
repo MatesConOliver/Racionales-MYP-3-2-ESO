@@ -71,6 +71,7 @@ def preferences(page):
     page.locator("#answer").fill("1 /")
     act(page, "hint")
     before_lab = page.evaluate("JSON.stringify(current())")
+    page.locator("details.i5e-resources > summary").click()
     act(page, "equivlab")
     act(page, "eqmultiply")
     act(page, "eqdivide")
@@ -117,7 +118,10 @@ def parser_and_powers(page):
         act(page, "check")
         assert page.evaluate("current().attempts") == attempts
     assert page.evaluate("current().ok && !record('reduce').auto.length")
-    page.evaluate("start(19,'practice','sameexpdiv')")
+    page.evaluate("""() => {start(19,'practice','sameexpdiv');
+        const q={...lawQ(-1,'sameexpdiv'),id:'sameexpdiv'};q.signature=coreSig(q);
+        if(!validQuestion(q))throw Error('historical positive base');
+        state.work[state.active].items[0]=item(q);render()}""")
     expect(page.locator(".question")).to_contain_text("positiva")
     act(page, "lang")
     expect(page.locator(".question")).to_contain_text("positive")
@@ -170,8 +174,8 @@ def novelty_and_review(page):
     # Recreate two previously reserved routes with the same 3 by 2 grid.
     page.evaluate("""() => {
       state.onboard=true;start(3,'auto');let s=state.work['auto:3'];s.index=s.items.findIndex(x=>x.q.id==='routes');
-      const original=Math.random;Math.random=()=>0.3;
-      s.items[s.index]=item(make('routes',3));let second=make('routes',11);Math.random=original;
+      s.items[s.index]=item(countingQuestion('routes',3,[3,2]));
+      const second=countingQuestion('routes',11,[3,2]);
       state.work['practice:family:routes']={mode:'practice',objective:3,created:1,items:[item(second)],index:0};
       go('exercise','practice:family:routes');
     }""")
@@ -184,19 +188,25 @@ def novelty_and_review(page):
     assert page.evaluate("[current().ok,record('routes').auto.length]") == [True, 0]
     # Seed prior independent evidence. Exercise the time threshold and the review UI.
     page.evaluate("""() => {
-      state.plain=true;for(let id of ['signadd','signsub','signadd']){
-        let x=item(make(id,-1,avoidFor(id)));Object.assign(x,{ok:true,attempts:1,finished:true});evidence(x,'auto')
+      state.plain=true;for(const [skill,id] of i5dSkills()){
+        const q=i5dGenerate(-1,id,avoidFor(id),z=>z.skill===skill&&z.m===(skill==='undo'?'undo':skill==='zero'?'interpret':'calc'));
+        const x=item(q);Object.assign(x,{ok:true,attempts:1,finished:true});evidence(x,'auto');
       }go('reviews')
     }""")
     expect(page.locator('[data-act="spaced"]')).to_have_count(0)
     page.evaluate("for(let id of ['signadd','signsub'])record(id).first-=86400001;render()")
     act(page, "spaced")
+    page.evaluate("""() => {const s=state.work.spaced;
+        for(const [j,x] of s.items.entries()){
+          const q=i5dQuestion(-1,x.q.id,'calc','ff',F(3,5),F(2,7));
+          s.items[j]=item(q);if(s.items[j].seenBefore)throw Error('spaced fixture');
+        }render()}""")
     page.locator("#answer").fill("1 /")
     act(page, "home")
     page.reload()
     act(page, "spaced")
     expect(page.locator("#answer")).to_have_value("1 /")
-    answer = page.evaluate("""() => {let [op,[a,b],[c,d]]=current().q.mathData;return (a*d+(op==='+'?1:-1)*b*c)+'/'+(b*d)}""")
+    answer = page.evaluate("""() => {let z=i5dData(current().q),[a,b]=z.a,[c,d]=z.b;return (a*d+(z.id==='signadd'?1:-1)*b*c)+'/'+(b*d)}""")
     page.locator("#answer").fill(answer)
     act(page, "check")
     assert page.evaluate("current().ok && record(current().q.id).consolidated")

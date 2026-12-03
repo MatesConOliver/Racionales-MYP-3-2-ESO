@@ -1,0 +1,204 @@
+Suite,Motor y perfil,Funcionalidad,Resultado real,Evidencia,Limitación,Comprobación adicional
+f1a_logica.js,Node,Lógica de f1a · disponibilidad y novedad,Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+f1a_navegador.py,Chromium · iPad,iPad caminos,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad anotaciones,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad ida,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad vuelta,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad continuidad,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad global_18,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad errores,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad espaciado,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad historica_15,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · iPad,iPad historica_16,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC caminos,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC anotaciones,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC ida,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC vuelta,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC continuidad,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC global_18,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC errores,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC espaciado,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC historica_15,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · PC,PC historica_16,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil caminos,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil anotaciones,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil ida,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil vuelta,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil continuidad,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil global_18,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil errores,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil espaciado,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil historica_15,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1a_navegador.py,Chromium · móvil,móvil historica_16,Superada,F1c_EVIDENCIA.txt · f1a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_logica.js,Node,Lógica de f1b · progreso y continuidad,Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+f1b_navegador.py,Chromium · iPad,iPad progress,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · iPad,iPad nova,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · iPad,iPad nine_routes,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · PC,PC progress,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · PC,PC nova,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · PC,PC nine_routes,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · móvil,móvil progress,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · móvil,móvil nova,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+f1b_navegador.py,Chromium · móvil,móvil nine_routes,Superada,F1c_EVIDENCIA.txt · f1b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_logica.js,Node,"Lógica de i1 · preferencias, copias, análisis de respuestas, repaso y migración",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i1_navegador.py,Chromium · iPad emulado,iPad emulado · preferencias y respaldo,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · iPad emulado,iPad emulado · parser y potencias,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · iPad emulado,iPad emulado · almacenamiento,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · iPad emulado,iPad emulado · novedad y repaso,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · iPad emulado,iPad emulado · v1.5,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · iPad emulado,iPad emulado · v1.6,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · Escritorio,Escritorio · preferencias y respaldo,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · Escritorio,Escritorio · parser y potencias,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · Escritorio,Escritorio · almacenamiento,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · Escritorio,Escritorio · novedad y repaso,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · Escritorio,Escritorio · v1.5,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i1_navegador.py,Chromium · Escritorio,Escritorio · v1.6,Superada,F1c_EVIDENCIA.txt · i1_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2a_logica.js,Node,"Lógica de i2a · modos, objetivos, borrador, historial y diseño sin desbordamiento",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i2a_navegador.py,Chromium · ipad,"ipad: modos, objetivos, borrador, historial y diseño sin desbordamiento",Superada,F1c_EVIDENCIA.txt · i2a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2a_navegador.py,Chromium · movil,"movil: modos, objetivos, borrador, historial y diseño sin desbordamiento",Superada,F1c_EVIDENCIA.txt · i2a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2a_navegador.py,Chromium · pc,"pc: modos, objetivos, borrador, historial y diseño sin desbordamiento",Superada,F1c_EVIDENCIA.txt · i2a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2b_logica.js,Node,"Lógica de i2b · microlección, ayuda, idioma, borrador, solución, refuerzo y dominio",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i2b_navegador.py,Chromium · ipad,"ipad: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio",Superada,F1c_EVIDENCIA.txt · i2b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2b_navegador.py,Chromium · movil,"movil: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio",Superada,F1c_EVIDENCIA.txt · i2b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2b_navegador.py,Chromium · pc,"pc: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio",Superada,F1c_EVIDENCIA.txt · i2b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2c_logica.js,Node,"Lógica de i2c · teclado, foco, avisos, recta, piezas, entradas, letra grande",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i2c_navegador.py,Chromium · ipad,"ipad: teclado, foco, avisos, recta, piezas, entradas, letra grande",Superada,F1c_EVIDENCIA.txt · i2c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2c_navegador.py,Chromium · movil,"movil: teclado, foco, avisos, recta, piezas, entradas, letra grande",Superada,F1c_EVIDENCIA.txt · i2c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i2c_navegador.py,Chromium · pc,"pc: teclado, foco, avisos, recta, piezas, entradas, letra grande",Superada,F1c_EVIDENCIA.txt · i2c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3a_logica.js,Node,"Lógica de i3a · microlección, ramas, restricciones, novedad, organización, método y guardado",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i3a_navegador.py,Chromium · ipad,"ipad: microlección, ramas, restricciones, novedad, organización, método y guardado",Superada,F1c_EVIDENCIA.txt · i3a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3a_navegador.py,Chromium · movil,"movil: microlección, ramas, restricciones, novedad, organización, método y guardado",Superada,F1c_EVIDENCIA.txt · i3a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3a_navegador.py,Chromium · pc,"pc: microlección, ramas, restricciones, novedad, organización, método y guardado",Superada,F1c_EVIDENCIA.txt · i3a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3b_logica.js,Node,"Lógica de i3b · códigos, peor caso, parejas, diagnóstico, ayudas y novedad",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i3b_navegador.py,Chromium · ipad,"ipad: códigos, peor caso, parejas, diagnóstico, ayudas y novedad",Superada,F1c_EVIDENCIA.txt · i3b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3b_navegador.py,Chromium · movil,"movil: códigos, peor caso, parejas, diagnóstico, ayudas y novedad",Superada,F1c_EVIDENCIA.txt · i3b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3b_navegador.py,Chromium · pc,"pc: códigos, peor caso, parejas, diagnóstico, ayudas y novedad",Superada,F1c_EVIDENCIA.txt · i3b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3c_logica.js,Node,"Lógica de i3c · divisores, factorización, posiciones, tabla de tamaños, novedad y guardado",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i3c_navegador.py,Chromium · ipad,"ipad: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado",Superada,F1c_EVIDENCIA.txt · i3c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3c_navegador.py,Chromium · movil,"movil: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado",Superada,F1c_EVIDENCIA.txt · i3c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3c_navegador.py,Chromium · pc,"pc: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado",Superada,F1c_EVIDENCIA.txt · i3c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3d_logica.js,Node,"Lógica de i3d · rutas, anotaciones, desafío, cinco fases, idioma y guardado",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i3d_navegador.py,Chromium · ipad,"ipad: rutas, anotaciones, desafío, cinco fases, idioma y guardado",Superada,F1c_EVIDENCIA.txt · i3d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3d_navegador.py,Chromium · movil,"movil: rutas, anotaciones, desafío, cinco fases, idioma y guardado",Superada,F1c_EVIDENCIA.txt · i3d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i3d_navegador.py,Chromium · pc,"pc: rutas, anotaciones, desafío, cinco fases, idioma y guardado",Superada,F1c_EVIDENCIA.txt · i3d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4a_logica.js,Node,"Lógica de i4a · formato, signos, simplificación, construcción, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i4a_navegador.py,Chromium · ipad,"ipad: formato, signos, simplificación, construcción, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4a_navegador.py,Chromium · movil,"movil: formato, signos, simplificación, construcción, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4a_navegador.py,Chromium · pc,"pc: formato, signos, simplificación, construcción, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4b_logica.js,Node,"Lógica de i4b · áreas, construcción, aplicación, referencia, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i4b_navegador.py,Chromium · ipad,"ipad: áreas, construcción, aplicación, referencia, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4b_navegador.py,Chromium · movil,"movil: áreas, construcción, aplicación, referencia, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4b_navegador.py,Chromium · pc,"pc: áreas, construcción, aplicación, referencia, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4c_logica.js,Node,"Lógica de i4c · longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i4c_navegador.py,Chromium · ipad,"ipad: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4c_navegador.py,Chromium · movil,"movil: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4c_navegador.py,Chromium · pc,"pc: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado",Superada,F1c_EVIDENCIA.txt · i4c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4d_logica.js,Node,"Lógica de i4d · representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i4d_navegador.py,Chromium · ipad,"ipad: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo",Superada,F1c_EVIDENCIA.txt · i4d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4d_navegador.py,Chromium · movil,"movil: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo",Superada,F1c_EVIDENCIA.txt · i4d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i4d_navegador.py,Chromium · pc,"pc: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo",Superada,F1c_EVIDENCIA.txt · i4d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5a_logica.js,Node,"Lógica de i5a · escalas, selección, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i5a_navegador.py,Chromium · ipad,"ipad: escalas, selección, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5a_navegador.py,Chromium · pc,"pc: escalas, selección, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5a_navegador.py,Chromium · movil,"movil: escalas, selección, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5b_logica.js,Node,"Lógica de i5b · comparación, orden, densidad, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i5b_navegador.py,Chromium · ipad,"ipad: comparación, orden, densidad, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5b_navegador.py,Chromium · pc,"pc: comparación, orden, densidad, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5b_navegador.py,Chromium · movil,"movil: comparación, orden, densidad, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5c_logica.js,Node,"Lógica de i5c · opuesto, valor absoluto, distancia, simetría, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i5c_navegador.py,Chromium · ipad,"ipad: opuesto, valor absoluto, distancia, simetría, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5c_navegador.py,Chromium · pc,"pc: opuesto, valor absoluto, distancia, simetría, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5c_navegador.py,Chromium · movil,"movil: opuesto, valor absoluto, distancia, simetría, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5d_logica.js,Node,"Lógica de i5d · signos, cambios, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i5d_navegador.py,Chromium · ipad,"ipad: signos, cambios, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5d_navegador.py,Chromium · pc,"pc: signos, cambios, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5d_navegador.py,Chromium · movil,"movil: signos, cambios, investigación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5d_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5e_logica.js,Node,"Lógica de i5e · fracciones, decimales, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i5e_navegador.py,Chromium · ipad,"ipad: fracciones, decimales, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5e_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5e_navegador.py,Chromium · pc,"pc: fracciones, decimales, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5e_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5e_navegador.py,Chromium · movil,"movil: fracciones, decimales, ayudas, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5e_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5f_logica.js,Node,"Lógica de i5f · estrategias, errores, cambios, estimación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i5f_navegador.py,Chromium · ipad,"ipad: estrategias, errores, cambios, estimación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5f_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5f_navegador.py,Chromium · pc,"pc: estrategias, errores, cambios, estimación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5f_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i5f_navegador.py,Chromium · movil,"movil: estrategias, errores, cambios, estimación, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i5f_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6a_logica.js,Node,"Lógica de i6a · producto, predicción, signos, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i6a_navegador.py,Chromium · ipad,"ipad: producto, predicción, signos, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6a_navegador.py,Chromium · pc,"pc: producto, predicción, signos, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6a_navegador.py,Chromium · movil,"movil: producto, predicción, signos, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6b_logica.js,Node,"Lógica de i6b · inversos, división, cero, predicción, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i6b_navegador.py,Chromium · ipad,"ipad: inversos, división, cero, predicción, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6b_navegador.py,Chromium · pc,"pc: inversos, división, cero, predicción, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6b_navegador.py,Chromium · movil,"movil: inversos, división, cero, predicción, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6c_logica.js,Node,"Lógica de i6c · jerarquía, referencias, modelo, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i6c_navegador.py,Chromium · ipad,"ipad: jerarquía, referencias, modelo, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6c_navegador.py,Chromium · pc,"pc: jerarquía, referencias, modelo, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i6c_navegador.py,Chromium · movil,"movil: jerarquía, referencias, modelo, dominio y respaldo",Superada,F1c_EVIDENCIA.txt · i6c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7a_logica.js,Node,"Lógica de i7a · potencias, signos, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i7a_navegador.py,Chromium · ipad,"ipad: potencias, signos, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7a_navegador.py,Chromium · pc,"pc: potencias, signos, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7a_navegador.py,Chromium · movil,"movil: potencias, signos, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7a_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7b_logica.js,Node,"Lógica de i7b · propiedades, seis destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i7b_navegador.py,Chromium · ipad,"ipad: propiedades, seis destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7b_navegador.py,Chromium · pc,"pc: propiedades, seis destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7b_navegador.py,Chromium · movil,"movil: propiedades, seis destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7b_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7c_logica.js,Node,"Lógica de i7c · patrones, raíces, investigación, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · suite lógica completa,Sin motor de renderizado,Ninguna para esta aserción
+i7c_navegador.py,Chromium · ipad,"ipad: patrones, raíces, investigación, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7c_navegador.py,Chromium · pc,"pc: patrones, raíces, investigación, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+i7c_navegador.py,Chromium · movil,"movil: patrones, raíces, investigación, cinco destrezas y respaldo",Superada,F1c_EVIDENCIA.txt · i7c_navegador.py,Perfil automatizado,Safari físico para tacto y accesibilidad
+F1 · integrada,Chromium · ipad,continuidad,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,pestanas-y-cuota,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,novedad-y-repaso,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,cierres-i7c,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,pkm,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,global,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,accesibilidad,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,sin-red-y-arbol,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,repaso-espaciado,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,recurso-equivalencias,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,ilegible-y-lectura,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,migracion-1.5,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · ipad,migracion-1.6,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,continuidad,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,pestanas-y-cuota,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,novedad-y-repaso,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,cierres-i7c,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,pkm,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,global,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,accesibilidad,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,sin-red-y-arbol,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,repaso-espaciado,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,recurso-equivalencias,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,ilegible-y-lectura,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,migracion-1.5,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · pc,migracion-1.6,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,continuidad,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,pestanas-y-cuota,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,novedad-y-repaso,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,cierres-i7c,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,pkm,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,global,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,accesibilidad,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,sin-red-y-arbol,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,repaso-espaciado,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,recurso-equivalencias,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,ilegible-y-lectura,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,migracion-1.5,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · integrada,Chromium · movil,migracion-1.6,Superada,F1 · integrada en F1c_EVIDENCIA.txt,HTML integrado,Ninguna para esta aserción
+F1 · referencia histórica,Chromium · ipad,agotamiento,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · ipad,novedad-entre-objetivos,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · ipad,progreso-visible,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · ipad,investigacion-pendiente,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · pc,agotamiento,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · pc,novedad-entre-objetivos,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · pc,progreso-visible,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · pc,investigacion-pendiente,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · movil,agotamiento,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · movil,novedad-entre-objetivos,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · movil,progreso-visible,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+F1 · referencia histórica,Chromium · movil,investigacion-pendiente,Superada,F1 · referencia histórica en F1c_EVIDENCIA.txt,HTML 6d7f459 para reproducir los cuatro hallazgos,Comparar correcciones en las suites F1a y F1b
+f1c_compatibilidad.py,Chromium · iPad táctil HTTP,"Árbol, raíz MathML, imagen ausente, práctica, desafío, laboratorio, idioma, tema, recarga y respaldo",Superada,F1c_EVIDENCIA.txt · HTTP,"Documento recargado desde loopback, recursos externos bloqueados",Comprobar Safari
+f1c_compatibilidad.py,Chromium · iPad táctil file,Abrir el HTML local y ejecutar el mismo recorrido,Limitación del entorno,ERR_BLOCKED_BY_ADMINISTRATOR,La navegación se detuvo antes de cargar el documento,Ejecutar en un navegador que permita archivos locales
+f1c_compatibilidad.py,Playwright WebKit · iPad 820 × 1180,HTTP,Limitación del entorno,F1c_EVIDENCIA.txt · WebKit,Descarga denegada; sin binario instalado,Ejecutar fase webkit en Codespaces con acceso al CDN
+f1c_compatibilidad.py,Playwright WebKit · iPad 820 × 1180,file,Limitación del entorno,F1c_EVIDENCIA.txt · WebKit,Descarga denegada; sin binario instalado,Ejecutar fase webkit en Codespaces con acceso al CDN
+f1c_compatibilidad.py,Playwright WebKit · iPad 820 × 1180,interfaz,Limitación del entorno,F1c_EVIDENCIA.txt · WebKit,Descarga denegada; sin binario instalado,Ejecutar fase webkit en Codespaces con acceso al CDN
+Comprobación manual,Safari · iPad físico,"Archivos, VoiceOver, teclado, gestos y uso en clase",Cobertura insuficiente,Lista en F1c_PRUEBAS.md,Sin dispositivo físico,Profesor
