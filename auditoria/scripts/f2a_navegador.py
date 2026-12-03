@@ -1,4 +1,4 @@
-"""Aceptación F2a. Las partidas F2 se producen con el HTML original servido en Chromium."""
+"""Aceptación F2a. Las partidas F2 se producen con el HTML original servido por el arnés de navegador."""
 import argparse
 import hashlib
 import json
@@ -331,12 +331,16 @@ def variants(page, _):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--motor',choices=['chromium','webkit'],default='chromium')
     parser.add_argument('--caso',action='append')
     parser.add_argument('--vista',choices=['ipad','pc','movil'],action='append')
     args=parser.parse_args()
+    if args.motor != 'chromium':
+        OUT = OUT / args.motor
     OUT.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
+        browser=(pw.webkit.launch() if args.motor=='webkit' else
+                 pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium')))
         for device,options in [('ipad',pw.devices['iPad (gen 7)'] | {'viewport':{'width':820,'height':1180}}),
                                ('pc',{'viewport':{'width':1280,'height':800}}),
                                ('movil',{'viewport':{'width':390,'height':844},'is_mobile':True,'has_touch':True})]:
