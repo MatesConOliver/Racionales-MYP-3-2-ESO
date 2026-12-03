@@ -11,7 +11,8 @@ test('Los 21 objetivos comparten progreso inicial, parcial y completo',()=>{
       let states=0;
       for(let attempt=0;attempt<24;attempt++){
         const d=goalDetails(i),summary=visibleGoal(i,d);
-        for(const draw of [()=>spaceScreen(spOf(i)),()=>objectiveScreen(i),progress]){
+        spaceScreen(spOf(i));if(!app.innerHTML.includes(esc(visibleGoal(i,d,true))))throw Error('space '+i);
+        for(const draw of [()=>objectiveScreen(i),progress]){
           draw();if(!app.innerHTML.includes(esc(summary)))throw Error(i+' '+summary);
         }
         states++;
@@ -24,7 +25,8 @@ test('Los 21 objetivos comparten progreso inicial, parcial y completo',()=>{
           Object.assign(x,{checked:true,finished:true,ok:true,attempts:1});evidence(x,'auto');
           if(!mastered(i)){
             const partial=esc(visibleGoal(i));
-            for(const draw of [()=>spaceScreen(spOf(i)),()=>objectiveScreen(i),progress]){
+            spaceScreen(spOf(i));if(!app.innerHTML.includes(esc(visibleGoal(i,goalDetails(i),true))))throw Error('partial space '+i);
+            for(const draw of [()=>objectiveScreen(i),progress]){
               draw();if(!app.innerHTML.includes(partial))throw Error('partial '+i);
             }
           }
@@ -92,5 +94,11 @@ test('Las funciones de dominio, migración, evidencia y recompensa proceden de F
     i4aGoal,i4bGoal,i4cGoal,i4dGoal,i5aGoal,i5cGoal,i5dGoal,i5eGoal,i5fGoal,
     i6bGoal,i6cGoal,i7aGoal,i7bGoal,i7cGoal,migrateSave,validState,...achievements.map(a=>a[5])]
     .map(fn=>fn.toString()));
-  for(const body of bodies)assert.ok(base.includes(body),body.slice(0,60));
+  for(const body of bodies){
+    // F2a adds one validated flag and one post-validation compatibility pass.
+    // Keep the byte comparison for the entire remainder of both functions.
+    const historical=body.replace("&&optional(s,'equivInvestigationCompleted',flag)",'')
+      .replace('  updateF2aSave(s);\n','');
+    assert.ok(base.includes(historical),body.slice(0,60));
+  }
 });

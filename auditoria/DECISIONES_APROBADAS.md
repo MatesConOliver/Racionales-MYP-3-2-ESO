@@ -205,3 +205,21 @@ El profesor aprobó las siete propuestas sin modificaciones antes de implementar
 ## F1c · Regresión técnica y compatibilidad final
 
 El profesor aprobó a–g sin modificaciones. Se acuerda actualizar I1 y la recta I2c, revisar toda la regresión histórica, seleccionar recorridos WebKit de iPad, verificar archivo local y HTTP con bloqueo externo, comprobar los invariantes de F1b y entregar matriz, procedimiento reproducible y comprobaciones físicas. Los supuestos caducados se corrigen en las pruebas. Los defectos de aplicación requieren reproducción y propuesta mínima antes de cambios sustanciales. La fusión queda pendiente de validación del profesor y ChatGPT. [Resolución de F1-05](final/F1c_IMPLEMENTACION.md) · [Resultados efectivos](final/F1c_PRUEBAS.md)
+
+## F2a · Ajustes pedagógicos finales
+
+El profesor y ChatGPT aprueban expresamente las nueve decisiones siguientes a partir de F2 (`95671d1d8ea8cdaae2619712e6553e219cb896c9`). La autorización incluye la errata del sensor. La fusión queda pendiente de validación final.
+
+| Decisión | Matiz aprobado |
+| --- | --- |
+| a · Diagnóstico de división | Preguntar qué fracciones se invirtieron en las variantes `invert` y `both`. Dar tres opciones excluyentes en ES/EN. Aceptar partidas genuinas anteriores, respetar resultados cerrados y conservar el significado de las selecciones pendientes cuando sea posible. |
+| b · Títulos de potencias | Usar «Casos especiales de las potencias» y «Elijo y compruebo propiedades», con sus equivalentes ingleses. Mantener familias, matemáticas, generadores e identidad de cada pregunta. |
+| c · Densidad | Juntar autorrevisión, transferencia y comprobación en la fase existente. Indicar cómo habilitar el botón. Mantener opcional la reflexión escrita y conservar los borradores. |
+| d · Equivalencias | Reconocer como trabajado el objetivo después de completar la investigación guiada, incluso tras comenzar otra. Recuperar la finalización histórica solo cuando conste en el estado. Separar trabajo visible, dominio, recuerdo, logros y códigos. |
+| e · Espacios accesibles | Hacer coincidir nombre de región, número y encabezado en los seis espacios y ambos idiomas. Mantener la referencia de objetivo que utiliza Nova. |
+| f · Pistas de signos | En la modalidad de dirección, identificar primero el signo del cambio efectivo. Mostrar después un ejemplo independiente de la misma operación con la recta existente. Mantener niveles de ayuda, reintentos y consecuencias. |
+| g · Tarjetas de objetivos | Mostrar nombre, estado, cifra y acceso al detalle. Indicar cuando se ha cubierto el mínimo numérico pero faltan condiciones. Mantener los requisitos completos en la ficha y los reconocimientos históricos. |
+| h · Mi progreso | Usar el contador acumulativo «Objetivos que he trabajado» / «Objectives I’ve worked on» y aclarar que incluye los conseguidos. Mantener los tres niveles y el estado individual «Estoy aprendiendo». |
+| i · Pokemáticos | Explicar que el profesor aún no ha activado la conexión y que los logros se guardan. Reservar `source` y `Activity ID` para el desplegable docente. Mantener configuración, elegibilidad y generador local. |
+
+Errata aprobada en la plantilla del mundo de ciencia: «En el diseño de un sensor», con revisión de su redacción inglesa. Se mantiene el alcance de 21 objetivos, seis espacios, 67 familias, nueve investigaciones y 18 preguntas en el global. Si F1c se integra después, se requiere una regresión conjunta sobre el HTML resultante.

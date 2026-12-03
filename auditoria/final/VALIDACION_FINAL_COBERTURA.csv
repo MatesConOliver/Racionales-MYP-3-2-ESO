@@ -1,0 +1,214 @@
+Batería o invariante,Motor o entorno,Origen de la evidencia,Estado,Comprobación o resultado,Sección de evidencia
+Invariante,Node,Lógica con generadores y estados preparados,Superada,"21 objetivos, seis espacios, 67 familias y nueve investigaciones",logica.log
+Invariante,Node,Lógica con generadores y estados preparados,Superada,Global de 18 preguntas,logica.log
+Invariante,Node,Lógica con generadores y estados preparados,Superada,"Dominio, crédito y repaso históricos",logica.log
+Invariante,Node,Lógica con generadores y estados preparados,Superada,"División histórica, matriz de 36 combinaciones",logica.log
+Invariante,Node,Lógica con generadores y estados preparados,Superada,"Equivalencias, repetición y elegibilidad de logros",logica.log
+PKM,Comparación binaria,"HTML original, F2 y HTML entregado",Superada,1082 bytes idénticos,Integridad y ascendencia
+HTML y antecedentes,Git y SHA-256,Objetos de Git y archivo del clon,Superada,HTML idéntico a F2a; ambos registros de decisiones y archivos de las dos fases conservados,Integridad y ascendencia
+Regresión lógica conjunta,Node,Ejecución con un solo proceso de pruebas a la vez,Superada,335/335 sin omisiones,logica.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad caminos,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad anotaciones,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad ida,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad vuelta,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad continuidad,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad global_18,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad errores,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad espaciado,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad historica_15,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad historica_16,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC caminos,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC anotaciones,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC ida,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC vuelta,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC continuidad,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC global_18,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC errores,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC espaciado,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC historica_15,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC historica_16,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil caminos,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil anotaciones,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil ida,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil vuelta,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil continuidad,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil global_18,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil errores,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil espaciado,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil historica_15,f1a_navegador.log
+f1a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil historica_16,f1a_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad progress,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad nova,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad nine_routes,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC progress,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC nova,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,PC nine_routes,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil progress,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil nova,f1b_navegador.log
+f1b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,móvil nine_routes,f1b_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad emulado · preferencias y respaldo,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad emulado · parser y potencias,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad emulado · almacenamiento,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad emulado · novedad y repaso,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad emulado · v1.5,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,iPad emulado · v1.6,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,Escritorio · preferencias y respaldo,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,Escritorio · parser y potencias,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,Escritorio · almacenamiento,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,Escritorio · novedad y repaso,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,Escritorio · v1.5,i1_navegador.log
+i1_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,Escritorio · v1.6,i1_navegador.log
+i2a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: modos, objetivos, borrador, historial y diseño sin desbordamiento",i2a_navegador.log
+i2a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: modos, objetivos, borrador, historial y diseño sin desbordamiento",i2a_navegador.log
+i2a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: modos, objetivos, borrador, historial y diseño sin desbordamiento",i2a_navegador.log
+i2b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio",i2b_navegador.log
+i2b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio",i2b_navegador.log
+i2b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio",i2b_navegador.log
+i2c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: teclado, foco, avisos, recta, piezas, entradas, letra grande",i2c_navegador.log
+i2c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: teclado, foco, avisos, recta, piezas, entradas, letra grande",i2c_navegador.log
+i2c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: teclado, foco, avisos, recta, piezas, entradas, letra grande",i2c_navegador.log
+i3a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: microlección, ramas, restricciones, novedad, organización, método y guardado",i3a_navegador.log
+i3a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: microlección, ramas, restricciones, novedad, organización, método y guardado",i3a_navegador.log
+i3a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: microlección, ramas, restricciones, novedad, organización, método y guardado",i3a_navegador.log
+i3b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: códigos, peor caso, parejas, diagnóstico, ayudas y novedad",i3b_navegador.log
+i3b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: códigos, peor caso, parejas, diagnóstico, ayudas y novedad",i3b_navegador.log
+i3b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: códigos, peor caso, parejas, diagnóstico, ayudas y novedad",i3b_navegador.log
+i3c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado",i3c_navegador.log
+i3c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado",i3c_navegador.log
+i3c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado",i3c_navegador.log
+i3d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: rutas, anotaciones, desafío, cinco fases, idioma y guardado",i3d_navegador.log
+i3d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: rutas, anotaciones, desafío, cinco fases, idioma y guardado",i3d_navegador.log
+i3d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: rutas, anotaciones, desafío, cinco fases, idioma y guardado",i3d_navegador.log
+i4a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: formato, signos, simplificación, construcción, dominio, investigación y guardado",i4a_navegador.log
+i4a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: formato, signos, simplificación, construcción, dominio, investigación y guardado",i4a_navegador.log
+i4a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: formato, signos, simplificación, construcción, dominio, investigación y guardado",i4a_navegador.log
+i4b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: áreas, construcción, aplicación, referencia, dominio, investigación y guardado",i4b_navegador.log
+i4b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: áreas, construcción, aplicación, referencia, dominio, investigación y guardado",i4b_navegador.log
+i4b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: áreas, construcción, aplicación, referencia, dominio, investigación y guardado",i4b_navegador.log
+i4c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado",i4c_navegador.log
+i4c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado",i4c_navegador.log
+i4c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado",i4c_navegador.log
+i4d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo",i4d_navegador.log
+i4d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo",i4d_navegador.log
+i4d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo",i4d_navegador.log
+i5a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: escalas, selección, ayudas, dominio y respaldo",i5a_navegador.log
+i5a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: escalas, selección, ayudas, dominio y respaldo",i5a_navegador.log
+i5a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: escalas, selección, ayudas, dominio y respaldo",i5a_navegador.log
+i5b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: comparación, orden, densidad, investigación, dominio y respaldo",i5b_navegador.log
+i5b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: comparación, orden, densidad, investigación, dominio y respaldo",i5b_navegador.log
+i5b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: comparación, orden, densidad, investigación, dominio y respaldo",i5b_navegador.log
+i5c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: opuesto, valor absoluto, distancia, simetría, dominio y respaldo",i5c_navegador.log
+i5c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: opuesto, valor absoluto, distancia, simetría, dominio y respaldo",i5c_navegador.log
+i5c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: opuesto, valor absoluto, distancia, simetría, dominio y respaldo",i5c_navegador.log
+i5d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: signos, cambios, investigación, dominio y respaldo",i5d_navegador.log
+i5d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: signos, cambios, investigación, dominio y respaldo",i5d_navegador.log
+i5d_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: signos, cambios, investigación, dominio y respaldo",i5d_navegador.log
+i5e_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: fracciones, decimales, ayudas, dominio y respaldo",i5e_navegador.log
+i5e_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: fracciones, decimales, ayudas, dominio y respaldo",i5e_navegador.log
+i5e_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: fracciones, decimales, ayudas, dominio y respaldo",i5e_navegador.log
+i5f_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: estrategias, errores, cambios, estimación, dominio y respaldo",i5f_navegador.log
+i5f_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: estrategias, errores, cambios, estimación, dominio y respaldo",i5f_navegador.log
+i5f_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: estrategias, errores, cambios, estimación, dominio y respaldo",i5f_navegador.log
+i6a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: producto, predicción, signos, dominio y respaldo",i6a_navegador.log
+i6a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: producto, predicción, signos, dominio y respaldo",i6a_navegador.log
+i6a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: producto, predicción, signos, dominio y respaldo",i6a_navegador.log
+i6b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: inversos, división, cero, predicción, dominio y respaldo",i6b_navegador.log
+i6b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: inversos, división, cero, predicción, dominio y respaldo",i6b_navegador.log
+i6b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: inversos, división, cero, predicción, dominio y respaldo",i6b_navegador.log
+i6c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: jerarquía, referencias, modelo, dominio y respaldo",i6c_navegador.log
+i6c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: jerarquía, referencias, modelo, dominio y respaldo",i6c_navegador.log
+i6c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: jerarquía, referencias, modelo, dominio y respaldo",i6c_navegador.log
+i7a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: potencias, signos, cinco destrezas y respaldo",i7a_navegador.log
+i7a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: potencias, signos, cinco destrezas y respaldo",i7a_navegador.log
+i7a_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: potencias, signos, cinco destrezas y respaldo",i7a_navegador.log
+i7b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: propiedades, seis destrezas y respaldo",i7b_navegador.log
+i7b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: propiedades, seis destrezas y respaldo",i7b_navegador.log
+i7b_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: propiedades, seis destrezas y respaldo",i7b_navegador.log
+i7c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"ipad: patrones, raíces, investigación, cinco destrezas y respaldo",i7c_navegador.log
+i7c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"pc: patrones, raíces, investigación, cinco destrezas y respaldo",i7c_navegador.log
+i7c_navegador,Chromium,"Interfaz, con datos preparados según el caso",Superada,"movil: patrones, raíces, investigación, cinco destrezas y respaldo",i7c_navegador.log
+F2a,Chromium,Partidas genuinas generadas en F2 y recuperadas en el HTML definitivo,Superada,ipad historical_practice,f2a_navegador.log
+F2a,Chromium,Partidas genuinas generadas en F2 y recuperadas en el HTML definitivo,Superada,ipad historical_rounds,f2a_navegador.log
+F2a,Chromium,Finalización genuina en F2 y perfil nuevo en el HTML definitivo,Superada,ipad equivalents,f2a_navegador.log
+F2a,Chromium,Interacción con la interfaz y comprobación del estado,Superada,ipad density,f2a_navegador.log
+F2a,Chromium,Interacción con la interfaz y comprobación del estado,Superada,ipad presentation,f2a_navegador.log
+F2a,Chromium,Interfaz con operandos o variantes seleccionados por el guion,Superada,ipad variants,f2a_navegador.log
+F2a,Chromium,Interacción con la interfaz y comprobación del estado,Superada,pc density,f2a_navegador.log
+F2a,Chromium,Interacción con la interfaz y comprobación del estado,Superada,pc presentation,f2a_navegador.log
+F2a,Chromium,Interfaz con operandos o variantes seleccionados por el guion,Superada,pc variants,f2a_navegador.log
+F2a,Chromium,Interacción con la interfaz y comprobación del estado,Superada,movil density,f2a_navegador.log
+F2a,Chromium,Interacción con la interfaz y comprobación del estado,Superada,movil presentation,f2a_navegador.log
+F2a,Chromium,Interfaz con operandos o variantes seleccionados por el guion,Superada,movil variants,f2a_navegador.log
+F2a,WebKit,Partidas genuinas generadas en F2 y recuperadas en el HTML definitivo,Superada,ipad historical_practice,webkit_f2a.log
+F2a,WebKit,Partidas genuinas generadas en F2 y recuperadas en el HTML definitivo,Superada,ipad historical_rounds,webkit_f2a.log
+F2a,WebKit,Finalización genuina en F2 y perfil nuevo en el HTML definitivo,Superada,ipad equivalents,webkit_f2a.log
+F2a,WebKit,Interacción con la interfaz y comprobación del estado,Superada,ipad density,webkit_f2a.log
+F2a,WebKit,Interacción con la interfaz y comprobación del estado,Superada,ipad presentation,webkit_f2a.log
+F2a,WebKit,Interfaz con operandos o variantes seleccionados por el guion,Superada,ipad variants,webkit_f2a.log
+F2a,WebKit,Interacción con la interfaz y comprobación del estado,Superada,pc density,webkit_f2a.log
+F2a,WebKit,Interacción con la interfaz y comprobación del estado,Superada,pc presentation,webkit_f2a.log
+F2a,WebKit,Interfaz con operandos o variantes seleccionados por el guion,Superada,pc variants,webkit_f2a.log
+F2a,WebKit,Interacción con la interfaz y comprobación del estado,Superada,movil density,webkit_f2a.log
+F2a,WebKit,Interacción con la interfaz y comprobación del estado,Superada,movil presentation,webkit_f2a.log
+F2a,WebKit,Interfaz con operandos o variantes seleccionados por el guion,Superada,movil variants,webkit_f2a.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · continuidad,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · pestanas-y-cuota,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · novedad-y-repaso,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · cierres-i7c,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · pkm,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · global,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · accesibilidad,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · sin-red-y-arbol,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · repaso-espaciado,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · recurso-equivalencias,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · ilegible-y-lectura,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · migracion-1.5,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,ipad · migracion-1.6,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · continuidad,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · pestanas-y-cuota,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · novedad-y-repaso,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · cierres-i7c,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · pkm,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · global,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · accesibilidad,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · sin-red-y-arbol,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · repaso-espaciado,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · recurso-equivalencias,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · ilegible-y-lectura,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · migracion-1.5,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,pc · migracion-1.6,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · continuidad,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · pestanas-y-cuota,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · novedad-y-repaso,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · cierres-i7c,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · pkm,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · global,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · accesibilidad,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · sin-red-y-arbol,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · repaso-espaciado,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · recurso-equivalencias,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · ilegible-y-lectura,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · migracion-1.5,f1_integrada.log
+F1 transversal,Chromium,HTML definitivo; la preparación depende del caso,Superada,movil · migracion-1.6,f1_integrada.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,ipad · agotamiento,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,ipad · novedad-entre-objetivos,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,ipad · progreso-visible,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,ipad · investigacion-pendiente,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,pc · agotamiento,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,pc · novedad-entre-objetivos,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,pc · progreso-visible,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,pc · investigacion-pendiente,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,movil · agotamiento,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,movil · novedad-entre-objetivos,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,movil · progreso-visible,f1_referencia.log
+Referencia histórica,Chromium,HTML original de F1; reproducción deliberada de síntomas anteriores,Superada,movil · investigacion-pendiente,f1_referencia.log
+"F1c, interfaz","WebKit, iPad emulado",Selección F1c; incluye estados de investigación preparados,Superada,webkit accessibility,webkit_interfaz.log
+"F1c, interfaz","WebKit, iPad emulado",Selección F1c; incluye estados de investigación preparados,Superada,webkit novelty,webkit_interfaz.log
+"F1c, interfaz","WebKit, iPad emulado",Selección F1c; incluye estados de investigación preparados,Superada,webkit global_challenge,webkit_interfaz.log
+"F1c, interfaz","WebKit, iPad emulado",Selección F1c; incluye estados de investigación preparados,Superada,webkit nine_routes,webkit_interfaz.log
+"F1c, interfaz","WebKit, iPad emulado",Selección F1c; incluye estados de investigación preparados,Superada,webkit route_notes,webkit_interfaz.log
+HTTP local,chromium,HTML en su transporte real con recursos externos bloqueados,Superada,chromium http 156.0.8078.79,chromium_http.log
+Apertura file://,chromium,Navegación directa al documento desde disco,Limitación del entorno,ERR_BLOCKED_BY_ADMINISTRATOR antes del arranque; recorrido local pendiente en este navegador,chromium_file.log
+HTTP local,webkit,HTML en su transporte real con recursos externos bloqueados,Superada,webkit http 26.5,webkit_http.log
+Apertura file://,webkit,HTML en su transporte real con recursos externos bloqueados,Superada,webkit file 26.5,webkit_file.log
+Safari y Archivos,iPad físico,Equipo real,Pendiente,"VoiceOver, teclado en pantalla, persistencia al cerrar y reabrir, fichero y Safari",Lista manual de VALIDACION_FINAL.md
