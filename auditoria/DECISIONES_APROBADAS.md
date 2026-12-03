@@ -187,3 +187,17 @@ El profesor aprobó las siete propuestas para esta rama de revisión.
 | g | Ejecutar aceptación específica y regresión lógica y de navegador. |
 
 La aprobación final de la implementación corresponde al profesor y a ChatGPT.
+
+## F1b · Progreso visible y continuidad
+
+El profesor aprobó las siete propuestas sin modificaciones antes de implementar F1b.
+
+| Propuesta | Decisión aprobada |
+| --- | --- |
+| a | Mostrar el progreso de los 21 objetivos según los requisitos de dominio vigentes. |
+| b | Resumir los tres niveles de Mi progreso en español e inglés y mantener los requisitos específicos en el objetivo. |
+| c | Reconocer expresamente los objetivos históricos y mostrar solo destrezas demostradas. |
+| d | Detectar las interacciones guardadas de las nueve investigaciones desde la primera fase. |
+| e | Una recomendación principal de Nova con prioridad para ejercicio iniciado, microlección, investigación, error, sesión preparada, siguiente objetivo y cierre global. |
+| f | Ofrecer la misma continuación desde Inicio y el objetivo, recuperando el estado existente. |
+| g | Reproducir F1-03 y F1-04, ejecutar regresión y aceptación y someter la rama a validación antes de la fusión. |
