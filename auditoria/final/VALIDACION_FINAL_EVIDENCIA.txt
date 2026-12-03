@@ -1,0 +1,810 @@
+VALIDACIÓN FINAL · salidas de la ejecución conjunta
+
+[Entorno]
+v24.22.3
+Python 3.12.14
+Version 1.62.0
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+
+[Integridad y ascendencia]
+PASS ancestro 473163abf83c3632211bc47ffc4494231cbe3869
+PASS ancestro 3d9b100bc967a6a0d1225b2a0ce20c0b576c1417
+PASS ancestro 6615f138bf32dfc467cca304f75926c03e5f92d8
+PASS HTML F2a idéntico tras integrar. SHA-256 61d0c0eb46f4367bec63665a22e144a4c68de9dbdfddb82c1cc1261ec86f25b8
+PASS PKM 1082 bytes idénticos al original y F2. SHA-256 b51714ed6188171cbf09517cb49b5e5a7fcd76c07dca6fe55198b58300ef7495
+PASS registro íntegro de decisiones F1c y F2a
+PASS guiones, informes, matrices y evidencias conservados en el merge desde 473163abf83c3632211bc47ffc4494231cbe3869
+PASS guiones, informes, matrices y evidencias conservados en el merge desde 6615f138bf32dfc467cca304f75926c03e5f92d8
+
+[Instalación WebKit]
+Downloading WebKit 26.5 (playwright webkit v2336) from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2336/webkit-debian-13.zip
+WebKit 26.5 (playwright webkit v2336) downloaded to /workspace/work/validacion/motores/webkit-2336
+Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+FFmpeg (playwright ffmpeg v1011) downloaded to /workspace/work/validacion/motores/ffmpeg-1011
+
+[Bibliotecas Debian usadas por el proceso de WebKit]
+Inst liblzo2-2 (2.10-3+b1 Debian:13.8/stable [amd64])
+Inst libcairo-script-interpreter2 (1.18.4-1+b1 Debian:13.8/stable [amd64])
+Inst libgles2 (1.7.0-1+b2 Debian:13.8/stable [amd64])
+Inst libgraphene-1.0-0 (1.10.8-5 Debian:13.8/stable [amd64])
+Inst libgtk-4-common (4.18.6+ds-2 Debian:13.8/stable [all])
+Inst libgtk-4-1 (4.18.6+ds-2 Debian:13.8/stable [amd64])
+Inst libharfbuzz-icu0 (10.2.0-1+deb13u1 Debian:13.8/stable [amd64])
+Inst libhidapi-hidraw0 (0.14.0-1+b2 Debian:13.8/stable [amd64])
+Inst libhyphen0 (2.8.8-7+b2 Debian:13.8/stable [amd64])
+Inst libmanette-0.2-0 (0.2.12-1 Debian:13.8/stable [amd64])
+
+[Comprobación de las bibliotecas]
+PASS carga local libgtk-4.so.1
+PASS carga local libgraphene-1.0.so.0
+PASS carga local libharfbuzz-icu.so.0
+PASS carga local libmanette-0.2.so.0
+PASS carga local libhyphen.so.0
+PASS carga local libGLESv2.so.2
+
+[Arranque del motor]
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS arranque y renderizado WebKit 26.5
+
+[01-ejecutor.txt]
+Registros en /workspace/work/validacion/logs
+PASS logica
+
+[logica.log]
+✔ Cuadrículas completas, comprobación por enumeración de palabras y rotación (77.029468ms)
+✔ Los bancos de conteo conservan reserva después de la práctica y tras un fallo (48.31653ms)
+✔ Agotamiento real de la destreza pendiente: se informa y se puede seguir practicando (18.547848ms)
+✔ Cálculo equivalente, formatos, historial y crédito en los dos sentidos (6.151673ms)
+✔ Una tabla expone sus potencias y conserva demandas diferentes, incluso con igual resultado (7.664764ms)
+✔ Ejemplo retirado, cola pendiente y ejercicio equivalente en otra sesión (35.157812ms)
+✔ Parejas y saludos comparten el recuento; ida y vuelta sigue disponible (2.085818ms)
+✔ Recuperación acotada de generadores aleatorios: esquemas válidos y dos casos distintos por familia (58.9714ms)
+✔ Las 67 familias tienen práctica y microlección fuera de la reserva (1316.325672ms)
+✔ Objetivo incompleto de patrones tras agotar la práctica de predicción (78.275758ms)
+✔ Producto de factores iguales y verificación de una ley exponen el valor exacto (3.850365ms)
+✔ Un borrador de predicción no muestra la tabla de la solución (3.017259ms)
+✔ R1: la exposición de 2/3 a la cuarta depende de lo que se muestra (6.682056ms)
+✔ R1: resolver la comparación bloquea el cálculo, y el orden inverso acredita signos (4.871707ms)
+✔ R2: las conversiones pendientes con variantes inéditas ocupan las plazas disponibles (470.227333ms)
+✔ El generador PKM es idéntico al de main auditado (43.761189ms)
+✔ Los 21 objetivos comparten progreso inicial, parcial y completo (945.883456ms)
+✔ Reconocimiento histórico y requisitos adicionales (37.873009ms)
+✔ Nueve investigaciones: inicializar, interactuar, continuar y terminar (46.30139ms)
+✔ Nova conserva las colas y prioriza ejercicio, lección, investigación, error y sesión preparada (25.543334ms)
+✔ Las funciones de dominio, migración, evidencia y recompensa proceden de F1a (32.483692ms)
+✔ F2-01: las fracciones mostradas determinan una única respuesta en ambos idiomas (50.903685ms)
+✔ F2-01: matriz sintética de partidas antiguas, 2 variantes × 3 sesiones × 6 estados (1658.095445ms)
+✔ F2-04/08: repetición, migración demostrable y separación de logros y recuerdo (14.780659ms)
+✔ F2-06: dirección en suma y resta con cambio positivo, negativo o cero (14.168069ms)
+✔ F2-02/05/07/09 y errata: etiquetas, mínimos con condiciones y sensor ES/EN (4.916737ms)
+✔ F2-04: completar solo Equivalencias en el sexto espacio pendiente no otorga Paso a paso (138.672258ms)
+✔ El bloque PKM coincide byte por byte con el HTML auditado (27.176583ms)
+✔ Base auditada y generador PKM byte por byte (45.180909ms)
+✔ Migrar perfil ficticio 1.5 y recargar (97.56788ms)
+✔ Migrar perfil ficticio 1.6 y recargar (26.704242ms)
+✔ Bloqueo de lectura, JSON corrupto, cuota y conflicto entre pestañas (30.822038ms)
+✔ Validación anidada antes de sustituir (23.419759ms)
+✔ 67 familias × 13 mundos × 3 muestras y seis exploraciones: identidad y esquema (6184.112142ms)
+✔ Rutas 3×2 y 3×3, reservas y desafío practicado entre medias (21.247374ms)
+✔ Parser y condiciones de forma con oráculos racionales (13.562468ms)
+✔ Potencias, exponentes y base positiva o con signo explícito en ambos idiomas (134.609332ms)
+✔ Dominio, recuperación, asistencia, global y repaso a las 24 horas (880.362536ms)
+✔ Preferencias de cada modo, lección, ejemplo retirado y exploración enlazada (83.85134ms)
+✔ Novedad de ejemplos, banco agotado y límites del logro global (1669.143009ms)
+✔ Firmas históricas equivalentes conservan ambos créditos y bloquean otro (16.26365ms)
+✔ Reemplazo que falla conserva la última copia legible y la sesión en memoria (13.255807ms)
+✔ Operandos con igual resultado, operaciones conmutativas y representación (5.902177ms)
+✔ Borrador histórico de potencia con base 1 y exponente par abierto (12.44108ms)
+✔ I2a · secuencia de preferencias, progreso y navegación (111.782617ms)
+✔ 90 variantes, solución y ayudas (39.495999ms)
+✔ Ejemplo independiente y reserva de ambas incógnitas (51.276974ms)
+✔ Feedback ES/EN y ambigüedad (7.359471ms)
+✔ Microlección: error, dos pistas, solución y nueva variante (13.212118ms)
+✔ Desafío autónomo, asistido y refuerzo (46.802312ms)
+✔ Conservación de práctica y nuevo ejercicio tras solución (11.538505ms)
+✔ Compatibilidad sin mathData y resto de familias (22.109285ms)
+✔ Revisión visual: feedback antes del dibujo y solución sin penalización visual (9.223417ms)
+✔ 90 variantes de práctica: iniciar microlección no cambia borrador ni novedad (275.300211ms)
+✔ Entradas según el tipo sin restringir equivalencias (29.326396ms)
+✔ Recta: descripción distingue posición, no da fracción resuelta (24.64463ms)
+✔ Error de formato sin intento y título localizado (26.261659ms)
+✔ Feedback, ayuda y dominio preservados (12.802172ms)
+✔ Árboles: banco exhaustivo por tamaños, restricción y mundos (48.189515ms)
+✔ Firmas históricas y ausencia de novedad por contexto (23.018428ms)
+✔ Práctica exige completar ramas, conserva borradores y no concede dominio (16.204442ms)
+✔ Desafío sin árbol resuelto, organizador no penaliza (6.686863ms)
+✔ Elección de método: 4 estructuras y respuestas justificadas (5.866811ms)
+✔ Microlección independiente, feedback y ayudas ES/EN (8.753169ms)
+✔ 96 estructuras de método en 13 mundos, ejemplo de contraste (27.836292ms)
+✔ Ramas variables, nunca prohibidas, sin cambiar firmas ni borradores anteriores (5.602066ms)
+✔ Ejemplo visual plegable, tabla de parejas y ausencia de solución previa en Desafío (8.265037ms)
+✔ Códigos: 42 estructuras, 13 contextos, peor caso y cero inicial (147.696842ms)
+✔ Parejas e ida y vuelta: 56 estructuras en 13 mundos, oráculo por enumeración (45.679361ms)
+✔ Firmas históricas: ni tema ni peor caso generan una firma nueva (5.427227ms)
+✔ Errores típicos de códigos, parejas, encuentros y ambigüedad (6.218286ms)
+✔ Microlecciones nuevas: ejemplo independiente, apoyo graduado y reintento (13.968154ms)
+✔ Desafío numérico y análisis de error: sin dibujo previo, organizador no penaliza (6.745122ms)
+✔ Tabla: 12 elecciones ordenadas frente a 6 parejas, diagonal excluida (3.337577ms)
+✔ Novedad entre análisis y recuento con los mismos participantes (7.310611ms)
+✔ Divisores: 36 números en 13 contextos, oráculo independiente (49.033633ms)
+✔ Rectángulos: enumeración por vértices, 36 orientaciones y 13 mundos (45.089352ms)
+✔ Divisores: sobrantes, olvidados, repetidos y cuadrados perfectos (3.395771ms)
+✔ Rectángulos: solo casillas, solo cuadrados y exclusión de cuadrados (3.272925ms)
+✔ Microlección de divisores: árbol, tabla de potencias y prueba guiada independiente (49.453521ms)
+✔ Rectángulos: herramienta guiada, conservación de selección y desafío sin tabla (12.973254ms)
+✔ Novedad de rectángulos rotados y firmas históricas (7.163034ms)
+✔ Validación de controles guardados y ejemplos ES/EN (4.695985ms)
+✔ Posición del rectángulo: coordenadas visibles desde 1, límites y ajuste al cambiar tamaño (4.191507ms)
+✔ Caminos: 12 dimensiones en 13 contextos, enumeración de secuencias (34.158316ms)
+✔ Caminos guiados: anotaciones sin resolver, desafío solo cuadrícula (34.45093ms)
+✔ Saludo: cinco fases, sin regla antes de generalizar y aplicación (12.856609ms)
+✔ Saludos: enumeración de parejas, contextos y explicación (6.273033ms)
+✔ Validación de anotaciones y marcas; rotación de rutas sin doble dominio (3.445952ms)
+✔ Exploración anterior de tres preguntas conserva esquema; microlecciones nuevas independientes (9.861472ms)
+✔ Amplificar: exhaustivo por signos, impropias y posición del hueco (65.765762ms)
+✔ Simplificación: oráculo independiente, 1000 muestras y signos (52.728081ms)
+✔ Hueco: fracción completa correcta no gasta intento; error matemático sí (31.274744ms)
+✔ Simplificar: forma, signo, pistas, solución de microlección (12.77037ms)
+✔ Comprensión: 63 estructuras, 819 invocaciones, distractores y temas (33.128838ms)
+✔ Construcción: seis novenos en cualquier posición; alternativa numérica y rechazo (3.01673ms)
+✔ Nuevo Desafío: los tres componentes necesarios, 3/3 sin ayudas (4.838407ms)
+✔ Dominio prospectivo: conservar objetivo histórico y no conceder comprensión sin evidencia (4.318157ms)
+✔ Novedad, mundos y refuerzo de comprensión conservando borrador (8.810152ms)
+✔ Investigación: cuatro casos, predicción, agrupación, regla, aplicación y cambio de idioma (10.801966ms)
+✔ Explorador libre: 12 referencias, conservación e independencia (4.718379ms)
+✔ Migración y rechazo de datos nuevos inválidos (8.388692ms)
+✔ Geometría: 167 estructuras × 13 mundos; igualdad de áreas, construcción y regiones desiguales (87.324628ms)
+✔ Aplicación y referencia: oráculo independiente, resultados propios, impropios y enteros, 13 mundos (163.943702ms)
+✔ Generador real: 3 familias × 13 mundos × 80 muestras, banco nuevo y fuentes históricas minoritarias (81.61321ms)
+✔ Feedback: inversión, partes sin colorear, un solo término, falsa unidad, equivalentes y forma (5.745341ms)
+✔ Aplicación: distinguir reparto invertido, unidad A/B, diferencia y parte unitaria (6.605325ms)
+✔ Construcción: 5/4 en dos unidades, posiciones arbitrarias, entrada equivalente y rechazo de incoherencias (7.483058ms)
+✔ Microlecciones: ejemplos independientes del mismo tipo, ayudas y reintentos sin dominio (19.915873ms)
+✔ Desafío: tres destrezas, sin ayuda, error no concede dominio, ronda autónoma sí (28.636922ms)
+✔ Dominio prospectivo: migrar partidas completas, conservar aciertos parciales y exigir aplicación nueva (3.516975ms)
+✔ Temas, identidad matemática, borrador histórico y novedad sin reiniciar (8.008543ms)
+✔ Investigación: tres casos completos, manipulación, predicciones incorrectas, aplicación y retorno (11.861582ms)
+✔ Escala de barras, independencia de la investigación de I4a y del borrador de práctica (4.833107ms)
+✔ Guardado: rechazo de preguntas, selecciones, dominio y fases manipuladas (4.525885ms)
+✔ Restauración real al arrancar: investigación I4b, idioma, fase y borrador (4.224619ms)
+✔ Textos de representación: una parte en singular y unidad explícita (1.937845ms)
+✔ Banco exhaustivo: cuatro familias y compatibilidad histórica; oráculo racional independiente (236.670651ms)
+✔ Generador real: cuatro familias × 13 mundos × 80 muestras; representaciones ES/EN (410.803277ms)
+✔ La figura importa: misma fracción con magnitudes distintas, misma magnitud con fracciones distintas (4.535861ms)
+✔ Particiones de área y triángulos: áreas reales y grupos numerados (46.190174ms)
+✔ Área libre y continuidad: formas distintas válidas, casillas aisladas solo si se permite (3.591389ms)
+✔ Inclusión y reducción: área correcta pero posición errónea (2.775368ms)
+✔ Subdivisión exacta: 5/3 → 3/4, particiones equivalentes y conservación de longitud (31.40114ms)
+✔ Transformación de áreas y décimos: no confundir unidad con objetivo; integrar quinta familia (16.30474ms)
+✔ Feedback diferenciado: seis errores típicos (2.215265ms)
+✔ Soluciones visuales: partición, segunda pista sin resultado, escala fija y subdivisión (3.429973ms)
+✔ Microlecciones: ejemplos independientes, pistas, solución y reintento sin dominio (62.515ms)
+✔ Desafío: cuatro destrezas, geometría y subdivisión obligatorias; dominio sin ayuda (140.928123ms)
+✔ Migración prospectiva: objetivo histórico de cinco familias y progreso parcial (5.493185ms)
+✔ Identidad matemática y alias históricos, incluida transformación de áreas (4.332344ms)
+✔ Cuatro investigaciones: predicción, reintentos, reconstrucción, subdivisión, síntesis y transferencia (13.892846ms)
+✔ Cambio de gustos: conservar borrador, geometría y necesidad de subdividir (22.498295ms)
+✔ Guardado anidado: rechazar fase, resultados, subdivisión, celdas y datos inválidos (7.289434ms)
+✔ Exploración histórica a medias: recuperar sin sustituir sus preguntas (3.57401ms)
+✔ Arranque simulado desde el almacenamiento: investigación I4c, idioma, partición, borrador e independencia de I4a/I4b (8.463912ms)
+✔ Presentación de longitud: escala basada en dato público, límites originales y respuesta única (2.287616ms)
+✔ Investigación y triángulo: modelo compacto, sin duplicados ni resultado prematuro (2.960642ms)
+✔ Banco completo: cuatro familias, oráculo racional y redondeo por enteros (493.613588ms)
+✔ Generación real: 4 familias × 13 mundos × 20 muestras, identidad y traducción (948.711638ms)
+✔ Decimales exactos: signo, ceros, cuatro cifras, propios, impropios y enteros (14.366315ms)
+✔ Representar décimas y centésimas: lectura de positivos y negativos, construcción y control alternativo (8.838946ms)
+✔ Siete relaciones de unidades, ambos sentidos y valores respecto de una unidad (8.944689ms)
+✔ Porcentaje: cuatro direcciones, interpretación de parte y total, más del 100 y fracciones de centésima (7.681529ms)
+✔ Exactitud: 3/8, 5/6, 7/16, aproximaciones de divisiones que terminan y restos repetidos (10.167989ms)
+✔ Generación de exactitud equilibrada sin resolver por longitud del decimal (416.566384ms)
+✔ Feedback específico de errores de signo, inversa, coma, unidad y porcentaje (7.58408ms)
+✔ Identidad y novedad: cambio de tema, fracciones equivalentes, cantidades escaladas y alias históricos en ambos sentidos (6.467915ms)
+✔ Desafío: dos rondas de tres, seis destrezas, primer intento y nuevas estructuras (67.575357ms)
+✔ Error y ayuda: ni un acierto repetido ni la práctica completan una dirección (113.944034ms)
+✔ Migración prospectiva: conservar objetivo histórico y reconocer direcciones históricas verificables (5.096456ms)
+✔ Microlecciones: ejemplo independiente de la misma modalidad, ayuda, solución y reintento (119.278216ms)
+✔ Cambio de gustos e idioma: conservar trabajo empezado y dirección exigida (31.911741ms)
+✔ Investigación: cuatro casos, predicción, partición, nueva unidad, transferencia y síntesis (37.034007ms)
+✔ Validación de datos: rechazar respuestas y estados alterados sin perder borradores (82.897457ms)
+✔ Fuentes anteriores conservadas, sin alterar la identidad matemática (2.585616ms)
+✔ Arranque simulado: investigación I4d, borrador, particiones y tres investigaciones anteriores independientes (76.630034ms)
+✔ Revisión de capturas: la partición conserva tamaño, posición y región coloreada (4.591488ms)
+✔ Revisión de capturas: simplificación explicada, orden de modelos y recta ampliada (5.815435ms)
+✔ Revisión de capturas: sentido de la centésima, período explícito y contexto (3.410244ms)
+✔ Banco completo: oráculo por productos cruzados, seis escalas, extremos y cero (822.394335ms)
+✔ Generación real y traducción, 2 familias × 13 mundos × 40 muestras (1215.621326ms)
+✔ Lectura, equivalencias, diagnóstico y escala no unitaria (7.337976ms)
+✔ Antes de comprobar: ninguna coordenada de respuesta, etiquetas accesibles y pista visual (5.530172ms)
+✔ Firmas inversas y temáticas: no generan novedad ni por ejemplo ni por práctica (5.078116ms)
+✔ Desafío: tres destrezas, primer intento, transferencia y refuerzo (117.232516ms)
+✔ Ayuda, repetición y práctica no completan dominio (93.818091ms)
+✔ Migración prospectiva de objetivos completos y parciales (4.54775ms)
+✔ Microlecciones, selección conservada y rechazo de estados inválidos (46.816202ms)
+✔ Revisión visual: ejemplo introductorio, escala fácil y datos independientes (106.011976ms)
+✔ Revisión visual: explicación decimal coherente, no anticipación y solución gráfica (3.336971ms)
+✔ Revisión visual: resumen breve, sin duplicar objetivo ni nota de formato (63.505329ms)
+✔ Banco exhaustivo: oráculo independiente, representaciones, signos y variantes (721.678332ms)
+✔ Generación real ES/EN: tres familias × trece modos × veinte muestras (788.878419ms)
+✔ Igualdad real: equivalentes fraccionarios, decimal y signos; no doble evidencia (4.539683ms)
+✔ Comparación exacta de densidad: extremos, equivalencias y muestras próximas (245.404831ms)
+✔ Densidad: subdivisión y equivalencias producen ejemplos diferentes de la media (3.055289ms)
+✔ Ordenación construida: selección incompleta, quitar, error y reintento (25.582133ms)
+✔ Novedad de comparación inversa, formatos, modos, ordenación y alias históricos (4.488323ms)
+✔ Desafío: las tres destrezas, sin ayuda y refuerzo de la que falta (95.028062ms)
+✔ Práctica, pistas y preguntas de estrategia no generan dominio autónomo (129.896196ms)
+✔ Microlecciones independientes; ayudas con recta, sin revelar orden antes de desafío (118.288758ms)
+✔ Investigación: cuatro casos, respuesta real no media, zoom, predicción y transferencia (9.793567ms)
+✔ Guardado real de investigación y ordenación independientes; idioma y gustos (16.439047ms)
+✔ Compatibilidad histórica: exploración y ordenación de elección múltiple (6.246122ms)
+✔ Rechazo de borradores, evidencias y estados de investigación incoherentes (9.07203ms)
+✔ I5a: singular y eje común sin modificar la escala ni la firma (4.053895ms)
+✔ Revisión visual: la igualdad siempre compara dos escrituras diferentes; conservar preguntas antiguas (84.14809ms)
+✔ Revisión visual: huecos inequívocos, números originales y conversiones asociadas (4.624354ms)
+✔ Revisión visual: la respuesta real precede a otros ejemplos de densidad (3.858108ms)
+✔ Revisión visual: instrucción y recuento de marcas en ambas subdivisiones (3.298343ms)
+✔ Banco exhaustivo: oráculo independiente, formato, signo, cero y simetría (2421.962641ms)
+✔ Generación real ES/EN: tres familias y trece modos temáticos (1446.317518ms)
+✔ Opuesto, absoluto y cero: equivalencias y contraste real (14.934166ms)
+✔ Distancia y desplazamiento: mismo lado, signos opuestos, cero y coincidentes (10.368566ms)
+✔ Unidades: aceptar opcionales correctas y no gastar intento en formato (209.240734ms)
+✔ Feedback: mantener signo, inverso, magnitud, suma de absolutos y orientación (6.67716ms)
+✔ Representación: recta común, simetría, segmentos y flecha sin entregar el resultado antes (8.467044ms)
+✔ Identidad matemática: representaciones, temas, orden de extremos, modalidades y alias históricos (10.500179ms)
+✔ Desafío: seis destrezas en dos rondas, primer intento y repaso focalizado (189.352949ms)
+✔ Práctica, ayuda, diagnóstico y repetición no otorgan dominio nuevo (220.618511ms)
+✔ Microlecciones: ejemplos independientes, signos contrastados y ayudas graduadas (271.930432ms)
+✔ Exploración integrada: predicción, cero, cambio de lado y borrador conservado (27.282428ms)
+✔ Migración prospectiva: objetivo histórico completo y aciertos parciales verificables (4.165782ms)
+✔ Cambio de temática: conservar tarea empezada y destreza de desafío (32.362247ms)
+✔ Validación de respaldo: rechazar datos de pregunta y laboratorio incoherentes (26.683216ms)
+✔ Ajuste visual: decimales exactos y métodos alternativos de distancia (3.196861ms)
+✔ Ajuste visual: etiquetas dobles sin modificar opciones guardadas (6.941258ms)
+✔ Ajuste visual: predicción, cero y pistas específicas (15.856964ms)
+✔ Ajuste visual: progreso sin lista duplicada y recta coincidente única (7.770965ms)
+✔ fresh (27.31009ms)
+✔ math (25.594901ms)
+✔ all modes (33.587539ms)
+✔ rounds (154.440524ms)
+✔ explore (7.696416ms)
+✔ lesson (29.00954ms)
+✔ Oráculo independiente para el banco completo (3158.511771ms)
+✔ Identidad por datos exactos: idioma, tema, notación y modalidades (5.94186ms)
+✔ Cuatro reglas, cero y equivalencia no tautológica (3.159961ms)
+✔ Formato y unidades: no consumir intento matemático (70.414374ms)
+✔ Laboratorio: seis combinaciones, predicción, reinicio y borrador (37.777277ms)
+✔ Migración: objetivo antiguo y sesión 13 sin atribuir nuevas destrezas (10.041774ms)
+✔ Investigación: un identificador histórico y sin duplicación del logro (27.019302ms)
+✔ Cambio de temática: conserva destreza de una pregunta sin empezar (54.61599ms)
+✔ No atribuir dominio con pistas ni con ejercicio ya visto (3.717504ms)
+✔ Validación de respuestas y datos manipulados (3.351756ms)
+✔ Recta antes y después; desafío no adelanta resultado (3.268942ms)
+✔ Banco completo: aritmética exacta, seis destrezas, signos y decimales (331.325002ms)
+✔ Generación real: tres familias y trece modos, textos y datos válidos (2073.810385ms)
+✔ Denominadores alternativos, equivalencias y forma (7.75475ms)
+✔ Decimal exacto, ceros, reagrupación y signos (4.819309ms)
+✔ Barras de varias unidades, recta y ayuda intermedia (9.336096ms)
+✔ Novedad por operandos, no tema, modo ni orden de suma (5.349167ms)
+✔ Desafío: dos rondas, seis destrezas y sin dominio prematuro (46.606203ms)
+✔ Ayuda, modalidad intermedia y práctica no acreditan dominio (2.868228ms)
+✔ Migración prospectiva de objetivo completo y parcial (3.493429ms)
+✔ Microlección, ejemplo independiente, borrador y refuerzo (44.377395ms)
+✔ Formato y unidades, respuesta equivalente y feedback (2.912904ms)
+✔ Guardado: datos manipulados, temática y conservación de destreza (54.212294ms)
+✔ I5e-R2 · Dos equivalencias independientes en pistas y soluciones intermedias (4.035212ms)
+✔ I5e-R3 · Justificar el denominador elegido antes de mostrar el mínimo, incluso en repaso (4.134997ms)
+✔ I5e-R4 · Ejemplos decimales no triviales y con distinta precisión (170.732739ms)
+✔ I5e-R5 · Recursos plegables, ayuda específica ausente del desafío (2.776361ms)
+✔ I5e-R6 · Signos, opuesto y valor absoluto sin resultado prematuro (2.725172ms)
+✔ Generadores: seis familias, 13 modos, exactitud y variedad (324.605841ms)
+✔ Paréntesis: seis estructuras, enteros, negativos, decimal y anidación (21.88198ms)
+✔ Estrategia: tres posiciones, cancelación, entero y resultado equivalente (2.927968ms)
+✔ Diagnóstico: cuatro errores plausibles, forma original y corrección (4.093024ms)
+✔ Cambios: tres incógnitas, signos, unidad, esquema sin respuesta (2.698969ms)
+✔ Estimación: referencias 0, mitad, unidad, tres opciones y resta (4.146527ms)
+✔ Novedad histórica: misma matemática en tema, formato y modalidad (3.500843ms)
+✔ Desafío: tres destrezas por objetivo, solo pendientes y avance (16.044136ms)
+✔ Ayuda, error previo y repaso no conceden evidencia autónoma repetida (2.585559ms)
+✔ Microlecciones breves, ejemplos distintos y borrador conservado (17.462916ms)
+✔ Compatibilidad histórica y rechazo de datos alterados (6.441006ms)
+✔ Estimación con referencias sencillas y reflexión opcional plegada (2.113397ms)
+✔ Oráculo entero independiente: productos cruzados de seis estructuras (57.651944ms)
+✔ Generadores: tres familias, temas, cálculo por productos cruzados y traducción (260.047041ms)
+✔ Simplificación cruzada y fracciones equivalentes (20.510807ms)
+✔ Decimales: coma, punto, signo, ceros iniciales y fracciones (3.396062ms)
+✔ Efecto: cero, unidad, reducción, ampliación y factor negativo (3.920915ms)
+✔ Signos: 27 ternas incluyendo el cero y las tres cantidades de negativos (3.624875ms)
+✔ Novedad histórica, conmutatividad y cambio de tema/formato (4.410817ms)
+✔ Explorador: no revela antes de predecir, conserva elección y reinicia al cambiar factor (12.821214ms)
+✔ Dominio: ronda de tres, solo pendientes, avance y progreso anterior (11.182107ms)
+✔ Microlecciones independientes, guardado de borrador y traducción (6.523149ms)
+✔ Partidas históricas válidas y rechazo de manipulación (5.37053ms)
+✔ Ayuda, error anterior y pregunta repetida no dan dominio (1.959117ms)
+✔ Generadores, mundo, traducciones y oráculo racional independiente (309.944243ms)
+✔ Cuatro casos del cero y elecciones únicas (28.094543ms)
+✔ Fracciones equivalentes, signo, decimales y divisor no unitario (4.589948ms)
+✔ Medida exacta, tramos completos y reparto con unidades (3.938597ms)
+✔ Lecciones, borrador e idioma (21.394351ms)
+✔ Dominio en dos rondas: tres y dos, solo pendientes (11.37723ms)
+✔ Investigación guardable, recta después de comprobar y sin dominio (14.026743ms)
+✔ Historial: cociente ordenado, representación equivalente, pregunta manipulada (2.980085ms)
+✔ Ayuda y repetición no acreditan dominio (2.98788ms)
+✔ Partidas históricas válidas y dominio conservado (4.798608ms)
+✔ Predicción con recta sin solución y novedad de inversos mostrados (37.004735ms)
+✔ I6b ajuste visual: tramos, resto exacto, etiquetas, unidades y ES/EN (10.170568ms)
+✔ Generadores, mundos, ES/EN y oráculo independiente (278.731109ms)
+✔ Jerarquía, orden de izquierda a derecha y paréntesis (28.147981ms)
+✔ Fracción de cantidad, unidad y cambio de referencia (3.732472ms)
+✔ Cuatro operaciones correctas y novedad entre elección y cálculo (7.239588ms)
+✔ Lecciones, ejemplos distintos, borrador e idioma (15.312997ms)
+✔ Dominio en dos rondas, tres y una, cierre de objetivo (11.184108ms)
+✔ Ayuda, repetición y partidas anteriores (2.856523ms)
+✔ Manipulación de respuesta y firma no válida (3.180512ms)
+✔ Objetivo visible con cuatro destrezas (3.3135ms)
+✔ Historial decimal válido y formato de signos (4.680898ms)
+✔ I6c-R1 · Grabación completa y fragmentos, incluso en sesión guardada ES/EN (2.156073ms)
+✔ I6c-R2 · Cuatro etiquetas reales y estado de cada destreza ES/EN (2.38655ms)
+✔ I6c-R3 · Título general y título específico según la referencia ES/EN (2.173223ms)
+✔ I7a: banco exacto y bilingüe (487.179962ms)
+✔ I7a: signos, cero, uno y bases especiales (23.404743ms)
+✔ I7a: formato, ejemplos independientes, historial (63.159578ms)
+✔ I7a: cinco destrezas en dos rondas (31.176338ms)
+✔ I7a: migración y rechazo de manipulación (3.548335ms)
+✔ I7a: etiquetas en menú y sin solución antes de comprobar (14.906104ms)
+✔ I7a: pistas, práctica, error y repetición no acreditan destreza (2.321446ms)
+✔ I7a: contraste de signos y decimal exacto, sin repetir por formato (2.359146ms)
+✔ I7a: contextos y borrador conservado al cambiar idioma y mundo (13.116161ms)
+✔ I7a-R1: diagnóstico ambiguo y dos errores distinguibles ES/EN (2.750747ms)
+✔ I7b: generadores, datos, traducción y respuesta (237.748174ms)
+✔ I7b: cinco propiedades, signos y cero (27.49511ms)
+✔ I7b: huecos, cálculo exacto y expansión (6.370506ms)
+✔ I7b: diagnóstico correcto, falso, suma y elección (4.857109ms)
+✔ I7b: novedad por operandos, no tema, modo u orden (3.355862ms)
+✔ I7b: seis destrezas en dos rondas y menú (23.031126ms)
+✔ I7b: ejemplos independientes, historial y restauración (21.178359ms)
+✔ I7b: validación de datos y ayuda sin dominio (2.875397ms)
+✔ I7b: elección inequívoca y novedad cruzada con diagnóstico (3.140317ms)
+✔ I7b: feedback de error y representación no duplicada (4.99004ms)
+✔ I7b: reglas generales, comprobación y diagnóstico sin crédito por cálculo o azar (17.454435ms)
+✔ I7b: oráculo exhaustivo de productos cruzados enteros y distractores (31.833405ms)
+✔ I7b-R1: conservar colores y cancelar factores individuales (3.190901ms)
+✔ I7c generadores y oráculo racional (1661.370381ms)
+✔ I7c raíces exactas, decimal, inversa, cero y signo (22.981459ms)
+✔ I7c exploración conectada y guardable (6.364651ms)
+✔ I7c dominio en dos rondas y estimación independiente (40.327912ms)
+✔ I7c novedad entre formatos y modalidades (2.772112ms)
+✔ I7c histórico completo y parcial (3.32018ms)
+✔ I7c microlección, ejemplo distinto y menús (37.900598ms)
+✔ I7c detectar datos alterados, respuesta y formato (3.16165ms)
+✔ I7c: crédito excluye casos triviales e inversa (24.55335ms)
+✔ I7c: una potencia mostrada en la tabla no es evidencia nueva (4.900328ms)
+✔ I7c: unidades, ayuda visual y estimación (6.205976ms)
+✔ I7c: modelo interactivo conserva borrador y reserva ejemplo (13.153878ms)
+✔ I7c: estimación sin errores pendientes ni dominio (6.470299ms)
+✔ I7c-R1 · radical MathML, cociente y signo exterior (2.262243ms)
+✔ I7c-R2/R5 · procedimientos exactos en ambas lenguas (3.563921ms)
+✔ I7c-R3/R7 · unidad, escala común, bloques y metros (3.264017ms)
+✔ I7c-R4 · pistas distintas, sin descubrir lado ni solución (11.392935ms)
+✔ I7c-R6 · radicando y fracción renderizada (4.093023ms)
+✔ I7c-R8/R9 · fases, cierre y navegación (6.884923ms)
+ℹ tests 335
+ℹ suites 0
+ℹ pass 335
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43130.934568
+
+[02-ejecutor.txt]
+Registros en /workspace/work/validacion/logs
+PASS i1_navegador
+PASS i2a_navegador
+PASS i2b_navegador
+PASS i2c_navegador
+PASS i3a_navegador
+PASS i3b_navegador
+PASS i3c_navegador
+PASS i3d_navegador
+PASS i4a_navegador
+PASS i4b_navegador
+PASS i4c_navegador
+PASS i4d_navegador
+PASS i5a_navegador
+PASS i5b_navegador
+PASS i5c_navegador
+PASS i5d_navegador
+PASS i5e_navegador
+PASS i5f_navegador
+PASS i6a_navegador
+PASS i6b_navegador
+PASS i6c_navegador
+PASS i7a_navegador
+PASS i7b_navegador
+PASS i7c_navegador
+PASS f1a_navegador
+PASS f1b_navegador
+PASS f2a_navegador
+PASS f1_integrada
+PASS f1_referencia
+PASS chromium_http
+FAIL chromium_file (/workspace/work/validacion/logs/chromium_file.log)
+
+[i1_navegador.log]
+Chromium 156.0.8078.79
+PASS iPad emulado · preferencias y respaldo
+PASS iPad emulado · parser y potencias
+PASS iPad emulado · almacenamiento
+PASS iPad emulado · novedad y repaso
+PASS iPad emulado · v1.5
+PASS iPad emulado · v1.6
+PASS Escritorio · preferencias y respaldo
+PASS Escritorio · parser y potencias
+PASS Escritorio · almacenamiento
+PASS Escritorio · novedad y repaso
+PASS Escritorio · v1.5
+PASS Escritorio · v1.6
+
+[i2a_navegador.log]
+PASS ipad: modos, objetivos, borrador, historial y diseño sin desbordamiento
+PASS movil: modos, objetivos, borrador, historial y diseño sin desbordamiento
+PASS pc: modos, objetivos, borrador, historial y diseño sin desbordamiento
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i2a
+
+[i2b_navegador.log]
+PASS ipad: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio
+PASS movil: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio
+PASS pc: microlección, ayuda, idioma, borrador, solución, refuerzo y dominio
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i2b
+
+[i2c_navegador.log]
+PASS ipad: teclado, foco, avisos, recta, piezas, entradas, letra grande
+PASS movil: teclado, foco, avisos, recta, piezas, entradas, letra grande
+PASS pc: teclado, foco, avisos, recta, piezas, entradas, letra grande
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i2c
+
+[i3a_navegador.log]
+PASS ipad: microlección, ramas, restricciones, novedad, organización, método y guardado
+PASS movil: microlección, ramas, restricciones, novedad, organización, método y guardado
+PASS pc: microlección, ramas, restricciones, novedad, organización, método y guardado
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i3a
+
+[i3b_navegador.log]
+PASS ipad: códigos, peor caso, parejas, diagnóstico, ayudas y novedad
+PASS movil: códigos, peor caso, parejas, diagnóstico, ayudas y novedad
+PASS pc: códigos, peor caso, parejas, diagnóstico, ayudas y novedad
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i3b
+
+[i3c_navegador.log]
+PASS ipad: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado
+PASS movil: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado
+PASS pc: divisores, factorización, posiciones, tabla de tamaños, novedad y guardado
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i3c
+
+[i3d_navegador.log]
+PASS ipad: rutas, anotaciones, desafío, cinco fases, idioma y guardado
+PASS movil: rutas, anotaciones, desafío, cinco fases, idioma y guardado
+PASS pc: rutas, anotaciones, desafío, cinco fases, idioma y guardado
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i3d
+
+[i4a_navegador.log]
+PASS ipad: formato, signos, simplificación, construcción, dominio, investigación y guardado
+PASS movil: formato, signos, simplificación, construcción, dominio, investigación y guardado
+PASS pc: formato, signos, simplificación, construcción, dominio, investigación y guardado
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i4a
+
+[i4b_navegador.log]
+PASS ipad: áreas, construcción, aplicación, referencia, dominio, investigación y guardado
+PASS movil: áreas, construcción, aplicación, referencia, dominio, investigación y guardado
+PASS pc: áreas, construcción, aplicación, referencia, dominio, investigación y guardado
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i4b
+
+[i4c_navegador.log]
+PASS ipad: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado
+PASS movil: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado
+PASS pc: longitudes, áreas, geometría, subdivisión, dominio, investigación y guardado
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i4c
+
+[i4d_navegador.log]
+PASS ipad: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo
+PASS movil: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo
+PASS pc: representaciones, unidades, porcentajes, exactitud, seis destrezas, investigación y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i4d
+
+[i5a_navegador.log]
+PASS ipad: escalas, selección, ayudas, dominio y respaldo
+PASS pc: escalas, selección, ayudas, dominio y respaldo
+PASS movil: escalas, selección, ayudas, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i5a
+
+[i5b_navegador.log]
+PASS ipad: comparación, orden, densidad, investigación, dominio y respaldo
+PASS pc: comparación, orden, densidad, investigación, dominio y respaldo
+PASS movil: comparación, orden, densidad, investigación, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i5b
+
+[i5c_navegador.log]
+PASS ipad: opuesto, valor absoluto, distancia, simetría, dominio y respaldo
+PASS pc: opuesto, valor absoluto, distancia, simetría, dominio y respaldo
+PASS movil: opuesto, valor absoluto, distancia, simetría, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i5c
+
+[i5d_navegador.log]
+PASS ipad: signos, cambios, investigación, dominio y respaldo
+PASS pc: signos, cambios, investigación, dominio y respaldo
+PASS movil: signos, cambios, investigación, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i5d
+
+[i5e_navegador.log]
+PASS ipad: fracciones, decimales, ayudas, dominio y respaldo
+PASS pc: fracciones, decimales, ayudas, dominio y respaldo
+PASS movil: fracciones, decimales, ayudas, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i5e
+
+[i5f_navegador.log]
+PASS ipad: estrategias, errores, cambios, estimación, dominio y respaldo
+PASS pc: estrategias, errores, cambios, estimación, dominio y respaldo
+PASS movil: estrategias, errores, cambios, estimación, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i5f
+
+[i6a_navegador.log]
+PASS ipad: producto, predicción, signos, dominio y respaldo
+PASS pc: producto, predicción, signos, dominio y respaldo
+PASS movil: producto, predicción, signos, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i6a
+
+[i6b_navegador.log]
+PASS ipad: inversos, división, cero, predicción, dominio y respaldo
+PASS pc: inversos, división, cero, predicción, dominio y respaldo
+PASS movil: inversos, división, cero, predicción, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i6b
+
+[i6c_navegador.log]
+PASS ipad: jerarquía, referencias, modelo, dominio y respaldo
+PASS pc: jerarquía, referencias, modelo, dominio y respaldo
+PASS movil: jerarquía, referencias, modelo, dominio y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i6c
+
+[i7a_navegador.log]
+PASS ipad: potencias, signos, cinco destrezas y respaldo
+PASS pc: potencias, signos, cinco destrezas y respaldo
+PASS movil: potencias, signos, cinco destrezas y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i7a
+
+[i7b_navegador.log]
+PASS ipad: propiedades, seis destrezas y respaldo
+PASS pc: propiedades, seis destrezas y respaldo
+PASS movil: propiedades, seis destrezas y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i7b
+
+[i7c_navegador.log]
+PASS ipad: patrones, raíces, investigación, cinco destrezas y respaldo
+PASS pc: patrones, raíces, investigación, cinco destrezas y respaldo
+PASS movil: patrones, raíces, investigación, cinco destrezas y respaldo
+Capturas: /workspace/work/validacion/ejecucion/auditoria/capturas/i7c
+
+[f1a_navegador.log]
+PKM · 1082 bytes · SHA-256 b51714ed6188171cbf09517cb49b5e5a7fcd76c07dca6fe55198b58300ef7495
+156.0.8078.79 61d0c0eb46f4367bec63665a22e144a4c68de9dbdfddb82c1cc1261ec86f25b8
+  F1-01 reproducido: [(2, 2), (2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (3, 5), (4, 4), (4, 5)] agotadas al practicar
+PASS iPad caminos
+PASS iPad anotaciones
+PASS iPad ida
+PASS iPad vuelta
+  Continuar con temas abiertos: y=1085, viewport=1180
+  tres sesiones iniciadas, microlección, preferencias visuales y recarga
+PASS iPad continuidad
+PASS iPad global_18
+PASS iPad errores
+PASS iPad espaciado
+PASS iPad historica_15
+PASS iPad historica_16
+  F1-01 reproducido: [(2, 2), (2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (3, 5), (4, 4), (4, 5)] agotadas al practicar
+PASS PC caminos
+PASS PC anotaciones
+PASS PC ida
+PASS PC vuelta
+  Continuar con temas abiertos: y=1041, viewport=800
+  tres sesiones iniciadas, microlección, preferencias visuales y recarga
+PASS PC continuidad
+PASS PC global_18
+PASS PC errores
+PASS PC espaciado
+PASS PC historica_15
+PASS PC historica_16
+  F1-01 reproducido: [(2, 2), (2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (3, 5), (4, 4), (4, 5)] agotadas al practicar
+PASS móvil caminos
+PASS móvil anotaciones
+PASS móvil ida
+PASS móvil vuelta
+  Continuar con temas abiertos: y=1222, viewport=844
+  tres sesiones iniciadas, microlección, preferencias visuales y recarga
+PASS móvil continuidad
+PASS móvil global_18
+PASS móvil errores
+PASS móvil espaciado
+PASS móvil historica_15
+PASS móvil historica_16
+
+[f1b_navegador.log]
+PASS iPad progress
+PASS iPad nova
+PASS iPad nine_routes
+PASS PC progress
+PASS PC nova
+PASS PC nine_routes
+PASS móvil progress
+PASS móvil nova
+PASS móvil nine_routes
+
+[f2a_navegador.log]
+  F2 original: cinco estados de práctica y exportación original conservados
+PASS ipad historical_practice
+  F2 original: auto, pregunta 2/2; ronda completa conservada
+  F2 original: global, pregunta 14/18; ronda completa conservada
+PASS ipad historical_rounds
+PASS ipad equivalents
+PASS ipad density
+PASS ipad presentation
+PASS ipad variants
+PASS pc density
+PASS pc presentation
+PASS pc variants
+PASS movil density
+PASS movil presentation
+PASS movil variants
+
+[f1_integrada.log]
+PKM · 1082 bytes · SHA-256 b51714ed6188171cbf09517cb49b5e5a7fcd76c07dca6fe55198b58300ef7495
+Chromium 156.0.8078.79 · HTML SHA-256 61d0c0eb46f4367bec63665a22e144a4c68de9dbdfddb82c1cc1261ec86f25b8
+  Continuar con temas abiertos: y=1085, viewport=1180
+  tres sesiones iniciadas, microlección, preferencias visuales y recarga
+PASS ipad · continuidad
+PASS ipad · pestanas-y-cuota
+PASS ipad · novedad-y-repaso
+PASS ipad · cierres-i7c
+PASS ipad · pkm
+PASS ipad · global
+  contrastes CSS de la muestra: 12.70:1, 9.24:1, 7.00:1
+PASS ipad · accesibilidad
+PASS ipad · sin-red-y-arbol
+PASS ipad · repaso-espaciado
+PASS ipad · recurso-equivalencias
+PASS ipad · ilegible-y-lectura
+PASS ipad · migracion-1.5
+PASS ipad · migracion-1.6
+  Continuar con temas abiertos: y=1041, viewport=800
+  tres sesiones iniciadas, microlección, preferencias visuales y recarga
+PASS pc · continuidad
+PASS pc · pestanas-y-cuota
+PASS pc · novedad-y-repaso
+PASS pc · cierres-i7c
+PASS pc · pkm
+PASS pc · global
+  contrastes CSS de la muestra: 12.70:1, 9.24:1, 7.00:1
+PASS pc · accesibilidad
+PASS pc · sin-red-y-arbol
+PASS pc · repaso-espaciado
+PASS pc · recurso-equivalencias
+PASS pc · ilegible-y-lectura
+PASS pc · migracion-1.5
+PASS pc · migracion-1.6
+  Continuar con temas abiertos: y=1222, viewport=844
+  tres sesiones iniciadas, microlección, preferencias visuales y recarga
+PASS movil · continuidad
+PASS movil · pestanas-y-cuota
+PASS movil · novedad-y-repaso
+PASS movil · cierres-i7c
+PASS movil · pkm
+PASS movil · global
+  contrastes CSS de la muestra: 12.70:1, 9.24:1, 7.00:1
+PASS movil · accesibilidad
+PASS movil · sin-red-y-arbol
+PASS movil · repaso-espaciado
+PASS movil · recurso-equivalencias
+PASS movil · ilegible-y-lectura
+PASS movil · migracion-1.5
+PASS movil · migracion-1.6
+
+[f1_referencia.log]
+PKM · 1082 bytes · SHA-256 b51714ed6188171cbf09517cb49b5e5a7fcd76c07dca6fe55198b58300ef7495
+Chromium 156.0.8078.79 · HTML SHA-256 c12422c9b4936a907b37d5fd157e8d7f158727b13e511269d4330f33978c2094
+  F1-01 reproducido: [(2, 2), (2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (3, 5), (4, 4), (4, 5)] agotadas al practicar
+PASS ipad · agotamiento
+  F1-02 reproducido: (2/3)^4 concede evidencia en I7a e I7c
+PASS ipad · novedad-entre-objetivos
+  F1-03 reproducido: tarjeta 3/3 tipos; objetivo 3/6 destrezas
+PASS ipad · progreso-visible
+  F1-04 reproducido: Inicio recomienda otro objetivo; el borrador se retoma por el mapa
+PASS ipad · investigacion-pendiente
+  F1-01 reproducido: [(2, 2), (2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (3, 5), (4, 4), (4, 5)] agotadas al practicar
+PASS pc · agotamiento
+  F1-02 reproducido: (2/3)^4 concede evidencia en I7a e I7c
+PASS pc · novedad-entre-objetivos
+  F1-03 reproducido: tarjeta 3/3 tipos; objetivo 3/6 destrezas
+PASS pc · progreso-visible
+  F1-04 reproducido: Inicio recomienda otro objetivo; el borrador se retoma por el mapa
+PASS pc · investigacion-pendiente
+  F1-01 reproducido: [(2, 2), (2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (3, 5), (4, 4), (4, 5)] agotadas al practicar
+PASS movil · agotamiento
+  F1-02 reproducido: (2/3)^4 concede evidencia en I7a e I7c
+PASS movil · novedad-entre-objetivos
+  F1-03 reproducido: tarjeta 3/3 tipos; objetivo 3/6 destrezas
+PASS movil · progreso-visible
+  F1-04 reproducido: Inicio recomienda otro objetivo; el borrador se retoma por el mapa
+PASS movil · investigacion-pendiente
+
+[chromium_http.log]
+127.0.0.1 - - [03/Dec/2026 10:44:22] "GET /racionalesMYP3.html HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:44:24] "GET /racionalesMYP3.html HTTP/1.1" 200 -
+PASS chromium http 156.0.8078.79
+
+[chromium_file.log]
+Traceback (most recent call last):
+  File "/workspace/work/validacion/ejecucion/auditoria/scripts/f1c_compatibilidad.py", line 113, in <module>
+    main()
+  File "/workspace/work/validacion/ejecucion/auditoria/scripts/f1c_compatibilidad.py", line 94, in main
+    offline(context,url)
+  File "/workspace/work/validacion/ejecucion/auditoria/scripts/f1c_compatibilidad.py", line 27, in offline
+    page.goto(url)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9875, in goto
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 156, in goto
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/work/validacion/ejecucion/racionalesMYP3.html
+Call log:
+  - navigating to "file:///workspace/work/validacion/ejecucion/racionalesMYP3.html", waiting until "load"
+
+[03-ejecutor.txt]
+Registros en /workspace/work/validacion/logs
+PASS webkit_http
+PASS webkit_file
+PASS webkit_interfaz
+PASS webkit_f2a
+
+[webkit_http.log]
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+127.0.0.1 - - [03/Dec/2026 10:44:34] "GET /racionalesMYP3.html HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:44:40] "GET /racionalesMYP3.html HTTP/1.1" 200 -
+PASS webkit http 26.5
+
+[webkit_file.log]
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit file 26.5
+
+[webkit_interfaz.log]
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  contrastes CSS de la muestra: 12.70:1, 9.24:1, 7.00:1
+PASS webkit accessibility
+PASS webkit novelty
+PASS webkit global_challenge
+PASS webkit nine_routes
+PASS webkit route_notes
+
+[webkit_f2a.log]
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  F2 original: cinco estados de práctica y exportación original conservados
+PASS ipad historical_practice
+  F2 original: auto, pregunta 2/2; ronda completa conservada
+  F2 original: global, pregunta 14/18; ronda completa conservada
+PASS ipad historical_rounds
+PASS ipad equivalents
+PASS ipad density
+PASS ipad presentation
+PASS ipad variants
+PASS pc density
+PASS pc presentation
+PASS pc variants
+PASS movil density
+PASS movil presentation
+PASS movil variants
