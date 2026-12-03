@@ -69,7 +69,7 @@ def run(page,device):
     # Challenge has neither computed arrivals nor a guided note grid.
     page.evaluate("""() => {
         start(3,'auto');let w=state.work[state.active];
-        for(let [x,y] of [[4,3],[4,2],[3,2],[4,4],[3,3]]){
+        for(let [x,y] of countingRows('routes')){
             if(x===y)continue;
             let a=routesQ(-1,x,y),b=routesQ(-1,y,x);
             for(let q of [a,b]){q.id='routes';q.signature=coreSig(q)}

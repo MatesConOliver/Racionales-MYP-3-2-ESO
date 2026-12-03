@@ -201,3 +201,7 @@ El profesor aprobó las siete propuestas sin modificaciones antes de implementar
 | e | Una recomendación principal de Nova con prioridad para ejercicio iniciado, microlección, investigación, error, sesión preparada, siguiente objetivo y cierre global. |
 | f | Ofrecer la misma continuación desde Inicio y el objetivo, recuperando el estado existente. |
 | g | Reproducir F1-03 y F1-04, ejecutar regresión y aceptación y someter la rama a validación antes de la fusión. |
+
+## F1c · Regresión técnica y compatibilidad final
+
+El profesor aprobó a–g sin modificaciones. Se acuerda actualizar I1 y la recta I2c, revisar toda la regresión histórica, seleccionar recorridos WebKit de iPad, verificar archivo local y HTTP con bloqueo externo, comprobar los invariantes de F1b y entregar matriz, procedimiento reproducible y comprobaciones físicas. Los supuestos caducados se corrigen en las pruebas. Los defectos de aplicación requieren reproducción y propuesta mínima antes de cambios sustanciales. La fusión queda pendiente de validación del profesor y ChatGPT. [Resolución de F1-05](final/F1c_IMPLEMENTACION.md) · [Resultados efectivos](final/F1c_PRUEBAS.md)
