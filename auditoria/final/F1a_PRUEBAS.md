@@ -1,6 +1,6 @@
 # F1a — Pruebas de aceptación y regresión
 
-**Revisión probada.** HTML `racionalesMYP3.html`, SHA-256 `a29b1b313b7ba9f2576aa037cad03d9ea10f9aebfb964c11ff19e1d1dcaf29f1`. Chromium 156.0.8078.79 con Playwright. Las pruebas lógicas usan Node.js y la aplicación extraída del propio HTML. [Guion lógico](../scripts/f1a_logica.js) · [Guion de navegador](../scripts/f1a_navegador.py)
+**Revisión probada.** HTML `racionalesMYP3.html`, SHA-256 `351e15e89aaebc21d72ddfc995e229af58cf90bfba037e16c1dfee2a78169dcf`. Chromium 156.0.8078.79 con Playwright. Las pruebas lógicas usan Node.js y la aplicación extraída del propio HTML. [Guion lógico](../scripts/f1a_logica.js) · [Guion de navegador](../scripts/f1a_navegador.py)
 
 ## Antes de la corrección
 
@@ -11,13 +11,23 @@ Se ejecutaron los casos originales `agotamiento` y `novedad-entre-objetivos` sob
 | Conjunto | Resultado |
 | --- | --- |
 | Regresión I1–I7c | 307 pruebas lógicas anteriores superadas. Se conservaron las expectativas originales. |
-| Aceptación F1a | 13 pruebas lógicas nuevas superadas. Incluyen comprobaciones con estado limpio, histórico, agotado y con preguntas pendientes. |
+| Aceptación F1a | 16 pruebas lógicas superadas, incluidas las tres pruebas focalizadas de R1 y R2. Incluyen comprobaciones con estado limpio, histórico, agotado y con preguntas pendientes. |
 | Chromium iPad emulado, 820 × 1180 | 10 recorridos superados con perfil táctil de iPad de 7.ª generación. |
 | Chromium PC, 1280 × 800 | Los mismos 10 recorridos superados. |
 | Chromium móvil, 390 × 844 | Los mismos 10 recorridos superados con tacto y modo móvil. |
 | Integridad PKM | Los 1082 bytes entre `function pkmCrc8` y `const mascot` coinciden con la base. SHA-256 `b51714ed6188171cbf09517cb49b5e5a7fcd76c07dca6fe55198b58300ef7495`. |
 
 Los diez recorridos por perfil son `caminos`, `anotaciones`, `ida`, `vuelta`, `continuidad`, `global_18`, `errores`, `espaciado`, `historica_15` e `historica_16`. La prueba de Caminos reproduce primero el fallo con el HTML anterior, conserva su almacenamiento y recarga el HTML nuevo en el mismo origen. Las respuestas y los cambios de pantalla pasan por la interfaz. Para forzar pares de preguntas exactos se preparan datos de sesión controlados. El guion global prepara los objetivos previos y contesta las 18 preguntas mediante sus controles.
+
+## Revisión final de R1 y R2
+
+Las tres pruebas focalizadas fallaron sobre el commit `f8b07cf9cc6a8850095f741d7613ed172ace7575`. El caso de signos otorgaba un segundo crédito. En conversiones, con las seis destrezas aún pendientes y las tres primeras practicadas por completo, el selector mostraba el aviso de agotamiento. Los estados de partida y de salida del caso de conversiones pasan el validador de la aplicación.
+
+| Caso | Resultado de la revisión |
+| --- | --- |
+| R1 · Pregunta presentada, borrador y ayuda específica | La presentación, la selección de una respuesta y las dos pistas sobre el signo dejan disponible el cálculo de (2/3)⁴. «Ver solución» muestra el desarrollo y expone las dos bases. Un desafío abierto antes de esa exposición acepta 16/81 como respuesta correcta y concede cero créditos por el cálculo. El exponente 3 sigue disponible. |
+| R1 · Respuestas autónomas en ambos órdenes | Resolver primero la comparación concede un crédito por signos. Calcular después (2/3)⁴ concede cero créditos adicionales. En el orden inverso se obtiene un crédito por cálculo y otro por interpretar los signos. |
+| R2 · Agotamiento parcial y total | Con la primera destreza agotada se ofrecen las tres siguientes. Con las tres primeras agotadas se ofrecen unidad grande → pequeña, porcentajes y exactitud. Las tres respuestas correctas acreditan esas destrezas y dejan pendientes las tres primeras. Con las seis agotadas se muestra el aviso y no se abre una ronda vacía. |
 
 ## Trazabilidad de las 14 condiciones de aceptación
 

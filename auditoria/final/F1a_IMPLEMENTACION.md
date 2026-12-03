@@ -6,6 +6,12 @@
 
 La rama `chatgpt/f1a-dominio-novedad` parte directamente del `main` auditado, `6d7f459958c2aee7f9f968bd27e1e44efa5ad07c`. El HTML de partida tenía SHA-256 `c12422c9b4936a907b37d5fd157e8d7f158727b13e511269d4330f33978c2094`. Los antecedentes, la matriz histórica y las reproducciones proceden del [commit F1](https://github.com/MatesConOliver/Racionales-MYP-3-2-ESO/tree/e4ef42eeb651a1d77445ff1730d9b06396de7d95/auditoria/final). Se consultaron el plan, las decisiones, los hallazgos e I3d, I7a e I7c. El identificador de esta revisión es el commit del enlace de entrega.
 
+## Ajustes de la revisión final
+
+**R1 · Signos y potencias.** Al resolver la comparación con base 2/3 y exponente 4, la explicación da 16/81 para (−2/3)⁴ y −16/81 para −(2/3)⁴. La segunda igualdad permite deducir también el valor de (2/3)⁴. `powerIdentity()` incluye ahora ambas bases en las exposiciones de esa solución. `sawPower()` las consulta cuando el ejercicio está resuelto o se muestra como ejemplo. El enunciado, un borrador y las dos pistas sobre signos dejan disponible el cálculo. En el orden inverso, calcular (2/3)⁴ deja pendiente la demanda de interpretar los paréntesis. [Pruebas de los dos órdenes](F1a_PRUEBAS.md)
+
+**R2 · Selección de destrezas pendientes.** En los desafíos locales de conversión, opuesto y distancia, operaciones con signos, suma y resta de racionales, división, problemas de fracciones y los tres objetivos de potencias y raíces, el selector recorre las destrezas pendientes en su orden curricular. Si encuentra un ejercicio ya visto, intenta la recuperación existente de su familia y, si sigue sin haber candidato, pasa a la siguiente destreza. Se detiene al reunir tres destrezas con ejercicio inédito o al terminar la lista. Si solo encuentra una o dos, ofrece esas oportunidades. Si termina sin ninguna, muestra el aviso de agotamiento. La selección usa los bancos, filtros de dificultad y condiciones de crédito de F1a.
+
 ## Caminos y agotamiento
 
 El banco contiene **19 pares de desplazamientos**. Nueve se usan para la práctica ordinaria y diez quedan disponibles para acreditación fuera de esa práctica. Se admiten entre dos y ocho pasos por eje, con un máximo de treinta casillas. Una rotación mantiene la identidad. El tamaño más alargado es 8 × 3 y el mayor número de caminos es 462, en 6 × 5. Las celdas de anotación mantienen la altura táctil de 44 px y los resultados caben en el control existente. El alumnado sigue sumando llegadas desde la izquierda y desde abajo. La tabla resuelta también expone los recuentos en sus cruces interiores.

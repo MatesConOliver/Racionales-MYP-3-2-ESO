@@ -270,6 +270,77 @@ if(process.argv.includes('--bancos')){
       prediction.finished=true;return seenInHistory(cube);
     }));
   });
+  test('R1: la exposición de 2/3 a la cuarta depende de lo que se muestra',()=>{
+    const result=run(()=>{
+      state=fresh();state.onboard=true;state.plain=true;
+      const a=F(2,3),sign=i7aQuestion(-1,'powerneg','compare',a,4);
+      const calc=i7aQuestion(-1,'power','calc',a,4);
+      const x=item(sign),reserved=item(calc);
+      state.work['practice:18']={mode:'practice',objective:18,items:[x],index:0,created:1};
+      state.work['auto:18']={mode:'auto',objective:18,items:[reserved],index:0,created:1};
+      go('exercise','practice:18');
+      const stages=[];
+      function observe(){stages.push([seenInHistory(calc,reserved),app.innerHTML.includes(i7aPicture(sign))])}
+      observe();
+      x.draft=String(sign.choices.findIndex(c=>c[0]===sign.correct[0]));render();observe();
+      giveHint();observe();giveHint();observe();giveHint();observe();
+      go('exercise','auto:18');reserved.draft='16/81';check();
+      return {stages,correct:reserved.ok,credits:record('power').auto.length,
+        both:[a,neg(a)].map(b=>powerIdentity(sign.signature).reveals.includes(powerCalculation(b,4))),
+        other:seenInHistory(i7aQuestion(-1,'power','calc',a,3))};
+    });
+    assert.deepEqual(result,{stages:[[false,false],[false,false],[false,false],[false,false],[true,true]],
+      correct:true,credits:0,both:[true,true],other:false});
+  });
+  test('R1: resolver la comparación bloquea el cálculo, y el orden inverso acredita signos',()=>{
+    const scores=run(()=>{
+      const a=F(2,3),calc=i7aQuestion(-1,'power','calc',a,4),sign=i7aQuestion(-1,'powerneg','compare',a,4);
+      return [[sign,calc],[calc,sign]].map(order=>{
+        state=fresh();state.onboard=true;state.plain=true;
+        for(const q of order){
+          const x=item(q);
+          state.work['auto:18']={mode:'auto',objective:18,items:[x],index:0,created:1};
+          go('exercise','auto:18');
+          x.draft=q.type==='num'?'16/81':String(q.choices.findIndex(c=>c[0]===q.correct[0]));
+          check();
+        }
+        return [record('power').auto.length,record('powerneg').auto.length];
+      });
+    });
+    assert.deepEqual(scores,[[0,1],[1,1]]);
+  });
+  test('R2: las conversiones pendientes con variantes inéditas ocupan las plazas disponibles',()=>{
+    const rows=run(()=>{
+      const skills=i4dSkills().map(s=>s[0]);
+      return [1,3,6].map(count=>{
+        state=fresh();state.onboard=true;state.plain=true;
+        for(const [,id] of i4dSkills()){
+          const bank=i4dBank(id);
+          record(id).practiced=[...new Set(bank.filter(row=>skills.slice(0,count).includes(i4dSpec(id,...row).skill))
+            .map(row=>i4dBank.keys.get(row)))];
+        }
+        const valid=validState(state),pending=i4dGoal().missingSkills.length;
+        start(7,'auto');
+        const session=state.work['auto:7'],items=session?.items||[];
+        if(count===3&&session){
+          for(let index=0;index<items.length;index++){
+            session.index=index;
+            const x=current(),q=x.q;
+            x.draft=q.type==='choice'?String(q.choices.findIndex(c=>c[0]===q.correct[0])):
+              q.decimal||q.percentPoints?i4dDec(q.answer):q.answer.join('/');
+            check();
+          }
+        }
+        return {valid:valid&&validState(state),pending,remaining:i4dGoal().missingSkills,
+          skills:items.map(x=>i4dData(x.q).skill),fresh:items.every(x=>!x.seenBefore),
+          notice:app.innerHTML.includes('Esta ronda no tiene ejercicios inéditos')};
+      });
+    });
+    for(const row of rows){assert.equal(row.valid,true);assert.equal(row.pending,6);assert.equal(row.fresh,true)}
+    assert.deepEqual(rows.map(row=>row.skills),[['fd','small','large'],['large','percent','recurring'],[]]);
+    assert.deepEqual(rows.map(row=>row.notice),[false,false,true]);
+    assert.deepEqual(rows[1].remaining,['df','fd','small']);
+  });
   test('El generador PKM es idéntico al de main auditado',()=>{
     const block=bytes=>bytes.subarray(bytes.indexOf('function pkmCrc8'),bytes.indexOf('const mascot',bytes.indexOf('function pkmCrc8')));
     const old=execFileSync('git',['show','6d7f459958c2aee7f9f968bd27e1e44efa5ad07c:'+file],{cwd:root,maxBuffer:4e6});
