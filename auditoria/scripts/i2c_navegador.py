@@ -71,13 +71,38 @@ def run(page, device):
     expect(page.locator("#i2c-feedback")).to_be_focused()
     assert page.evaluate("current().ok && !record('equiv').auto.length")
 
-    # Number-line labels must distinguish the plotted tick, with no extra help.
-    page.evaluate("""() => {start(8,'practice','line');let q=current().q;
-        q.visual={kind:'line',d:3,n:-2};render()}""")
-    expect(page.locator("#visual svg")).to_have_attribute("aria-label",
-        "Recta de −2 a 2. Cada intervalo entre enteros tiene 3 partes iguales. P está 2 marcas pequeñas a la izquierda del cero.")
+    # I5a uses two labelled references and counts marks from the left.
+    page.evaluate("""() => {start(8,'practice','line');
+        let q=i5aQuestion(-1,'line','read',[-3,1],[-1,1],8,0,8,3);
+        if(!validQuestion(q))throw Error('I5a read');
+        state.work[state.active].items[0]=item(q);render()}""")
+    svg=page.locator("#visual svg")
+    expect(svg).to_have_attribute("aria-label",
+        "Recta de 9 marcas, de izquierda a derecha. La marca 1 vale -3 y la marca 9 vale -1. P está en la marca 4, contando desde la izquierda.")
+    expect(svg.locator('line[y2="55"]')).to_have_count(9)
+    expect(svg.locator('circle')).to_have_attribute('cx','141')
+    page.locator("#answer").fill("-2,25")
+    tap(page,"check")
+    assert page.evaluate("current().ok")
     capture(page, device, "02_recta")
-    page.evaluate("start(8,'practice','place')")
+    page.evaluate("""() => {start(8,'practice','place');
+        state.work[state.active].items[0]=item(i5aQuestion(-1,'place','place',[-2,1],[0,1],8,0,8,2));render()}""")
+    page.locator('#visual [data-act="i5a-mark"][data-i="2"]').click()
+    expect(page.locator('input[name="answer"][value="2"]')).to_be_checked()
+    tap(page,'check')
+    assert page.evaluate('current().ok')
+
+    # Saved pre-I5a questions still provide the original descriptions and stepper.
+    for family in ['line','place']:
+        page.evaluate("""id => {start(8,'practice',id);
+            const q={...Q(id==='line'?'Lee P':'Coloca P en −2/3','Point P',F(-2,3),'−2/3','−2/3',
+                'Cuenta marcas','Count ticks',{world:-1,type:id==='line'?'num':'place',
+                mathData:[-2,3],visual:id==='line'?{kind:'line',n:-2,d:3}:{kind:'line',d:3}}),id};
+            q.signature=coreSig(q);if(!validQuestion(q))throw Error('legacy '+id);
+            state.work[state.active].items[0]=item(q);render()}""",family)
+        if family=='line':
+            expect(svg).to_have_attribute("aria-label",
+                "Recta de −2 a 2. Cada intervalo entre enteros tiene 3 partes iguales. P está 2 marcas pequeñas a la izquierda del cero.")
     right = page.get_by_role("button",name="Mover a la derecha")
     right.focus()
     page.keyboard.press("Enter")
