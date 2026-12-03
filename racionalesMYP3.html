@@ -596,17 +596,17 @@ function i4bGoal(){
 function i4bLessonQuestion(id,avoid=[],mode=null,world=null,allowOther=false){
  let w=world===null?(preferredWorlds().length&&ri(0,2)!==0?pick(preferredWorlds()):-1):world;
  let modes={part:['area','bar','unequal','build','triangle','circle'],meaning:['share','operator','measure','number'],wholecheck:['reference','samefraction']}[id],first=mode||modes[0],choices=mode&&!allowOther?[first]:[first,...modes.filter(v=>v!==first)],q;
- let used=new Set(avoid);
+ let used=new Set(avoid),review;
  for(let m of choices){
-  for(let i=0;i<40;i++){q=i4bGenerate(w,id,m);if(!used.has(q.signature))return q;}
+  for(let i=0;i<40;i++){q=i4bGenerate(w,id,m);if(learningKey(q.signature)){review=q;if(!used.has(q.signature))return q}}
   // Search finite numeric structures, independently of random values and the selected theme.
   for(let n=1;n<=24;n++)for(let d=2;d<=24;d++)for(let k=0;k<=24;k++){
    let z=i4bSpec(id,m,n,d,k);if(!z)continue;
    let key=JSON.stringify(['math2',id,z.type,['i4b',m,n,d,k]]);
-   if(!used.has(key))return i4bQuestion(w,id,m,n,d,k);
+   if(learningKey(key)){if(!used.has(key))return i4bQuestion(w,id,m,n,d,k);review??=i4bQuestion(w,id,m,n,d,k)}
   }
  }
- return q;
+ return review;
 }
 function i4bEnsureExample(l){
  let q=l.item.q,z=i4bData(q),e=i4bData(l.example);
@@ -615,7 +615,7 @@ function i4bEnsureExample(l){
   if(cand.signature===q.signature){
    // Deterministic fallback guarantees the example does not solve the question itself.
    let candidates=[];for(let n=1;n<=24;n++)for(let d=2;d<=12;d++)for(let k of [0,1,2,3,4,5,6,7,8])if(i4bSpec(q.id,z.mode,n,d,k))candidates.push([n,d,k]);
-   let p=candidates.find(v=>JSON.stringify(v)!==JSON.stringify([z.n,z.d,z.k]));if(p)cand=i4bQuestion(-1,q.id,z.mode,...p);
+   let p=candidates.find(v=>JSON.stringify(v)!==JSON.stringify([z.n,z.d,z.k])&&learningKey(i4bQuestion(-1,q.id,z.mode,...v).signature));if(p)cand=i4bQuestion(-1,q.id,z.mode,...p);
   }
   l.example=cand;l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])];
  }
@@ -746,7 +746,7 @@ function i4cBank(id){
  return i4cBank.cache[id]=out;
 }
 function i4cGenerate(w,id,avoid=[],filter=null){
- let rows=i4cBank(id).filter(p=>!filter||filter(p)),pool=rows.length?rows:i4cBank(id),used=new Set(avoid);
+ let rows=i4cBank(id).filter(p=>!filter||filter(p)),pool=learningRows(rows.length?rows:i4cBank(id),p=>i4cSig(id,p)),used=new Set(avoid);
  let fresh=used.size?pool.filter(p=>!used.has(i4cSig(id,p))):pool;
  return i4cQuestion(w,id,...pick(fresh.length?fresh:pool));
 }
@@ -931,6 +931,7 @@ function i4cEnsureExample(l){
  if(!similar(e)||l.example.signature===q.signature||!allowedWorld(l.example.world)){
   let old=l.example.signature,avoid=new Set(avoidFor(q.id,[q.signature])),pool=i4cBank(q.id).filter(p=>i4cSig(q.id,p)!==q.signature&&similar(i4cSpec(q.id,...p)));
   if(!pool.length)pool=i4cBank(q.id).filter(p=>i4cSig(q.id,p)!==q.signature);
+  pool=learningRows(pool,p=>i4cSig(q.id,p));
   let fresh=pool.filter(p=>!avoid.has(i4cSig(q.id,p))),w=allowedWorld(q.world)?q.world:preferredWorlds().length?pick(preferredWorlds()):-1;
   l.example=i4cQuestion(w,q.id,...pick(fresh.length?fresh:pool));l.retiredExamples=[...new Set([...(l.retiredExamples||[]),old])];
  }
@@ -952,10 +953,14 @@ function i4cValidLab(z){
  if(z.step>=1&&z.pred===null||z.step>=5&&z.rule!==0||z.step!==3&&z.sub!==1||c.z.area&&z.sub!==1||z.step<4&&z.rule!==null)return false;
  return z.results.every((v,i)=>z.step>[1,2,3,5][i]?rational(v)&&eq(v,c.expected[i]):v===null);
 }
-function i4cReserveLab(){
- let z=state.upLab??=i4cNewLab(),c=i4cLabCase(z.sample),keys=[c.q.signature,c.transferQ.signature];
+function i4cLabKeys(index){
+ let c=i4cLabCase(index),keys=[c.q.signature,c.transferQ.signature];
  let p=i4cSpec('uptarget',c.z.a,c.z.b,c.z.g,c.z.shape,c.z.area?'area':'length',...c.target);if(p)keys.push(i4cSig('uptarget',[p.a,p.b,p.g,p.shape,p.condition,p.c,p.d]));
- state.upLabSeen=[...new Set([...(state.upLabSeen||[]),...keys])];return z;
+ return keys;
+}
+function i4cReserveLab(){
+ const z=state.upLab??=i4cNewLab();
+ state.upLabSeen=[...new Set([...(state.upLabSeen||[]),...i4cLabKeys(z.sample)])];return z;
 }
 function i4cLabAction(act,i){
  let z=i4cReserveLab(),c=i4cLabCase(z.sample),a=c.z,changed=true;
@@ -1011,7 +1016,8 @@ def('uptarget','De una fracción a otra','From one fraction to another','Recuper
 def('uptriangle','Reconstruir a partir de un triángulo','Rebuild from a triangle','Mide el área del triángulo. Dos medias casillas forman una casilla completa.','Measure the triangle area. Two half cells make one full cell.',w=>i4cGenerate(w,'uptriangle'));
 function equivQuestion(n,d,k,top){return Q(`Completa el ${top?'numerador':'denominador'}: ${n}/${d} = ${top?'□/'+d*k:n*k+'/□'}.`,`Complete the ${top?'numerator':'denominator'}: ${n}/${d} = ${top?'□/'+d*k:n*k+'/□'}.`,top?n*k:d*k,`${n} × ${k} = ${n*k}; ${d} × ${k} = ${d*k}. Las dos fracciones representan la misma cantidad.`,` ${n} × ${k} = ${n*k}; ${d} × ${k} = ${d*k}. Both fractions represent the same amount.`,'Multiplica los dos términos por el mismo número.','Multiply both terms by the same number.',{mathData:[n,d,k,top],world:-1,visual:{kind:'equivalence',n,d,m:n*k,e:d*k},operands:[F(n,d),F(k)],op:'amplify'})}
 def('equiv','Amplificar fracciones','Scale fractions up','Amplificar es multiplicar numerador y denominador por el mismo número positivo. Cambia la partición, no el valor.','Scaling up means multiplying numerator and denominator by the same positive number. The partition changes, not the value.',w=>{let d=ri(2,6),kind=ri(0,7),n=kind===0?d:kind<=2?ri(d+1,2*d):kind<=4?-ri(1,2*d):ri(1,d-1),k=ri(2,4),top=!!ri(0,1);return i4aContext(equivQuestion(n,d,k,top),w,n,d)});
-def('reduce','Simplificar fracciones','Simplify fractions','Simplificar es dividir numerador y denominador por un divisor común. El valor no cambia. Si ya no hay divisor común mayor que 1, es irreducible.','Simplifying means dividing numerator and denominator by a common factor. The value is unchanged. With no common factor greater than 1, it is in simplest form.',w=>{let d=ri(2,8),kind=ri(0,19),n=kind===0?d:kind<=4?-ri(1,d-1):kind<=7?ri(d+1,2*d):kind===8?-ri(d+1,2*d):ri(1,d-1),a=F(n,d),k=ri(2,5);return i4aContext(Q(`Simplifica completamente ${a[0]*k}/${a[1]*k}.`,`Fully simplify ${a[0]*k}/${a[1]*k}.`,a,`Divide ambos entre ${k}: ${a[0]}/${a[1]}. El valor no cambia.`,`Divide both by ${k}: ${a[0]}/${a[1]}. The value is unchanged.`,'Busca un divisor común para el numerador y el denominador.','Find a common factor of numerator and denominator.',{mathData:[a[0]*k,a[1]*k],irreducible:true,world:-1,...(a[0]>0&&a[0]<a[1]?{visual:{kind:'equivalence',n:a[0]*k,d:a[1]*k,m:a[0],e:a[1]}}:{})}),w,a[0]*k,a[1]*k)});
+function reductionQuestion(w,a,k){return i4aContext(Q(`Simplifica completamente ${a[0]*k}/${a[1]*k}.`,`Fully simplify ${a[0]*k}/${a[1]*k}.`,a,`Divide ambos entre ${k}: ${a[0]}/${a[1]}. El valor no cambia.`,`Divide both by ${k}: ${a[0]}/${a[1]}. The value is unchanged.`,'Busca un divisor común para el numerador y el denominador.','Find a common factor of numerator and denominator.',{mathData:[a[0]*k,a[1]*k],irreducible:true,world:-1,...(a[0]>0&&a[0]<a[1]?{visual:{kind:'equivalence',n:a[0]*k,d:a[1]*k,m:a[0],e:a[1]}}:{})}),w,a[0]*k,a[1]*k)}
+def('reduce','Simplificar fracciones','Simplify fractions','Simplificar es dividir numerador y denominador por un divisor común. El valor no cambia. Si ya no hay divisor común mayor que 1, es irreducible.','Simplifying means dividing numerator and denominator by a common factor. The value is unchanged. With no common factor greater than 1, it is in simplest form.',w=>{let d=ri(2,8),kind=ri(0,19),n=kind===0?d:kind<=4?-ri(1,d-1):kind<=7?ri(d+1,2*d):kind===8?-ri(d+1,2*d):ri(1,d-1),a=F(n,d),k=ri(2,5);return reductionQuestion(w,a,k)});
 function i4dUnits(){return [[60,'s','min'],[60,'min','h'],[100,'cm','m'],[1000,'m','km'],[1000,'g','kg'],[1000,'mL','L'],[100,'¢','€']]}
 function i4dUnitName(unit,lang){return unit==='¢'?(lang==='es'?'céntimos':'cents'):unit}
 function i4dRounded(n,d,p){return Math.floor((2*n*10**p+d)/(2*d))}
@@ -1207,10 +1213,12 @@ function i4dBank(id){
 function i4dSourced(q){let z=i4dData(q),s=null;if(q.world===4&&q.id==='decimal'&&['df','fd'].includes(z.m)){if(eq(z.a,F(4,10)))s=[B('La altura de Pikachu es','Pikachu’s height is'),'https://www.pokemon.com/us/pokedex/pikachu','m'];else if(eq(z.a,F(17,10)))s=[B('La altura de Charizard es','Charizard’s height is'),'https://www.pokemon.com/us/pokedex/charizard','m']}if(q.world===0&&q.id==='decimal'&&z.m==='df'&&eq(z.a,F(75,10)))s=[B('El formato de Rare Beauty contiene','The Rare Beauty format contains'),'https://www.sephora.es/p/soft-pinch---liquid-blush-P10017094.html','mL'];if(q.world===1&&q.id==='unit'&&z.m==='small'&&z.k===0&&z.n===200)s=[B('Anti-Hero dura 200 s. Exprésalo en minutos como fracción.','Anti-Hero lasts 200 s. Write this in minutes as a fraction.'),'https://open.spotify.com/intl-es/track/3Is0nMjc9HWjEKLxFlTlZk',null];if(q.world===5&&q.id==='unit'&&z.m==='small'&&z.k===1&&z.n===24)s=[B('Un episodio de Haikyu!! dura 24 min. Exprésalo en horas como fracción.','A Haikyu!! episode lasts 24 min. Write this in hours as a fraction.'),'https://www.crunchyroll.com/watch/GG1U29WW4/the-end--the-beginning',null];if(s){let [prefix,src,unit]=s;if(unit){let a=z.m==='df'?B(i4dDec(z.a,'es'),i4dDec(z.a,'en')):B(fs(z.a),fs(z.a));q.ask=B(`${prefix[0]} ${a[0]} ${unit}. ${z.m==='df'?'Exprésalo como fracción irreducible.':'Exprésalo como decimal exacto.'}`,`${prefix[1]} ${a[1]} ${unit}. ${z.m==='df'?'Write this as a fraction in simplest form.':'Write this as a terminating decimal.'}`)}else q.ask=prefix;q.src=src;q.sim=false}return q}
 function i4dGenerate(w,id,avoid=[],filter=null){
  let rows=i4dBank(id).filter(p=>(!filter||filter(p))&&(w<0||!['read','build','classify'].includes(p[0])&&!(id==='unit'&&p[1]===0))),used=new Set(avoid);
+ rows=learningRows(rows,p=>i4dBank.keys.get(p));
  if(!rows.length&&w>=0)return i4dGenerate(-1,id,avoid,filter);
  if(!rows.length)throw Error('Empty conversion bank');
  // Select a mode first, so large numeric pools do not crowd out visual tasks or directions.
  let fresh=used.size?rows.filter(p=>!used.has(i4dBank.keys.get(p))):rows,pool=fresh.length?fresh:rows,m=pick([...new Set(pool.map(p=>p[0]))]),choices=pool.filter(p=>p[0]===m);
+ if(masteryPool&&w>=0&&!fresh.length)return i4dGenerate(-1,id,avoid,filter);
  if(id==='recurring'){let groups=[choices.filter(p=>i4dSpec(id,...p).exact),choices.filter(p=>!i4dSpec(id,...p).exact)];if(groups.every(a=>a.length))choices=pick(groups);if(m==='compare'&&!i4dSpec(id,...choices[0]).exact){let types=[choices.filter(p=>i4dSpec(id,...p).places>=0),choices.filter(p=>i4dSpec(id,...p).places<0)];if(types.every(a=>a.length))choices=pick(types)}}
  return i4dSourced(i4dQuestion(w,id,...pick(choices)))
 }
@@ -1234,11 +1242,28 @@ function i4dGoal(){
  let skills=i4dSkills(),ids=['decimal','unit','percent','recurring'],total=ids.reduce((n,id)=>n+record(id).auto.length,0),missingSkills=skills.filter(([s,id])=>!record(id).auto.some(k=>i4dSkill(id,k)===s)).map(x=>x[0]),complete=!!state.conversionLegacyMastered||missingSkills.length===0;
  return {total,minimum:6,missing:complete?[]:ids.filter(id=>skills.some(([s,f])=>f===id&&missingSkills.includes(s))),missingSkills:complete?[]:missingSkills,remaining:complete?0:missingSkills.length,complete}
 }
+// Keep one place per pending skill. A used candidate leaves its place open for
+// the next skill after the usual same-family recovery has been tried.
+function specializedItems(mode,skills,generate,practiceSize=skills.length){
+ const limit=mode==='auto'?3:practiceSize,items=[],seen=[];
+ for(const skill of skills){
+   const q=generate(skill,seen);
+   let candidate=item(q);
+   if(mode==='auto'&&candidate.seenBefore&&!mastered(owner(q.id))){
+     candidate=recoveryItem(candidate,avoidFor(q.id,seen));
+     if(candidate.seenBefore)continue;
+   }
+   items.push(candidate);seen.push(candidate.q.signature);
+   if(items.length===limit)break;
+ }
+ return items;
+}
 function i4dRound(mode){
  let skills=i4dSkills(),missing=i4dGoal().missingSkills,selected=mode==='auto'&&missing.length?skills.filter(s=>missing.includes(s[0])):skills;
- if(mode==='auto')selected=(missing.length?selected:shuffle(selected)).slice(0,3);
- let seen=[],w=()=>preferredWorlds().length&&ri(0,2)!==0?pick(preferredWorlds()):-1;
- let items=selected.map(([s,id])=>{let q=i4dGenerate(w(),id,avoidFor(id,seen),p=>i4dSpec(id,...p).skill===s);seen.push(q.signature);return item(q)});if(mode==='practice'){for(let m of ['read','build']){let q=i4dGenerate(-1,'decimal',avoidFor('decimal',seen),p=>p[0]===m);seen.push(q.signature);items.push(item(q))}}return items
+ if(mode==='auto'&&!missing.length)selected=shuffle(selected);
+ let w=()=>preferredWorlds().length&&ri(0,2)!==0?pick(preferredWorlds()):-1;
+ let items=specializedItems(mode,selected,([s,id],seen)=>i4dGenerate(w(),id,avoidFor(id,seen),p=>i4dSpec(id,...p).skill===s));
+ if(mode==='practice'){let seen=items.map(x=>x.q.signature);for(let m of ['read','build']){let q=i4dGenerate(-1,'decimal',avoidFor('decimal',seen),p=>p[0]===m);seen.push(q.signature);items.push(item(q))}}return items
 }
 function i4dEnsureExample(l){
  let q=l.item.q,z=i4dData(q),e=i4dData(l.example);
@@ -1494,6 +1519,7 @@ function i5aBank(id){
 }
 function i5aGenerate(w,id,avoid=[],filter=null){
  let rows=i5aBank(id).filter(p=>!filter||filter(p)),used=new Set(avoid);
+ rows=learningRows(rows,p=>i5aBank.meta.get(p).key);
  if(!rows.length)throw Error('I5a empty bank '+id);
  let meta=i5aBank.meta,fresh=used.size?rows.filter(p=>!used.has(meta.get(p).key)):rows,pool=fresh.length?fresh:rows;
  let mode=pick([...new Set(pool.map(p=>p[0]))]),group=pick([...new Set(pool.filter(p=>p[0]===mode).map(p=>meta.get(p).group))]);
@@ -1559,6 +1585,7 @@ function i5aSimpleExample(row,id){
 function i5aExample(q,extra=[]){
  let z=i5aData(q),w=allowedWorld(q.world)?q.world:-1,avoid=avoidFor(q.id,[q.signature,...extra]),bank=i5aBank(q.id);
  let rows=bank.filter(p=>p[0]===z.m&&(z.m==='read'||z.m==='place'?i5aSimpleExample(p,q.id):i5aBank.meta.get(p).group==='unit'&&p[5]-p[4]<=4)&&i5aBank.meta.get(p).key!==q.signature);
+ rows=learningRows(rows,p=>i5aBank.meta.get(p).key);
  let different=rows.filter(p=>p[5]-p[4]!==z.b-z.a),fresh=p=>!avoid.includes(i5aBank.meta.get(p).key);
  let pool=[different.filter(fresh),rows.filter(fresh),different,rows].find(a=>a.length);
  if(!pool)return i5aGenerate(w,q.id,avoid,p=>p[0]===z.m);
@@ -1719,6 +1746,7 @@ function i5bExtraKeys(id){let p=id==='compare'?[[F(-1,3),F(0)],[F(0),F(1,4)],[F(
 function i5bGenerate(w,id,avoid=[],mode=null,simple=false){
  let rows=i5bBank(id).filter(r=>!mode||r[0]===mode);
  if(simple){let easy=rows.filter(r=>{let v=r.slice(2);return v.every(a=>Math.abs(a[0])<=9&&a[1]<=8&&Math.abs(val(a))<=2)&&(id!=='between'||v[0][1]===v[1][1]||r[1]==='dd')&&(id!=='order'||v.length<=4&&v.every(a=>[1,2,4,5,8].includes(a[1])))});if(easy.length)rows=easy}
+ rows=learningRows(rows,p=>i5bBank.meta.get(p).key);
  let used=new Set([...avoid.map(k=>i5bHistoryKey(id,k)||k),...i5bExtraKeys(id)]),fresh=used.size?rows.filter(r=>!used.has(i5bBank.meta.get(r).key)):rows,pool=fresh.length?fresh:rows;
  if(id==='compare'){let rel=pick([...new Set(pool.map(r=>i5bBank.meta.get(r).relation))]);pool=pool.filter(r=>i5bBank.meta.get(r).relation===rel)}
  let r=pick(pool);if(id==='order'){let p=shuffle(r.slice(2).map((v,i)=>[v,r[1][i]]));r=[r[0],p.map(x=>x[1]).join(''),...p.map(x=>x[0])]}return i5bQuestion(w,id,...r)
@@ -1930,6 +1958,7 @@ function i5cReserved(id){if(!['opp','abs'].includes(id))return [];return i5cLabV
 function i5cGenerate(w,id,avoid=[],filter=null,simple=false){
  let rows=i5cBank(id).filter(r=>!filter||filter(i5cBank.meta.get(r)));
  if(simple){let easy=rows.filter(r=>r.slice(2).every(a=>a[1]<=5&&Math.abs(val(a))<=3));if(easy.length)rows=easy}
+ rows=learningRows(rows,p=>i5cBank.meta.get(p).key);
  if(!rows.length)throw Error('I5c empty bank');
  let used=new Set([...avoid.map(k=>i5cHistoryKey(id,k)||k),...i5cReserved(id)]);
  let fresh=rows.filter(r=>!used.has(i5cBank.meta.get(r).key)),pool=fresh.length?fresh:rows;
@@ -1951,12 +1980,15 @@ function i5cGoal(){
 function i5cWorld(){return preferredWorlds().length?pick(preferredWorlds()):-1}
 function i5cChallengeFilter(skill,z){return i5cSkillOfQuestion(z)===skill&&(skill!=='opp'||z.m==='opp'&&z.a[0]>0)&&(skill!=='abs'||z.m==='abs'&&z.a[0]>0)&&(skill!=='same'&&skill!=='cross'||z.m==='dist')}
 function i5cRound(mode){
- let skills=i5cSkills(),missing=i5cGoal().missingSkills,selected=mode==='auto'?(missing.length?skills.filter(s=>missing.includes(s[0])):shuffle(skills)).slice(0,3):skills,seen=[],items=[];
+ if(mode==='auto'){
+  const skills=i5cSkills(),missing=i5cGoal().missingSkills;
+  const selected=missing.length?skills.filter(s=>missing.includes(s[0])):shuffle(skills);
+  return specializedItems(mode,selected,([skill,id],seen)=>i5cGenerate(i5cWorld(),id,avoidFor(id,seen),z=>i5cChallengeFilter(skill,z)));
+ }
+ let seen=[],items=[];
  let put=(id,f)=>{let q=i5cGenerate(i5cWorld(),id,avoidFor(id,seen),f);seen.push(q.signature);items.push(item(q))};
- if(mode==='auto'){for(let [skill,id] of selected)put(id,z=>i5cChallengeFilter(skill,z))}else{
   let opp=pick(['opp','inverse','sym','diagnose','reciprocal']),ab=pick(['abs','visual','diagnose']),extra=pick(['contrast','pair','magnitude']),dc=pick(['same','cross','zero','equal']),pickMode=pick(['both','shift']),zero=ri(0,3)===0;
   put('opp',z=>z.m===(zero?'opp':opp)&&(!zero||!z.a[0]));put('abs',z=>z.m===(zero?'abs':ab)&&(!zero||!z.a[0]));put('dist',z=>z.m==='dist'&&['same','cross'].includes(z.skill));put('abs',z=>z.m===extra);put('dist',z=>z.m==='measure'&&(dc==='zero'?!z.a[0]||!z.b[0]:dc==='equal'?eq(z.a,z.b):z.skill===dc));put('dist',z=>z.m===pickMode);
- }
  return items
 }
 function i5cPicture(q,reveal=true){
@@ -2151,7 +2183,7 @@ function i5dBank(id){
 }
 function i5dReserved(id){return [-3,-2,-1,0,1,2,3].flatMap(a=>[-3,0,3].map(b=>i5dKey(id,'calc','ff',F(a),F(b))))}
 function i5dGenerate(w,id,avoid=[],filter=null,simple=false){
- let rows=i5dBank(id).filter(z=>(!filter||filter(z))&&(!simple||z.a[1]===1&&z.b[1]===1));if(!rows.length)throw Error('Empty I5d bank');
+ let rows=i5dBank(id).filter(z=>(!filter||filter(z))&&(!simple||z.a[1]===1&&z.b[1]===1));rows=learningRows(rows,z=>i5dKey(id,z.m,z.fmt,z.a,z.b));if(!rows.length)throw Error('Empty I5d bank');
  let used=new Set([...avoid,...i5dReserved(id)].map(k=>i5dHistoryKey(id,k)).filter(Boolean).map(k=>JSON.stringify(JSON.parse(k)[3].slice(2)))),fresh=rows.filter(z=>!used.has(JSON.stringify([z.a,z.b]))),pool=fresh.length?fresh:rows;
  let m=pick([...new Set(pool.map(z=>z.m))]),z=pick(pool.filter(z=>z.m===m));return i5dQuestion(w,id,z.m,ri(0,1)?z.fmt:'ff',z.a,z.b)
 }
@@ -2162,8 +2194,8 @@ function i5dGoal(){
  return {total:6-missingSkills.length,minimum:6,missingSkills,missing:[...new Set(skills.filter(s=>missingSkills.includes(s[0])).map(s=>s[1]))],remaining:complete?0:missingSkills.length,complete,legacy}
 }
 function i5dRound(mode){
- let skills=i5dSkills(),missing=i5dGoal().missingSkills,chosen=mode==='auto'?(missing.length?skills.filter(s=>missing.includes(s[0])):shuffle(skills)).slice(0,3):skills,seen=[];
- return chosen.map(([k,id])=>{let q=i5dGenerate(i5cWorld(),id,avoidFor(id,seen),z=>z.skill===k&&(mode==='auto'?(k==='zero'?z.m==='interpret':k==='undo'?z.m==='undo':z.m==='calc'):z.m!=='diagnose'));seen.push(q.signature);return item(q)})
+ let skills=i5dSkills(),missing=i5dGoal().missingSkills,chosen=mode==='auto'?(missing.length?skills.filter(s=>missing.includes(s[0])):shuffle(skills)):skills;
+ return specializedItems(mode,chosen,([k,id],seen)=>i5dGenerate(i5cWorld(),id,avoidFor(id,seen),z=>z.skill===k&&(mode==='auto'?(k==='zero'?z.m==='interpret':k==='undo'?z.m==='undo':z.m==='calc'):z.m!=='diagnose')))
 }
 function i5dValidLab(z){return obj(z)&&integer(z.a,-3,3)&&integer(z.b,0,2)&&integer(z.op,0,1)&&(z.guess===null||[-1,0,1].includes(z.guess))&&flag(z.reveal)&&(!z.reveal||z.guess!==null)}
 function i5dLabHTML(){
@@ -2307,6 +2339,7 @@ function i5eBank(id){
 }
 function i5eGenerate(w,id,avoid=[],filter=null,practice=false){
  let rows=i5eBank(id).filter(z=>!filter||filter(z)),used=new Set(avoid.map(k=>i5eHistoryKey(id,k)).filter(Boolean));if(id==='add')used.add(i5eKey(id,'+','calc',F(1,2),F(1,3)));
+ rows=learningRows(rows,z=>i5eKey(id,z.op,'calc',z.a,z.b));
  let fresh=rows.filter(z=>!used.has(i5eKey(id,z.op,'calc',z.a,z.b))),pool=fresh.length?fresh:rows;if(!pool.length)throw Error('Empty I5e bank');
  // Select mathematical skill first rather than weighting by the number of operand pairs.
  let skill=pick([...new Set(pool.map(z=>z.skill))]),z=pick(pool.filter(z=>z.skill===skill)),m=practice&&!z.dec&&z.a[1]!==z.b[1]&&ri(0,3)===0?pick(['den','numerator']):'calc';
@@ -2319,7 +2352,13 @@ function i5eLessonQuestion(id,avoid,skill=null,w=-1){
 }
 function i5eOldMastered(s){return i5eIds.every(id=>s.records?.[id]?.auto?.some(k=>!i5eTagged(k)))}
 function i5eGoal(){let done=new Set();for(let id of i5eIds)for(let k of record(id).auto){let z=i5eKeyData(id,k);if(z&&z.m==='calc')done.add(z.skill)}let skills=i5eSkills(),missingSkills=skills.filter(v=>!done.has(v[0])).map(v=>v[0]),legacy=state.additiveLegacyMastered&&missingSkills.length>0,complete=legacy||!missingSkills.length;return {total:6-missingSkills.length,minimum:6,missingSkills,missing:[...new Set(skills.filter(v=>missingSkills.includes(v[0])).map(v=>v[1]))],remaining:complete?0:missingSkills.length,legacy,complete}}
-function i5eRound(mode){let skills=i5eSkills(),missing=i5eGoal().missingSkills,selected=mode==='auto'?(missing.length?skills.filter(v=>missing.includes(v[0])):shuffle(skills)).slice(0,3):skills,seen=[];return selected.map(([k,id])=>{if(k==='equal'||k==='mixed')id=pick(['add','sub']);let q=i5eGenerate(i5cWorld(),id,avoidFor(id,seen),z=>z.skill===k,mode!=='auto');seen.push(q.signature);return item(q)})}
+function i5eRound(mode){
+ let skills=i5eSkills(),missing=i5eGoal().missingSkills,selected=mode==='auto'?(missing.length?skills.filter(v=>missing.includes(v[0])):shuffle(skills)):skills;
+ return specializedItems(mode,selected,([k,id],seen)=>{
+  if(k==='equal'||k==='mixed')id=pick(['add','sub']);
+  return i5eGenerate(i5cWorld(),id,avoidFor(id,seen),z=>z.skill===k,mode!=='auto');
+ });
+}
 function i5eLessonHTML(id,l){let x=l.item,q=x.q,e=l.example,z=i5eData(q),ready=x.checked||x.attempts||x.hints||x.finished;return '<section class="panel lesson i2b-lesson"><div class="tag">⭐ '+T('Aprende con Nova','Learn with Nova')+'</div><h2>'+esc(titleOf(id))+'</h2>'+nova(math(tr(family[id].teach)))+'<details class="example" '+(ready?'':'open')+'><summary><strong>'+T('Observa un ejemplo','Study an example')+'</strong></summary>'+themedQuestion(e,'p')+workedHTML(e)+i5ePicture(e,true)+'</details>'+(z.dec?'':i5eDenLab())+'<h3>'+T('Ahora tú','Your turn')+'</h3>'+questionHTML(q,x,'learn')+'<div class="row">'+(ready?(x.finished&&!x.ok?btn(T('Probar otra pregunta','Try another question'),'learnretry','primary'):btn(T('Practicar','Practise'),'family','primary','data-id="'+id+'"')+btn(T('Ir al desafío','Go to challenge'),'start','secondary','data-i="12" data-mode="auto"')):'')+btn(T('Volver al objetivo','Back to objective'),'objective','secondary','data-i="12"')+'</div></section>'}
 
 
@@ -2490,7 +2529,7 @@ function i5fGenerate(w,id,avoid=[],mode=null,lesson=false){
   else if(id==='balance'||id==='missing'){m=id==='balance'?'final':mode||pick(['initial','change']);c=F(0);if(!lesson&&ri(0,1)){a=F(ri(-40,40),base);b=F(ri(-20,20),base)}}
   else{m='compare';k=pick([-1,1]);c=pick([F(0),F(1,2),F(1)]);if(ri(0,3)===0)b=k===1?sub(c,a):sub(a,c);if(fmt==='d'&&i4dPlaces(b)<0)continue}
   let z=i5fSpec(id,m,fmt,a,b,c,k);if(!z)continue;
-  let q=i5fQuestion(w,id,m,fmt,a,b,c,k);fallback=q;if(!used.has(q.signature))return q;
+  let q=i5fQuestion(w,id,m,fmt,a,b,c,k);if(!learningKey(q.signature))continue;fallback=q;if(!used.has(q.signature))return q;
  }
  if(fallback)return fallback;throw Error('I5f bank generation failed: '+id)
 }
@@ -2631,6 +2670,7 @@ const i6aPedagogy={accept:i6aData,worked:i6aWorked,hints:i6aHints,feedback:i6aFe
 const i6aLabFactors=[F(0),F(1,2),F(1),F(3,2),F(2)];
 function i6aReserved(id){return id==='effect'?i6aLabFactors.map(b=>i6aKey(id,'f',F(6),b,F(1),2)):[]}
 function i6aGenerate(w,id,avoid=[],lesson=false){
+ const exposed=id==='multiply'?exposedPowers(avoid):null,pending=id==='multiply'?pendingPowers():null;
  let used=new Set([...avoid.map(k=>i6aHistoryKey(id,k)||k),...i6aReserved(id)]),fallback;
  for(let tries=0;tries<400;tries++){
   let fmt=pick(['f','f','d']),draw=()=>fmt==='d'?F(ri(-30,30),pick([10,100])):F(ri(-12,12),pick([1,1,2,3,4,5,6,7,8,9,10,12])),a=draw(),b=draw(),c=F(1),k=2;
@@ -2638,7 +2678,7 @@ function i6aGenerate(w,id,avoid=[],lesson=false){
   else if(id==='signmul'){k=lesson?2:pick([2,3,3]);if(k===3)c=draw();let target=ri(-1,1);if(target===0){let f=[a,b,c];f[ri(0,k-1)]=F(0);[a,b,c]=f}else if(!a[0]||!b[0]||!c[0]||Math.sign(a[0]*b[0]*c[0])!==target)continue}
   else {if(lesson){fmt='f';a=F(ri(2,9),pick([4,5,7,8]));b=F(ri(2,12),pick([3,5,6,9,10]));if(!i6aCross({factors:[a,b]}).steps.length)continue}else{k=pick([2,2,2,3]);if(k===3)c=draw();if(ri(0,5)===0)a=F(0)}}
   let z=i6aSpec(id,fmt,a,b,c,k);if(!z)continue;
-  let q=i6aQuestion(w,id,fmt,a,b,c,k);fallback=q;if(!used.has(q.signature))return q
+  let q=i6aQuestion(w,id,fmt,a,b,c,k);if(!learningKey(q.signature))continue;fallback=q;if(!used.has(q.signature)&&(!exposed||availablePower(q.signature,exposed,pending)))return q
  }
  if(fallback)return fallback;throw Error('I6a bank generation failed: '+id)
 }
@@ -2848,11 +2888,17 @@ function i7bWorked(q){let z=i7bData(q),l=state.lang,formula='',steps=[i7bRules[z
 function i7bHints(q){let z=i7bData(q),op=z.law==='samebase'?' + ':z.law==='samebasediv'?' − ':z.law==='sameexpdiv'?' ÷ ':' × ',a=z.equalBase?String(z.n):fs(z.a),b=z.equalBase?String(z.k):fs(z.b),r=z.equalBase?String(z.exp):fs(z.base),formula=z.type==='num'&&['direct','missing'].includes(z.m)?a+op+(z.m==='missing'?'□':b)+' = '+(z.m==='missing'?r:'□'):'';return [{text:B('¿Qué coincide: las bases, los exponentes o ninguno? ¿Qué operación aparece?','What matches: the bases, the exponents or neither? What operation is shown?')},{text:i7bRules[z.law],formula}]}
 function i7bFeedback(q,x){let z=i7bData(q);if(x.ok)return B('¡Correcto!','Correct!');if(z.m==='judge'||z.m==='choose'||z.m==='expand')return i7bRules[z.law];if(z.m==='missing')return z.equalBase?B('Primero identifica la operación entre exponentes. ¿Qué número falta para llegar al exponente final?','First identify the operation on the exponents. What number is missing to reach the final exponent?'):B('Busca la base que falta operando con las otras dos bases. Conserva el exponente.','Find the missing base using the other two bases. Keep the exponent.');if(z.m==='verify')return B('Calcula primero las potencias y después la operación indicada.','Calculate the powers first, then the operation shown.');let p=parseNum(x.draft)?.v;if(z.equalBase&&p){if(z.law==='samebase'&&eq(p,F(z.n*z.k)))return B('En un producto de igual base, reúne los factores: suma los exponentes, no los multipliques.','For a product with the same base, combine the factors: add the exponents, do not multiply them.');if(z.law==='powerpower'&&eq(p,F(z.n+z.k)))return B('Una potencia de otra potencia repite grupos de factores: multiplica los exponentes, no los sumes.','A power of a power repeats groups of factors: multiply the exponents, do not add them.');if(z.law==='samebasediv'&&eq(p,F(z.n+z.k)))return B('En un cociente de igual base se cancelan factores: resta los exponentes.','In a quotient with the same base, factors cancel: subtract the exponents.')}if(z.equalExp&&p&&eq(p,neg(z.answer)))return B('Revisa el signo al operar las bases. El exponente se conserva.','Check the sign when operating on the bases. Keep the exponent.');return i7bRules[z.law]}
 const i7bPedagogy={accept:i7bData,worked:i7bWorked,hints:i7bHints,feedback:i7bFeedback};
-function i7bGenerate(w,id,avoid=[],forceMode=null,forceLaw=null){let bases=[F(2),F(3),F(4),F(5),F(7),F(1,2),F(2,3),F(3,5),F(5,2),F(3,2),F(2,5),F(-2),F(-3),F(-1,2),F(-2,3),F(-3,5),F(7,10)],laws=id==='powererror'?(forceLaw?[forceLaw]:[...i7bIds.slice(0,5),'sum','different']):[id],modes=forceMode?[forceMode]:id==='powererror'?['judge','choose']:['direct','direct','missing','verify',...(['sameexp','sameexpdiv'].includes(id)?['expand']:[])],candidates=[],used=new Set(avoid.map(i7bNovel).filter(Boolean));
- for(let trial=0;trial<240;trial++){let law=pick(laws),m=pick(modes),a=pick(bases),b=['samebase','samebasediv','powerpower'].includes(law)?F(1):pick(bases),n=ri(2,5),k=['sameexp','sameexpdiv'].includes(law)?n:ri(1,5),variant=m==='judge'&&law!=='sum'?ri(0,1):0;if(law==='sum'){n=2;k=2}let fmt=i4dPlaces(a)>0&&i4dPlaces(b)>=0&&ri(0,2)===0?'d':'f';if([1,2,5,9].includes(w)&&law==='samebase'&&m==='direct')a=F(2);if(w===3&&law==='powerpower'&&m==='direct'){a=F(2);k=3;n=ri(2,3)}if(w===0&&law==='sameexp'&&m==='direct'){a=F(ri(2,5));b=F(ri(2,5));n=k=2}let z=i7bSpec(id,m,a,b,n,k,law,variant,fmt);if(!z)continue;if(z.m==='expand'){let wrong1=law==='sameexp'?mul(pow(a,n),b):div(pow(a,n),b),wrong2=law==='sameexp'?mul(a,pow(b,n)):div(a,pow(b,n));if(eq(wrong1,z.value)||eq(wrong2,z.value)||eq(wrong1,wrong2))continue}let args=[m,a,b,n,k,law,variant,fmt],key=i7bKey(id,...args);candidates.push(args);if(!used.has(i7bNovel(key)))return i7bQuestion(w,id,...args)}
+function i7bGenerate(w,id,avoid=[],forceMode=null,forceLaw=null){const exposed=exposedPowers(avoid),pending=pendingPowers();let bases=[F(2),F(3),F(4),F(5),F(7),F(1,2),F(2,3),F(3,5),F(5,2),F(3,2),F(2,5),F(-2),F(-3),F(-1,2),F(-2,3),F(-3,5),F(7,10)],laws=id==='powererror'?(forceLaw?[forceLaw]:[...i7bIds.slice(0,5),'sum','different']):[id],modes=forceMode?[forceMode]:id==='powererror'?['judge','choose']:['direct','direct','missing','verify',...(['sameexp','sameexpdiv'].includes(id)?['expand']:[])],candidates=[],used=new Set(avoid.map(i7bNovel).filter(Boolean));
+ for(let trial=0;trial<240;trial++){let law=pick(laws),m=pick(modes),a=pick(bases),b=['samebase','samebasediv','powerpower'].includes(law)?F(1):pick(bases),n=ri(2,5),k=['sameexp','sameexpdiv'].includes(law)?n:ri(1,5),variant=m==='judge'&&law!=='sum'?ri(0,1):0;if(law==='sum'){n=2;k=2}let fmt=i4dPlaces(a)>0&&i4dPlaces(b)>=0&&ri(0,2)===0?'d':'f';if([1,2,5,9].includes(w)&&law==='samebase'&&m==='direct')a=F(2);if(w===3&&law==='powerpower'&&m==='direct'){a=F(2);k=3;n=ri(2,3)}if(w===0&&law==='sameexp'&&m==='direct'){a=F(ri(2,5));b=F(ri(2,5));n=k=2}let z=i7bSpec(id,m,a,b,n,k,law,variant,fmt);if(!z)continue;if(z.m==='expand'){let wrong1=law==='sameexp'?mul(pow(a,n),b):div(pow(a,n),b),wrong2=law==='sameexp'?mul(a,pow(b,n)):div(a,pow(b,n));if(eq(wrong1,z.value)||eq(wrong2,z.value)||eq(wrong1,wrong2))continue}let args=[m,a,b,n,k,law,variant,fmt],key=i7bKey(id,...args);if(!learningKey(key))continue;candidates.push(args);if(!used.has(i7bNovel(key))&&availablePower(key,exposed,pending))return i7bQuestion(w,id,...args)}
  if(w>=0)return i7bGenerate(-1,id,avoid,forceMode,forceLaw);if(!candidates.length&&forceMode)return i7bGenerate(-1,id,avoid,null,forceLaw);if(!candidates.length)throw Error('I7b bank empty');return i7bQuestion(w,id,...pick(candidates))}
 function i7bGoal(){let missing=i7bIds.filter(id=>!record(id).auto.length);return {total:6-missing.length,minimum:6,missing,remaining:missing.length,complete:!missing.length}}
-function i7bRound(mode){let ids=mode==='auto'?(i7bGoal().missing.length?i7bGoal().missing:shuffle(i7bIds)).slice(0,3):i7bIds,seen=[];return ids.map(id=>{let m=mode==='auto'?(id==='powererror'?'choose':pick(['direct','missing',...(['sameexp','sameexpdiv'].includes(id)?['expand']:[])])):null,q=i7bGenerate(i5cWorld(),id,avoidFor(id,seen),m);seen.push(q.signature);return item(q)})}
+function i7bRound(mode){
+ let ids=mode==='auto'?(i7bGoal().missing.length?i7bGoal().missing:shuffle(i7bIds)):i7bIds;
+ return specializedItems(mode,ids,(id,seen)=>{
+  let m=mode==='auto'?(id==='powererror'?'choose':pick(['direct','missing',...(['sameexp','sameexpdiv'].includes(id)?['expand']:[])])):null;
+  return i7bGenerate(i5cWorld(),id,avoidFor(id,seen),m);
+ });
+}
 function i7bLessonHTML(id,l){let x=l.item,q=x.q,e=l.example,z=i7bData(q),ready=x.checked||x.attempts||x.hints||x.finished;return '<section class="panel lesson i2b-lesson"><div class="tag">⭐ '+T('Aprende con Nova','Learn with Nova')+'</div><h2>'+esc(tr(i7bNames[id]))+'</h2>'+nova(T('Observa qué cambia y qué se conserva.','Look at what changes and what stays the same.'))+'<details class="example" '+(ready?'':'open')+'><summary><strong>'+T('Observa un ejemplo','Study an example')+'</strong></summary>'+themedQuestion(e,'p') +i7bPicture(e)+workedHTML(e,null,false)+i7bGeneral(i7bData(e).law)+'</details><h3>'+T('Ahora tú','Your turn')+'</h3>'+questionHTML(q,x,'learn')+'<div class="row">'+(ready?(x.finished&&!x.ok?btn(T('Probar otra pregunta','Try another question'),'learnretry','primary'):btn(T('Practicar','Practise'),'family','primary','data-id="'+id+'"')+btn(T('Ir al desafío','Go to challenge'),'start','secondary','data-i="19" data-mode="auto"')):'')+btn(T('Volver al objetivo','Back to objective'),'objective','secondary','data-i="19"')+'</div></section>'}
 
 
@@ -2947,14 +2993,37 @@ function i7cUnit(q){let z=i7cData(q);return z?.id==='root'&&z.m==='calc'?([0,7,9
 function i7cParse(q,raw){let t=String(raw).trim(),unit=i7cUnit(q);if(unit==='m'&&t.endsWith('m'))t=t.slice(0,-1).trim();else if(unit==='bloques'||unit==='blocks')t=t.replace(/\s*(?:bloques?|blocks?)$/i,'').trim();return parseNum(t)}
 function i7cFeedback(q,x){let z=i7cData(q),p=i7cParse(q,x.draft)?.v;if(x.ok)return B('¡Correcto!','Correct!');if(z.id==='pattern'&&z.type==='choice')return B('Compara la base con 0 y 1. Si es −1, piensa en si el exponente es par o impar.','Compare the base with 0 and 1. If it is −1, think about whether the exponent is even or odd.');if(z.m==='estimate')return i7cTeach(z);if(p&&z.type==='num'){if(z.id==='root'&&z.m==='calc'&&z.a[0]>0){if(eq(p,neg(z.a)))return B('El cuadrado coincide, pero la raíz cuadrada no puede ser negativa.','The square matches, but the square root cannot be negative.');if(eq(p,div(z.radicand,F(2))))return B('No dividas entre 2: busca un número que multiplicado por sí mismo dé el radicando.','Do not divide by 2: find a number which multiplied by itself gives the radicand.');if(z.a[1]>1&&eq(p,F(z.a[0],z.radicand[1])))return B('Puede que solo hayas calculado la raíz del numerador. Revisa también el denominador.','You may have found only the numerator’s root. Check the denominator too.');if(z.fmt==='d')return B('Comprueba la posición de la coma elevando tu respuesta al cuadrado.','Check the decimal point by squaring your answer.')}if(z.id==='rootmeaning'){if(z.m==='principal'&&p[0]<0)return B('La raíz cuadrada principal no puede ser negativa.','The principal square root cannot be negative.');return B('Fíjate en si el signo menos está dentro o fuera de la raíz.','Check whether the minus is inside or outside the square root.')}}return i7cHints(q)[1].text}
 const i7cPedagogy={accept:i7cData,worked:i7cWorked,feedback:i7cFeedback,hints:i7cHints};
+function* i7cRows(id,modes=i7cModes[id]){
+ const pool=id==='pattern'?[F(0),F(1),F(-1),F(2),F(3),F(1,2),F(2,3),F(3,4),F(3,2),F(4,3),F(5,2),F(2,5),F(4,5),F(5,4),F(3,5),F(7,5),F(1,3),F(1,4),F(5,3),F(6,5),F(7,10),F(9,10),F(11,10),...Array.from({length:8},(_,i)=>i+2).flatMap(d=>Array.from({length:d*2-1},(_,i)=>F(i+1,d)))]:[...Array.from({length:31},(_,i)=>F(i)),...Array.from({length:12},(_,i)=>i+1).flatMap(n=>[2,3,4,5,7,8,10,11,12].map(d=>F(n,d))).filter(a=>a[1]>1)];
+ const bases=[...new Map(pool.map(a=>[fs(a),a])).values()];
+ for(const m of modes)for(const a of bases)for(const n of id==='pattern'?[2,3,4,5]:[2])
+   for(const fmt of ['f','d'])for(const scale of id==='root'&&m==='calc'?[1,2,3]:[1]){
+     const args=[m,a,n,fmt,scale];
+     if(i7cSpec(id,...args))yield args;
+   }
+}
 function i7cGenerate(w,id,avoid=[],skill=null,mode=null,creditOnly=false,distinctFrom=null){
- let used=new Set(avoid.flatMap(i7cExposures)),candidates=[],all=[],modes=mode?[mode]:i7cModes[id];let pool=id==='pattern'?[F(0),F(1),F(-1),F(2),F(3),F(1,2),F(2,3),F(3,4),F(3,2),F(4,3),F(5,2),F(2,5),F(4,5),F(5,4),F(3,5),F(7,5),F(1,3),F(1,4),F(5,3),F(6,5),F(7,10),F(9,10),F(11,10),...Array.from({length:8},(_,i)=>i+2).flatMap(d=>Array.from({length:d*2-1},(_,i)=>F(i+1,d)))]:[...Array.from({length:31},(_,i)=>F(i)),...Array.from({length:12},(_,i)=>i+1).flatMap(n=>[2,3,4,5,7,8,10,11,12].map(d=>F(n,d))).filter(a=>a[1]>1)];
- for(let m of modes)for(let a of pool)for(let n of id==='pattern'?[2,3,4,5]:[2])for(let fmt of ['f','d'])for(let scale of id==='root'&&m==='calc'?[1,2,3]:[1]){let z=i7cSpec(id,m,a,n,fmt,scale);if(!z||skill&&z.skill!==skill||creditOnly&&!i7cCredit(z))continue;let args=[m,a,n,fmt,scale],key=i7cKey(id,...args);if(distinctFrom&&(i7cExposed(key,distinctFrom)||i7cExposed(distinctFrom,key)))continue;all.push(args);if(!used.has(i7cNovel(key)))candidates.push(args)}
- if(!all.length)throw Error('I7c bank empty');let bag=candidates.length?candidates:all,theme=bag.filter(args=>i7cContext(i7cSpec(id,...args),w,'es')),use=theme.length&&ri(0,2)!==0;return i7cQuestion(use?w:-1,id,...pick(use?theme:bag))
+ const exposed=exposedPowers(avoid),pending=pendingPowers(),used=new Set(avoid.flatMap(i7cExposures));
+ const all=[],fresh=[];
+ for(const args of i7cRows(id,mode?[mode]:i7cModes[id])){
+   const z=i7cSpec(id,...args),key=i7cKey(id,...args);
+   if(skill&&z.skill!==skill||creditOnly&&!i7cCredit(z)||!learningKey(key))continue;
+   if(distinctFrom&&(i7cExposed(key,distinctFrom)||i7cExposed(distinctFrom,key)))continue;
+   all.push(args);
+   if(!used.has(i7cNovel(key))&&availablePower(key,exposed,pending))fresh.push(args);
+ }
+ if(!all.length)throw Error('I7c bank empty');
+ const bag=fresh.length?fresh:all,theme=bag.filter(args=>i7cContext(i7cSpec(id,...args),w,'es')),use=theme.length&&ri(0,2)!==0;
+ return i7cQuestion(use?w:-1,id,...pick(use?theme:bag));
 }
 function i7cOldMastered(s){return i7cIds.every(id=>Array.isArray(s.records?.[id]?.auto)&&s.records[id].auto.some(k=>!i7cTagged(k)))}
 function i7cGoal(){let done=new Set();for(let id of i7cIds)for(let k of record(id).auto){let z=i7cKeyData(id,k);if(z?.skill&&(!i7cTagged(k)||i7cCredit(z)))done.add(z.skill)}let missingSkills=i7cSkills.filter(v=>!done.has(v[0])).map(v=>v[0]),legacy=i7cOldMastered(state)&&missingSkills.length>0,complete=legacy||!missingSkills.length;return {total:5-missingSkills.length,minimum:5,missingSkills,missing:[...new Set(i7cSkills.filter(v=>missingSkills.includes(v[0])).map(v=>v[1]))],remaining:complete?0:missingSkills.length,legacy,complete}}
-function i7cRound(mode){let g=i7cGoal(),skills=mode==='auto'?(g.missingSkills.length?i7cSkills.filter(v=>g.missingSkills.includes(v[0])):shuffle(i7cSkills)).slice(0,3):i7cSkills,seen=[];return skills.map(([skill,id])=>{let q=i7cGenerate(i5cWorld(),id,avoidFor(id,seen),skill,null,mode==='auto');seen.push(q.signature);return item(q)})}
+function i7cRound(mode){
+ let g=i7cGoal(),skills=mode==='auto'?(g.missingSkills.length?i7cSkills.filter(v=>g.missingSkills.includes(v[0])):shuffle(i7cSkills)):i7cSkills;
+ return specializedItems(mode,skills,([skill,id],seen)=>{
+  return i7cGenerate(i5cWorld(),id,avoidFor(id,seen),skill,null,mode==='auto');
+ });
+}
 function i7cExploreItems(){let a=pick([F(1,2),F(2,3),F(3,4)]),b=pick([F(3,2),F(4,3),F(2)]),c=pick([F(3,5),F(5,4),F(2,5),F(5,2)]);return [['predict',a,2],['complete',a,4],['predict',b,2],['complete',b,4],['predict',F(0),2],['predict',F(1),2],['rule',F(1),2],['term',c,3]].map(([m,a,n])=>item(i7cQuestion(-1,'pattern',m,a,n)))}
 function i7cExplorePhase(s){if(s.mode!=='explore'||s.objective!==20||s.items.length!==8)return '';let phase=[0,0,1,1,2,2,3,4][s.index],names=[B('Reducción','Reduction'),B('Crecimiento','Growth'),B('Casos especiales','Special cases'),B('Regla','Rule'),B('Aplica','Apply')],notes=[B('Predice antes de calcular.','Predict before calculating.'),B('Ya has hecho una predicción. Compruébala calculando otro término.','You have made a prediction. Check it by calculating another term.'),B('Ahora prueba con otra base.','Now try another base.'),B('Comprueba tu predicción con un cálculo.','Check your prediction with a calculation.'),B('Compara ahora con una base especial.','Now compare with a special base.'),B('Prueba otra base especial.','Try another special base.'),B('Compara los casos que acabas de estudiar.','Compare the cases you have just studied.'),B('Usa lo que has aprendido con una base nueva.','Use what you have learned with a new base.')];return '<div class="mini i7c-phases"><strong>'+T('Potencias que crecen o disminuyen','Powers that grow or shrink')+'</strong><p class="small">'+T('Fase ','Phase ')+(phase+1)+'/5 · '+tr(names[phase])+'</p><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px" aria-label="'+esc(T('Fase ','Phase ')+(phase+1)+'/5')+'">'+names.map((n,i)=>'<div aria-current="'+(i===phase?'step':'false')+'"><div style="height:6px;border-radius:4px;background:'+(i===phase?'#8658c9':i<phase?'#318d79':'#e3dded')+'"></div><span class="small" style="display:block;overflow-wrap:anywhere;font-weight:'+(i===phase?'700':'400')+'">'+esc(tr(n))+'</span></div>').join('')+'</div></div>'+nova(tr(notes[s.index]))}
 function i7cExploreConclusion(s){let full=s.items.length===8,dec=full?i7cData(s.items[1].q):null,inc=full?i7cData(s.items[3].q):null;return '<div class="mini i7c-explore-conclusion"><h3>'+T('El patrón que has estudiado','The pattern you have studied')+'</h3><p>'+T('Al aumentar el exponente entero positivo:','As the positive integer exponent increases:')+'</p><strong>'+T('Base mayor que 1: aumentan.','Base greater than 1: increase.')+'</strong>'+(inc?i7cPatternTable(inc):'')+'<strong>'+T('Base entre 0 y 1: disminuyen.','Base between 0 and 1: decrease.')+'</strong>'+(dec?i7cPatternTable(dec):'')+'<h4>'+T('Casos especiales','Special cases')+'</h4><p>'+T('Base 0: siempre 0.','Base 0: always 0.')+'<br>'+T('Base 1: siempre 1.','Base 1: always 1.')+'<br>'+T('Base −1: alterna entre −1 y 1.','Base −1: alternates between −1 and 1.')+'</p></div>'}
@@ -3023,15 +3092,28 @@ function i7aWorked(q){let z=i7aData(q),e=i7aExpr(z,state.lang),steps=[i7aTeach(z
 function i7aHints(q){let z=i7aData(q);return [{text:z.skill==='sign'?B('¿El signo menos está dentro o fuera de la base?','Is the minus sign inside or outside the base?'):z.m==='special'?B('Identifica la base y comprueba si el exponente es cero o positivo.','Identify the base and check whether the exponent is zero or positive.'):z.m==='exponent'?B('Observa si el exponente es 0 o 1.','Check whether the exponent is 0 or 1.'):B('El exponente indica cuántos factores iguales necesitas.','The exponent tells you how many equal factors you need.')},{text:z.m==='product'||z.m==='calc'?B('Escribe '+z.n+' factores iguales a la base. Si es una fracción, multiplica numeradores y denominadores.','Write '+z.n+' factors equal to the base. For a fraction, multiply numerators and denominators.'):i7aTeach(z)}]}
 function i7aFeedback(q,x){let z=i7aData(q);if(x.ok)return B('¡Correcto!','Correct!');if(z.m==='product')return B('El exponente cuenta los factores, no los sumandos. Cada factor debe ser igual a la base.','The exponent counts factors, not addends. Every factor must equal the base.');if(z.m==='compare')return B('Compara el número de factores negativos con el signo exterior. ¿Es par o impar el exponente?','Compare the number of negative factors with the outside minus. Is the exponent even or odd?');if(z.m==='special')return z.n===0?B('Antes de usar la regla del exponente cero, comprueba si la base es cero.','Before using the zero-exponent rule, check whether the base is zero.'):eq(z.a,F(-1))?B('Cuenta los factores negativos: ¿es par o impar el exponente?','Count the negative factors: is the exponent even or odd?'):B('Imagina un producto de factores iguales a esa base.','Imagine a product of factors equal to that base.');let p=parseNum(x.draft)?.v;if(z.type==='num'&&p){if(z.m==='calc'){let scaled=eq(p,mul(z.a,F(z.n))),numeratorOnly=z.a[1]>1&&eq(p,F(z.a[0]**z.n,z.a[1]));if(scaled&&numeratorOnly)return B('Revisa dos cosas: la potencia es un producto de factores iguales, no la base por el exponente. En una fracción debes elevar tanto el numerador como el denominador.','Check two things: a power is a product of equal factors, not the base times the exponent. Raise both the numerator and the denominator.');if(scaled)return B('Puede que hayas multiplicado la base por el exponente. Necesitas un producto de factores iguales.','You may have multiplied the base by the exponent. You need a product of equal factors.');if(numeratorOnly)return B('Puede que hayas elevado solo el numerador. También debes elevar el denominador al exponente.','You may have raised only the numerator. Raise the denominator to the exponent as well.');}if(z.skill==='sign'&&eq(p,neg(z.result)))return B('Revisa qué incluye la base y si el número de factores negativos es par o impar.','Check what belongs to the base and whether there is an even or odd number of negative factors.');if(z.n===0&&eq(p,F(0)))return B('El exponente cero no convierte la base en cero. Comprueba si la base es distinta de cero.','A zero exponent does not turn the base into zero. Check whether the base is nonzero.')}return i7aHints(q)[0].text}
 const i7aPedagogy={accept:i7aData,worked:i7aWorked,hints:i7aHints,feedback:i7aFeedback};
-function i7aGenerate(w,id,avoid=[],force=null,forceMode=null){let modes=forceMode?[forceMode]:i7aModes[id].filter(m=>!force||(m==='compare'?'sign':m)===force),used=new Set(avoid.map(i7aNovel).filter(Boolean)),candidates=[];
+function i7aRows(id,modes=i7aModes[id]){
+ const candidates=[];
  let bases=[F(2),F(3),F(4),F(5),F(10),F(1,2),F(2,3),F(3,4),F(2,5),F(3,2),F(5,2),F(7,3),F(1,5),F(4,5),F(5,4),F(7,10),F(9,10),F(3,10),F(6,5)];
  for(let m of modes){if(m==='special'){for(let a of [F(0),F(1),F(-1)])for(let n=0;n<=6;n++)if(i7aSpec(id,m,a,n,0,'f'))candidates.push([m,a,n,0,'f']);continue}
  let bs=m==='exponent'?[...bases,...bases.map(neg)]:bases;
  for(let a of bs)for(let n=m==='exponent'?0:2;n<=(m==='exponent'?1:m==='product'?5:6);n++)for(let out of (m==='sign'||m==='exponent'&&val(a)>0?[0,1]:[0])){let places=i4dPlaces(a),fmt=places>0&&places*n<=7&&Math.random()<0.45?'d':'f';if(i7aSpec(id,m,a,n,out,fmt))candidates.push([m,a,n,out,fmt])}}
- let available=candidates.filter(v=>{let k=i7aKey(id,...v);return !used.has(i7aNovel(k))&&!avoid.some(old=>i7aSame(old,k))}),v=pick(available.length?available:candidates);return i7aQuestion(w,id,...v)}
+ return candidates;
+}
+function i7aGenerate(w,id,avoid=[],force=null,forceMode=null){
+ const modes=forceMode?[forceMode]:i7aModes[id].filter(m=>!force||(m==='compare'?'sign':m)===force);
+ const used=new Set(avoid.map(i7aNovel).filter(Boolean));
+ let candidates=i7aRows(id,modes);
+ const exposed=exposedPowers(avoid),pending=pendingPowers();
+ candidates=candidates.filter(v=>learningKey(i7aKey(id,...v)));let available=candidates.filter(v=>{let k=i7aKey(id,...v);return availablePower(k,exposed,pending)&&!used.has(i7aNovel(k))&&!avoid.some(old=>i7aSame(old,k))}),v=pick(available.length?available:candidates);return i7aQuestion(w,id,...v)}
 function i7aOldMastered(s){return i7aIds.every(id=>Array.isArray(s.records?.[id]?.auto)&&s.records[id].auto.some(k=>!i7aTagged(k)))}
 function i7aGoal(){let done=new Set();for(let id of i7aIds)for(let k of record(id).auto){let z=i7aKeyData(id,k);if(z)done.add(z.skill)}let missingSkills=i7aSkills.filter(v=>!done.has(v[0])).map(v=>v[0]),legacy=state.powerLegacyMastered&&missingSkills.length>0,complete=legacy||!missingSkills.length;return {total:5-missingSkills.length,minimum:5,missingSkills,missing:[...new Set(i7aSkills.filter(v=>missingSkills.includes(v[0])).map(v=>v[1]))],remaining:complete?0:missingSkills.length,legacy,complete}}
-function i7aRound(mode){let g=i7aGoal(),skills=mode==='auto'?(g.missingSkills.length?i7aSkills.filter(v=>g.missingSkills.includes(v[0])):shuffle(i7aSkills)).slice(0,3):i7aSkills,seen=[];return skills.map(([skill,id])=>{let q=i7aGenerate(i5cWorld(),id,avoidFor(id,seen),skill);seen.push(q.signature);return item(q)})}
+function i7aRound(mode){
+ let g=i7aGoal(),skills=mode==='auto'?(g.missingSkills.length?i7aSkills.filter(v=>g.missingSkills.includes(v[0])):shuffle(i7aSkills)):i7aSkills;
+ return specializedItems(mode,skills,([skill,id],seen)=>{
+  return i7aGenerate(i5cWorld(),id,avoidFor(id,seen),skill);
+ });
+}
 function i7aLessonHTML(id,l){let x=l.item,q=x.q,e=l.example,z=i7aData(q),ready=x.checked||x.attempts||x.hints||x.finished;return '<section class="panel lesson i2b-lesson"><div class="tag">⭐ '+T('Aprende con Nova','Learn with Nova')+'</div><h2>'+esc(T(...i7aSkills.find(v=>v[0]===z.skill).slice(2)))+'</h2>'+nova(math(tr(i7aTeach(z))))+'<details class="example" '+(ready?'':'open')+'><summary><strong>'+T('Observa un ejemplo','Study an example')+'</strong></summary>'+themedQuestion(e,'p')+workedHTML(e)+'</details><h3>'+T('Ahora tú','Your turn')+'</h3>'+questionHTML(q,x,'learn')+'<div class="row">'+(ready?(x.finished&&!x.ok?btn(T('Probar otra pregunta','Try another question'),'learnretry','primary'):btn(T('Practicar','Practise'),'family','primary','data-id="'+id+'"')+btn(T('Ir al desafío','Go to challenge'),'start','secondary','data-i="18" data-mode="auto"')):'')+btn(T('Volver al objetivo','Back to objective'),'objective','secondary','data-i="18"')+'</div></section>'}
 
 const i6cIds=['mixed','fractionof','remain','model'];
@@ -3133,11 +3215,14 @@ function i6cGenerate(w,id,avoid=[],lesson=false,force=null){let used=new Set(avo
  else if(id==='fractionof'){b=proper();a=m==='amount'?F(b[1]*ri(2,8)):proper()}
  else if(id==='remain'){a=proper();b=proper()}
  else {a=F(ri(4,20),pick([1,2]));b=proper();if(m==='+'||m==='−'||m==='÷')b=F(ri(1,9),ri(2,6));if(m==='−'&&val(a)<=val(b))continue;kind=lesson?1:ri(0,1)}
- let q=i6cQuestion(w,id,m,fmt,a,b,c,d,kind);fallback=q;if(!used.has(i6cNovel(id,q.signature)))return q
+ let q=i6cQuestion(w,id,m,fmt,a,b,c,d,kind);if(!learningKey(q.signature))continue;fallback=q;if(!used.has(i6cNovel(id,q.signature)))return q
  }return fallback}
 const i6cPedagogy={accept:i6cData,worked:i6cWorked,hints:i6cHints,feedback:i6cFeedback};
 function i6cGoal(){let missing=i6cIds.filter(id=>!record(id).auto.length);return {total:4-missing.length,minimum:4,missing,remaining:missing.length,complete:!missing.length}}
-function i6cRound(mode){let ids=mode==='auto'?(i6cGoal().missing.length?i6cGoal().missing:shuffle(i6cIds)):i6cIds;return ids.slice(0,mode==='auto'?3:4).map(id=>item(make(id,undefined,avoidFor(id))))}
+function i6cRound(mode){
+ let ids=mode==='auto'?(i6cGoal().missing.length?i6cGoal().missing:shuffle(i6cIds)):i6cIds;
+ return specializedItems(mode,ids,(id,seen)=>make(id,undefined,avoidFor(id,seen)),4);
+}
 function i6cTitle(q){return i6cData(q)?.id==='fractionof'&&i6cData(q).m==='part'?T('Fracción de una fracción','Fraction of a fraction'):titleOf(q.id)}
 function i6cLessonHTML(id,l){let x=l.item,q=x.q,e=l.example,ready=x.checked||x.attempts||x.hints||x.finished;return '<section class="panel lesson i2b-lesson"><div class="tag">⭐ '+T('Aprende con Nova','Learn with Nova')+'</div><h2>'+esc(i6cTitle(q))+'</h2>'+nova(math(tr(i6cTeach[id])))+'<details class="example" '+(ready?'':'open')+'><summary><strong>'+T('Observa un ejemplo','Study an example')+'</strong></summary>'+themedQuestion(e,'p')+workedHTML(e)+i6cPicture(e,true)+'</details><h3>'+T('Ahora tú','Your turn')+'</h3>'+questionHTML(q,x,'learn')+'<div class="row">'+(ready?(x.finished&&!x.ok?btn(T('Probar otra pregunta','Try another question'),'learnretry','primary'):btn(T('Practicar','Practise'),'family','primary','data-id="'+id+'"')+btn(T('Ir al desafío','Go to challenge'),'start','secondary','data-i="17" data-mode="auto"')):'')+btn(T('Volver al objetivo','Back to objective'),'objective','secondary','data-i="17"')+'</div></section>'}
 const i6cTeach={mixed:B('Paréntesis; multiplicaciones y divisiones; sumas y restas. Si tienen la misma prioridad, de izquierda a derecha.','Brackets; multiplication and division; addition and subtraction. At equal priority, go left to right.'),fractionof:B('Para calcular una fracción de una cantidad, multiplica.','To find a fraction of an amount, multiply.'),remain:B('La segunda fracción se refiere a lo que queda.','The second fraction refers to what remains.'),model:B('Identifica la cantidad de referencia y qué necesitas averiguar.','Identify the reference amount and what you need to find.')};
@@ -3282,7 +3367,7 @@ function i6bGenerate(w,id,avoid=[],lesson=false){
  else if(id==='divcontext'){fmt='f';m=lesson?'measure':pick(['measure','measure','full','share']);b=m==='share'?F(ri(2,6)):F(ri(1,5),ri(2,6));let n=m==='full'?F(2*ri(1,6)+1,2):pick([F(ri(2,8)),F(ri(3,9),2)]);a=mul(b,n)}
  else if(id==='diverror'){fmt='f';m=pick(['invert','both','opposite','sign','effect']);if(m==='opposite'){b=F(1)}else if(m==='sign'){a=F(-ri(1,12),ri(1,4));b=F(-ri(1,5),ri(1,4))}else if(m==='effect'){a=F(ri(1,12));b=F(ri(1,4),5)}}
  let z=i6bSpec(id,m,fmt,a,b);if(!z)continue;
- let q=i6bQuestion(w,id,m,fmt,a,b);fallback=q;if(!used.has(q.signature))return q
+ let q=i6bQuestion(w,id,m,fmt,a,b);if(!learningKey(q.signature))continue;fallback=q;if(!used.has(q.signature))return q
  }if(fallback)return fallback;throw Error('I6b no candidate')
 }
 function i6bExploreItems(){let a=pick([F(1,2),F(1,3),F(2,3)]),b=F(ri(2,5)),c=pick([F(-1,2),F(-2),F(-3)]),d=pick([F(1),F(-1)]);let vals=[a,b,c,d,F(0)],reserved=vals.filter(v=>v[0]).flatMap(v=>[i6bKey('inverse','calc','f',v,F(1)),i6bKey('inverse','calc','f',F(v[1],v[0]),F(1))]);return vals.map(v=>item(i6bQuestion(-1,'inverse','predict','f',v))).concat([item(i6bGenerate(-1,'inverse',avoidFor('inverse',reserved)))])}
@@ -3292,7 +3377,10 @@ function i6bLessonHTML(id,l){
 }
 
 function i6bGoal(){let missing=i6bIds.filter(id=>!record(id).auto.length);return {total:5-missing.length,minimum:5,missing,remaining:missing.length,complete:!missing.length}}
-function i6bRound(mode){let ids=mode==='auto'&&i6bGoal().missing.length?i6bGoal().missing:[...i6bIds].sort((a,b)=>record(a).practiced.length-record(b).practiced.length);return ids.slice(0,3).map(id=>item(make(id,undefined,avoidFor(id))))}
+function i6bRound(mode){
+ let ids=mode==='auto'&&i6bGoal().missing.length?i6bGoal().missing:[...i6bIds].sort((a,b)=>record(a).practiced.length-record(b).practiced.length);
+ return specializedItems(mode,ids,(id,seen)=>make(id,undefined,avoidFor(id,seen)),3);
+}
 
 function validQuestion(q){
   if(!obj(q)||!familyId(q.id)||![q.ask,q.hint,q.solution].every(both)||!signature(q.signature)||!integer(q.world,-1,worlds.length-1))return false;
@@ -3541,7 +3629,8 @@ function record(id){let r=state.records[id]??={auto:[],practiced:[],last:0,first
 function dueSkills(now=Date.now()){return spaces.flatMap(s=>s[5]).filter(mastered).flatMap(i=>activeSkills(i)).filter(id=>{let r=record(id);return r.auto.length&&!r.consolidated&&now-r.first>=REVIEW_DAY}).sort((a,b)=>record(a).first-record(b).first)}
 function pendingSpaced(){let s=state.work.spaced;return s&&s.index<s.items.length?s:null}
 function spacedPanel(homePage=false){let pending=pendingSpaced(),due=dueSkills();if(!pending&&!due.length)return homePage?'':`<p class="small">${T('Cuando hayas aprendido un objetivo y haya pasado al menos un día, Nova te propondrá preguntas nuevas aquí. Es opcional.','Once you have completed an objective and at least one day has passed, Nova will suggest new questions here. This is optional.')}</p>`;if(homePage&&Date.now()<(state.spacedDismissUntil||0))return '';let areas=[...new Set((pending?pending.items.slice(pending.index).map(x=>x.q.id):due).map(id=>spOf(owner(id))))];return `<section class="panel slim"><div class="tag">💎 ${T('Repaso voluntario','Optional review')}</div><h3>${T('¿Todavía lo recuerdas?','Do you still remember?')}</h3><p>${pending?T('Puedes continuar tu repaso donde lo dejaste.','You can pick up your review where you left off.'):T('Prueba unas preguntas nuevas sobre lo que aprendiste otro día. No tienes que repetir espacios enteros.','Try a few new questions about things you learned on another day. No need to repeat whole areas.')}</p><p class="small">${esc(areas.map(g=>T(spaces[g][1],spaces[g][2])).join(' · '))}</p><div class="row">${btn(pending?T('Continuar repaso','Resume review'):T('Hacer un repaso rápido','Quick review'),'spaced','primary')}${homePage?btn(T('Ahora no','Not now'),'dismissspaced'):''}</div></section>`}
-function startSpaced(){if(pendingSpaced()){go('exercise','spaced');return}let due=dueSkills(),items=[],seen=[];for(let id of due){if(items.length>=5)break;let avoid=avoidFor(id,seen);let q=make(id,undefined,avoid);if(avoid.includes(q.signature))q=make(id,-1,avoid);if(avoid.includes(q.signature))continue;seen.push(q.signature);items.push(item(q))}if(!items.length){go('reviews');app.insertAdjacentHTML('afterbegin',`<section class="panel" role="status">${T('Ahora mismo no hay preguntas nuevas disponibles para este repaso. Puedes hacer un repaso libre.','No new questions are available for this review right now. You can choose a free review.')}</section>`);return}state.work.spaced={mode:'spaced',objective:-1,items,index:0,created:Date.now()};go('exercise','spaced')}
+function startSpaced(){return inQuestionPool('spaced',()=>startSpacedFromPool())}
+function startSpacedFromPool(){if(pendingSpaced()){go('exercise','spaced');return}let due=dueSkills(),items=[],seen=[];for(let id of due){if(items.length>=5)break;let avoid=avoidFor(id,seen);let q=make(id,undefined,avoid);if(avoid.includes(q.signature))q=make(id,-1,avoid);if(avoid.includes(q.signature))continue;seen.push(q.signature);items.push(item(q))}if(!items.length){go('reviews');app.insertAdjacentHTML('afterbegin',`<section class="panel" role="status">${T('Ahora mismo no hay preguntas nuevas disponibles para este repaso. Puedes hacer un repaso libre.','No new questions are available for this review right now. You can choose a free review.')}</section>`);return}state.work.spaced={mode:'spaced',objective:-1,items,index:0,created:Date.now()};go('exercise','spaced')}
 
 const owner=id=>objectives.findIndex(o=>o[2].includes(id)), spOf=i=>spaces.findIndex(s=>s[5].includes(i)), mastered=i=>i===20?i7cGoal().complete:i===19?i7bGoal().complete:i===18?i7aGoal().complete:i===12?i5eGoal().complete:i===11?i5dGoal().complete:i===10?i5cGoal().complete:i===4?i4bGoal().complete:i===5?i4cGoal().complete:i===6?i4aGoal().complete:i===7?i4dGoal().complete:i===8?i5aGoal().complete:objectives[i][2].every(id=>record(id).auto.length>=1)&&objectives[i][2].reduce((n,id)=>n+record(id).auto.length,0)>=Math.max(3,objectives[i][2].length), consolidated=i=>mastered(i)&&activeSkills(i).every(id=>record(id).consolidated), studied=i=>(i===11&&state.explored.includes(13))||([4,5,7,9].includes(i)&&state.explored.includes(i))||objectives[i][2].some(id=>record(id).practiced.length||state.lessons[id]?.done||record(id).auto.length), spaceDone=i=>spaces[i][5].every(mastered), doneCount=()=>objectives.filter((_,i)=>mastered(i)).length;
 
@@ -3585,21 +3674,289 @@ function coreSig(q){
   if(q.id==='sameexp'&&val(data[0])>val(data[1]))data=[data[1],data[0],data[2]];
   return JSON.stringify(['math2',q.id,q.type,data]);
 }
-function make(id,forced,avoid=[]){let q;const directVariant=forced===undefined&&['equiv','reduce','add','sub','inverse','decimal','decadd'].includes(id)&&ri(0,2)===0;const allowed=forced!==undefined?(forced>=0&&allowedWorld(forced)?[forced]:[]):directVariant?[]:preferredWorlds();if(i7cIds.includes(id))return i7cGenerate(allowed.length?pick(allowed):-1,id,avoid,null,null,true);if(i7bIds.includes(id))return i7bGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i7aIds.includes(id))return i7aGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i6cIds.includes(id))return i6cGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i6bIds.includes(id))return i6bGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i6aIds.includes(id))return i6aGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i5fIds.includes(id))return i5fGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i5eIds.includes(id))return i5eGenerate(allowed.length?pick(allowed):-1,id,avoid);if(['signadd','signsub'].includes(id))return i5dGenerate(allowed.length?pick(allowed):-1,id,avoid);
- if(['opp','abs','dist'].includes(id))return i5cGenerate(allowed.length?pick(allowed):-1,id,avoid,z=>z.m===id);if(['compare','order','between'].includes(id))return i5bGenerate(allowed.length?pick(allowed):-1,id,avoid,id==='compare'?'cmp':null);if(['line','place'].includes(id)){let w=allowed.length?pick(allowed):-1;return i5aGenerate(w,id,avoid)}if(['decimal','unit','percent','recurring'].includes(id)){let w=allowed.length?pick(allowed):-1,q=i4dGenerate(w,id,avoid);if(forced===undefined&&q.world>=0&&avoid.includes(q.signature))q=i4dGenerate(-1,id,avoid);return enrichReference(q)}for(let tries=0;tries<80;tries++){q=null;for(const w of shuffle(allowed)){for(let j=0;j<5;j++){let candidate={...family[id].gen(w),id};if(candidate.world===w&&allowedWorld(candidate.world)){q=candidate;break}}if(q)break}if(!q){q={...family[id].gen(-1),id};if(q.world!==-1)throw Error('Invalid direct question: '+id)}q.signature=coreSig(q);if(!avoid.includes(q.signature))break}if(forced===undefined&&q.world>=0&&avoid.includes(q.signature))return make(id,-1,avoid);return enrichReference(q)}
+// Canonical operation, independent of notation, result, objective and saved format.
+function powerCalculation(a,n){return JSON.stringify(['power',F(a[0],a[1]),n])}
+const powerFamilies=[...i7aIds,...i7cIds,...i7bIds,'multiply'];
+const powerReserveBases=new Set(['1/5','4/5','7/10','9/10','7/3','11/1','13/1','17/1','19/1','23/1','26/1']);
+function reservedPowerBase(a){return powerReserveBases.has(Math.abs(a[0])+'/'+a[1])}
+function powerIdentity(key){
+  try{
+    let [,id,,d]=JSON.parse(key);
+    if(!powerFamilies.includes(id))return null;
+    // Some historical exports retained the unreduced rational in the signature.
+    const normalized=d.map(v=>Array.isArray(v)&&v.length===2&&Number.isSafeInteger(v[0])&&integer(v[1],1)?F(...v):v);
+    const k=JSON.stringify(['math2',id,'num',normalized]);
+    if(id==='multiply'){
+      const canonical=i6aHistoryKey(id,k);
+      if(!canonical)return null;
+      const [, ,a,b,c,n]=JSON.parse(canonical)[3];
+      if(!eq(a,b)||n===3&&!eq(a,c))return null;
+      const task=powerCalculation(a,n);return {task,reveals:[task]};
+    }
+    if(i7bIds.includes(id)){
+      const z=i7bKeyData(id,k);if(!z)return null;
+      const task=i7bNovel(k),reveals=[task];
+      // The worked numerical check prints individual powers and the final one.
+      if(z.m==='verify'){
+        reveals.push(powerCalculation(z.a,z.n),powerCalculation(z.base,z.exp));
+        if(z.law!=='powerpower')reveals.push(powerCalculation(z.equalBase?z.a:z.b,z.k));
+      }
+      if(z.law==='sum')reveals.push(powerCalculation(add(z.a,z.b),2));
+      return {task,reveals};
+    }
+    if(i7aIds.includes(id)){
+      const z=i7aKeyData(id,k);if(!z)return null;
+      const task=['calc','product'].includes(z.m)?powerCalculation(z.a,z.n):i7aNovel(k);
+      const reveals=[task];
+      // i7aPicture evaluates both the negative base and the power under the outside minus.
+      if(z.skill==='sign')reveals.push(powerCalculation(neg(z.a),z.n),powerCalculation(z.a,z.n));
+      if(z.m==='exponent'&&z.n===0)for(let n=0;n<=3;n++)reveals.push(powerCalculation(z.a,n));
+      return {task,reveals};
+    }
+    const z=i7cKeyData(id,k);if(!z)return null;
+    const task=['term','complete'].includes(z.m)?powerCalculation(z.a,z.n):z.m==='reverse'?powerCalculation(z.a,2):i7cNovel(k);
+    const reveals=[task];
+    if(id==='pattern'&&z.m!=='rule'){
+      const count=z.m==='predict'?(eq(z.a,F(-1))?4:3):z.n;
+      for(let j=1;j<=count;j++)reveals.push(powerCalculation(z.a,j));
+    }else if(z.m==='estimate'){
+      for(let j=z.lower;j<=z.lower+1;j++)reveals.push(powerCalculation(F(j),2));
+    }else if(id!=='pattern'){
+      if(!['negative','square'].includes(z.m))reveals.push(powerCalculation(z.a,2));
+      if(['both','square'].includes(z.m))reveals.push(powerCalculation(neg(z.a),2));
+    }
+    return {task,reveals};
+  }catch{return null}
+}
+function linkedKeys(id,pending,own){
+  const families=powerFamilies.includes(id)?powerFamilies:['pairs','pairrule'].includes(id)?['pairs','pairrule']:[];
+  return families.filter(f=>f!==id).flatMap(f=>{
+    const r=state.records[f];
+    return [...(r?.auto||[]),...(r?.practiced||[]),...(r?.legacySeen||[]),...lessonSignatures(f),
+      ...Object.values(state.work).flatMap(s=>s.items.filter(x=>x!==own&&x.q.id===f&&(pending||startedItem(x))).map(x=>x.q.signature))];
+  });
+}
+function exposedPowers(keys){return new Set(keys.flatMap(k=>powerIdentity(k)?.reveals||[]))}
+function pendingPowers(){
+  return new Set(Object.values(state.work).filter(s=>['auto','global','review','spaced'].includes(s.mode))
+    .flatMap(s=>s.items.slice(s.index).filter(x=>!x.finished).map(x=>powerIdentity(x.q.signature)?.task)).filter(Boolean));
+}
+function availablePower(key,used,pending){
+  if(!used.size&&!pending.size)return true;
+  const identity=powerIdentity(key);
+  return !identity||!used.has(identity.task)&&!identity.reveals.some(k=>pending.has(k));
+}
+function smallerGrids(key){
+  try{
+    const [,id,,d]=JSON.parse(key);
+    if(id!=='routes'||!d.every(v=>integer(v,2,8)))return [];
+    const keys=[];
+    for(let a=2;a<=d[0];a++)for(let b=2;b<=d[1];b++){
+      keys.push(JSON.stringify(['math2','routes','num',[a,b]]),JSON.stringify(['math2','routes','num',[b,a]]));
+    }
+    return keys;
+  }catch{return []}
+}
+function greetingAliases(key){
+  try{
+    const [,id,,d]=JSON.parse(key);
+    if(!['pairs','pairrule'].includes(id))return [];
+    const n=d[0]==='discover'?d[1]:d[0];
+    const sizes=integer(n,3,16)?[n]:[];
+    // Every ordinary greeting prompt supplies three worked group sizes.
+    if(id==='pairrule'&&d.length===1)sizes.push(3,4,5);
+    return sizes.flatMap(v=>[['pairs','num',[v]],['pairs','choice',[v,'diagnose']],['pairrule','num',[v]],['pairrule','num',['discover',v]]]
+      .map(row=>JSON.stringify(['math2',...row])));
+  }catch{return []}
+}
+
+// The pool is a selection constraint only. No credit or saved signature depends on it.
+let masteryPool = false;
+function inQuestionPool(mode, build) {
+  const previous = masteryPool;
+  masteryPool = ['auto','review','spaced','global'].includes(mode);
+  try { return build(); } finally { masteryPool = previous; }
+}
+
+function countingRows(id) {
+  const rows=[];
+  switch(id){
+    case 'routes':
+      // Nine historical grids, plus squares and rectangles of comparable size.
+      // No more than 30 cells and no more than eight moves on either axis.
+      for(let a=2;a<=8;a++)for(let b=2;b<=a;b++)
+        if(a*b<=30)rows.push([a,b]);
+      break;
+    case 'pairs': case 'double': case 'pairrule':
+      for(let n=id==='pairrule'?7:3;n<=16;n++)rows.push([n]);
+      break;
+    case 'factors': return FACTOR_BANK.map(n=>[n]);
+    case 'rect':
+      for(let a=2;a<=7;a++)for(let b=2;b<=a;b++)rows.push([a,b]);
+      break;
+    case 'code':
+      for(let a=4;a<=10;a++)for(let b=2;b<=4;b++)for(let repeat of [true,false])rows.push([a,b,repeat]);
+      break;
+    case 'method':
+      for(let m=0;m<4;m++)for(let a=2;a<=5;a++)for(let b=2;b<=4;b++){
+        if(m===0||m===2)rows.push([m,a,b]);else for(let c=2;c<=4;c++)rows.push([m,a,b,c]);
+      }
+      break;
+    case 'tree': case 'restrict':
+      for(let a=2;a<=4;a++)for(let b=2;b<=3;b++)for(let c=2;c<=4;c++){
+        rows.push([a,b,c,id==='restrict']);
+        if(id==='restrict'&&a>=3)rows.push([a,b,c,true,2]);
+      }
+      break;
+  }
+  return rows;
+}
+function countingQuestion(id,w,row){
+  const [a,b,c]=row;
+  let q;
+  switch(id){
+    case 'routes': q=routesQ(w,a,b);break;
+    case 'rect': q=rectQ(w,a,b);break;
+    case 'factors': q=factorsQ(w,a);break;
+    case 'pairs': case 'double': q=pairQ(w,id==='double',a);break;
+    case 'pairrule': q=greetingQ(w,a);break;
+    case 'code': q=codeQ(w,a,b,c);break;
+    case 'method': q=methodQ(w,...row);break;
+    default: q=countTreeQ(w,id==='restrict',a,b,c,row[4]??(id==='restrict'?1:0));
+  }
+  q.id=id;q.signature=coreSig(q);
+  return q;
+}
+function countingReserve(id,row){
+  const [a,b,c]=row;
+  switch(id){
+    case 'routes': return a>5||b===5;
+    case 'pairs': case 'pairrule': case 'double': return [9,11,13,15,16].includes(a);
+    case 'factors': return [28,32,42,50,54,63,70,75,84,96].includes(a);
+    case 'rect': return a>=5&&b>=3;
+    case 'code': return a===7||a===9;
+    case 'method': return b===4||b===5;
+    default: return a===4&&c!==2;
+  }
+}
+function selectCounting(id,w,avoid){
+  // Preserve the original thematic draw when it is available for this purpose.
+  const drawn={...family[id].gen(w),id};
+  drawn.signature=coreSig(drawn);
+  const data=drawn.mathData;
+  const pending=id==='routes'&&!masteryPool?Object.values(state.work).filter(s=>['auto','global','spaced','review'].includes(s.mode)).flatMap(s=>s.items.slice(s.index).filter(x=>!x.finished&&x.q.id===id).map(x=>x.q.signature)):[];
+  const safe=q=>!pending.length||!smallerGrids(q.signature).some(k=>pending.includes(k));
+  const row=['routes','rect'].includes(id)?[Math.max(...data),Math.min(...data)]:data;
+  if(safe(drawn)&&(masteryPool||!countingReserve(id,row))&&!avoid.includes(drawn.signature)&&!avoid.includes(pairAlias(drawn.signature)))return drawn;
+  let rows=countingRows(id);
+  if(!masteryPool)rows=rows.filter(row=>!countingReserve(id,row));
+  let used=new Set(avoid);
+  const candidates=shuffle(rows);
+  // A solved grid exposes the counts at all its intersections. Start small.
+  if(id==='routes')candidates.sort((u,v)=>u[0]+u[1]-v[0]-v[1]);
+  let review;
+  for(const row of candidates){
+    const q=countingQuestion(id,w,row);
+    if(!safe(q))continue;
+    review??=q;
+    if(!used.has(q.signature)&&!used.has(pairAlias(q.signature)))return q;
+  }
+  // Some older queues reserve 2 × 2, which every solved grid contains.
+  // Such a queue is rechecked on submission; keep practice usable.
+  return review||countingQuestion(id,w,rows[0]);
+}
+
+// Group different spellings and representations before splitting an operand set.
+// Rows produced by a fixed exploration are additionally excluded by the history checks.
+let fixedBankKeys;
+function fixedLearningKeys(){
+ if(!fixedBankKeys){
+   fixedBankKeys=new Set([
+     ...i4cLabCases().flatMap((_,i)=>i4cLabKeys(i)),
+     ...i4dLabCases().flatMap((_,i)=>i4dLabKeys(i)),
+     ...i5bExtraKeys('between'),...i5bExtraKeys('compare'),
+     i5eKey('add','+','calc',F(1,2),F(1,3))
+   ]);
+ }
+ return fixedBankKeys;
+}
+function reservedForMastery(key){
+  if(!key||fixedLearningKeys().has(key))return false;
+  const [,id,,d]=JSON.parse(key);
+  let group=d;
+  if(['power','powerneg','zero','pattern','root','rootmeaning'].includes(id)){
+    const a=d[2];
+    if(!Array.isArray(a))return false;
+    if(id==='zero'&&d[1]==='special')return d[3]>=5;
+    // Not used by the fixed pattern exploration, square model or example hints.
+    return reservedPowerBase(a);
+  }
+  if(d[0]==='i5d'&&d.slice(2).every(a=>a[1]<=2&&Math.abs(a[0])<=10))return false;
+  if(d[0]==='i5c'&&d.slice(2).every(a=>Array.isArray(a)&&a[0]===0))return false;
+  if(d[0]==='i4b'&&id==='part'&&['area','triangle'].includes(d[1]))return false;
+  if(d[0]==='i5c'&&d.slice(2).some(a=>Array.isArray(a)&&i5cLabValues().some(v=>eq(a,v))))return false;
+  if(d[0]==='i6a'&&id==='effect'&&i6aReserved(id).includes(key))return false;
+  if(id==='inverse'&&[[1,2],[1,3],[2,3],[2,1],[3,1],[4,1],[5,1],[-1,2],[-2,1],[-3,1],[1,1],[-1,1],[0,1]].some(a=>eq(a,d[3])))return false;
+  if(['equiv','reduce'].includes(id)){
+    const fraction=typeof d[0]==='string'?d.slice(1,3):d.slice(0,2);
+    if([...eqSamples,...i4aInvestSamples.map(v=>v.slice(3,5))].some(v=>eq(F(...v),F(...fraction))))return false;
+  }
+  if(d[0]==='i7b'||id==='multiply'){
+    const identity=powerIdentity(key);
+    if(identity?.reveals.some(k=>{const [tag,a]=JSON.parse(k);return tag==='power'&&reservedPowerBase(a)}))return true;
+  }
+  if(d[0]==='i7b')group=i7bNovel(key);
+  if(d[0]==='i6c')group=i6cNovel(id,key);
+  if(d[0]==='i6b')group=i6bNovelKey(id,key);
+  if(id==='between'&&i5bLabCases().some(row=>row.some(a=>d.some(v=>Array.isArray(v)&&eq(a,v)))))return false;
+  if(d[0]==='i5a'||d[0]==='i5d')group=d.slice(2);
+  if(d[0]==='i4c')group=d.slice(1);
+  if(id==='equiv'&&typeof d[3]==='boolean')group=d.slice(0,3);
+  const data=JSON.stringify(group);
+  let hash=2166136261;
+  for(let i=0;i<data.length;i++)hash=Math.imul(hash^data.charCodeAt(i),16777619);
+  return (hash>>>0)%5===0;
+}
+const learningRowCache=new WeakMap();
+function learningRows(rows,key){
+  if(masteryPool)return rows;
+  return rows.filter(row=>{
+    if(!learningRowCache.has(row))learningRowCache.set(row,!reservedForMastery(key(row)));
+    return learningRowCache.get(row);
+  });
+}
+function learningKey(key){return masteryPool||!reservedForMastery(key)}
+
+function make(id,forced,avoid=[]){let q;const directVariant=forced===undefined&&['equiv','reduce','add','sub','inverse','decimal','decadd'].includes(id)&&ri(0,2)===0;const allowed=forced!==undefined?(forced>=0&&allowedWorld(forced)?[forced]:[]):directVariant?[]:preferredWorlds();if(owner(id)>=0&&owner(id)<=3)return enrichReference(selectCounting(id,allowed.length?pick(allowed):-1,avoid));if(i7cIds.includes(id))return i7cGenerate(allowed.length?pick(allowed):-1,id,avoid,null,null,true);if(i7bIds.includes(id))return i7bGenerate(allowed.length?pick(allowed):-1,id,avoid,masteryPool?(id==='powererror'?'choose':'direct'):null);if(i7aIds.includes(id))return i7aGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i6cIds.includes(id))return i6cGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i6bIds.includes(id))return i6bGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i6aIds.includes(id))return i6aGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i5fIds.includes(id))return i5fGenerate(allowed.length?pick(allowed):-1,id,avoid);if(i5eIds.includes(id))return i5eGenerate(allowed.length?pick(allowed):-1,id,avoid);if(['signadd','signsub'].includes(id))return i5dGenerate(allowed.length?pick(allowed):-1,id,avoid);
+ if(owner(id)===5)return i4cGenerate(allowed.length?pick(allowed):-1,id,avoid);if(['opp','abs','dist'].includes(id))return i5cGenerate(allowed.length?pick(allowed):-1,id,avoid,z=>z.m===id);if(['compare','order','between'].includes(id))return i5bGenerate(allowed.length?pick(allowed):-1,id,avoid,id==='compare'?'cmp':null);if(['line','place'].includes(id)){let w=allowed.length?pick(allowed):-1;return i5aGenerate(w,id,avoid)}if(['decimal','unit','percent','recurring'].includes(id)){let w=allowed.length?pick(allowed):-1,q=i4dGenerate(w,id,avoid);if(forced===undefined&&q.world>=0&&avoid.includes(q.signature))q=i4dGenerate(-1,id,avoid);return enrichReference(q)}let review;for(let tries=0;tries<80;tries++){q=null;for(const w of shuffle(allowed)){for(let j=0;j<5;j++){let candidate={...family[id].gen(w),id};if(candidate.world===w&&allowedWorld(candidate.world)){q=candidate;break}}if(q)break}if(!q){q={...family[id].gen(-1),id};if(q.world!==-1)throw Error('Invalid direct question: '+id)}q.signature=coreSig(q);if(!learningKey(q.signature))continue;review=q;if(!avoid.includes(q.signature))break}q=review;
+ if(!q||avoid.includes(q.signature)){
+   if(owner(id)===4)return enrichReference(i4bLessonQuestion(id,avoid,null,allowed.length?pick(allowed):-1,true));
+   if(id==='equiv'||id==='reduce'){
+     for(let d=2;d<=(id==='reduce'?8:6);d++)for(let n=-2*d;n<=2*d;n++)for(let k=2;k<=(id==='reduce'?5:4);k++){
+       if(!n||n < 0 && id==='reduce'&&n===-d)continue;
+       for(const top of (id==='equiv'?[true,false]:[false])){
+         let z=id==='equiv'?explicitEquiv(n,d,k,top):reductionQuestion(-1,F(n,d),k);
+         z.id=id;z.signature=coreSig(z);
+         if(learningKey(z.signature)){q??=z;if(!avoid.includes(z.signature))return z}
+       }
+     }
+   }
+ }
+ if(forced===undefined&&q.world>=0&&avoid.includes(q.signature))return make(id,-1,avoid);return enrichReference(q)}
 // Saved drafts retain actual work, not merely the theme chosen when they were queued.
 function startedItem(x){return !!(x.finished||x.recorded||x.checked||x.attempts||x.hints||x.assisted||x.self||x.cells?.length||x.factorTrial||x.rectPick||x.routeNotes?.some(Boolean)||x.greetMarks?.length||x.subdivision||x.treeFill?.some(v=>v!=='')||String(x.organizer??'').trim()||String(x.draft??'').trim()||String(x.reason??'').trim())}
 function lessonSignatures(id){let l=state.lessons[id];return [l?.item?.q.signature,l?.example?.signature,...(l?.retiredExamples||[])].filter(Boolean)}
 function pairAlias(key){
- try{let [version,id,type,data]=JSON.parse(key);if(version==='math2'&&['rect','routes'].includes(id)&&type==='num'&&Array.isArray(data)&&data.length===2&&data.every(v=>integer(v,2,id==='rect'?7:5))&&data[0]!==data[1])return JSON.stringify([version,id,type,[data[1],data[0]]]);if(version!=='math2'||!['pairs','double'].includes(id)||!Array.isArray(data)||!integer(data[0],3,16))return null;
+ try{let [version,id,type,data]=JSON.parse(key);if(version==='math2'&&['rect','routes'].includes(id)&&type==='num'&&Array.isArray(data)&&data.length===2&&data.every(v=>integer(v,2,id==='rect'?7:8))&&data[0]!==data[1])return JSON.stringify([version,id,type,[data[1],data[0]]]);if(version!=='math2'||!['pairs','double'].includes(id)||!Array.isArray(data)||!integer(data[0],3,16))return null;
  if(type==='num'&&data.length===1)return JSON.stringify([version,id,'choice',[data[0],'diagnose']]);
  if(type==='choice'&&data.length===2&&data[1]==='diagnose')return JSON.stringify([version,id,'num',[data[0]]]);
  }catch{}return null;
 }
-function avoidFor(id,extra=[]){let r=record(id),keys=[...r.auto,...r.practiced,...(r.legacySeen||[]),...lessonSignatures(id),...(['uptarget','uptransfer'].includes(id)?(()=>{let other=id==='uptarget'?'uptransfer':'uptarget',o=record(other);return [...o.auto,...o.practiced,...(o.legacySeen||[]),...lessonSignatures(other)]})():[]),...(state.upLabSeen||[]),...(state.conversionLabSeen||[]),...(id==='between'?state.densityLabSeen||[]:[]),...i7cOtherKeys(id),...i7bOtherKeys(id),...i5bExtraKeys(id),...i5cReserved(id),...(['signadd','signsub'].includes(id)?i5dReserved(id):[]),...Object.values(state.work).flatMap(w=>w.items.filter(x=>x.q.id===id).map(x=>x.q.signature)),...extra].filter(Boolean);if(['line','place'].includes(id)){let other=id==='line'?'place':'line',o=record(other);keys.push(...o.auto,...o.practiced,...(o.legacySeen||[]),...lessonSignatures(other),...Object.values(state.work).flatMap(w=>w.items.filter(x=>x.q.id===other).map(x=>x.q.signature)))}return [...new Set(keys.flatMap(k=>[k,pairAlias(k),i4cHistoryKey(id,k),i4dHistoryKey(id,k),i5aCrossKey(k),i5bHistoryKey(id,k),i5cHistoryKey(id,k),i5dHistoryKey(id,k),i5eHistoryKey(id,k),i5fHistoryKey(id,k),i6aHistoryKey(id,k),i6bHistoryKey(id,k),i6cHistoryKey(id,k),i7aHistoryKey(id,k),i7bHistoryKey(id,k)].filter(Boolean)))]}
-function replacementItem(x,strict=false){let avoid=avoidFor(x.q.id,[x.q.signature]),z=i4cData(x.q),v=i4dData(x.q),l=i5aData(x.q),b=i5bData(x.q),c=i5cData(x.q),d=i5dData(x.q),e=i5eData(x.q),f=i5fData(x.q),q=i7cData(x.q)?i7cGenerate(i5cWorld(),x.q.id,avoid,i7cData(x.q).skill,i7cData(x.q).m):i7bData(x.q)?i7bGenerate(i5cWorld(),x.q.id,avoid,i7bData(x.q).m,i7bData(x.q).law):i7aData(x.q)?i7aGenerate(i5cWorld(),x.q.id,avoid,null,i7aData(x.q).m):f?i5fGenerate(i5cWorld(),f.id,avoid,f.m):e?i5eGenerate(i5cWorld(),e.id,avoid,z=>z.skill===e.skill,e.m!=='calc'):d?i5dGenerate(i5cWorld(),d.id,avoid,z=>z.m===d.m&&z.skill===d.skill):c?i5cGenerate(i5cWorld(),x.q.id,avoid,z=>z.m===c.m&&z.skill===c.skill&&Math.sign(z.a[0])===Math.sign(c.a[0])):b?i5bGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,b.m):l?i5aGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,p=>p[0]===l.m&&i5aSpec(x.q.id,...p).group===l.group):v?i4dGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,p=>p[0]===v.m):z?i4cGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,p=>p[4]===z.condition&&(!z.transform||i4cSpec(z.id,...p).area===z.area&&(i4cSpec(z.id,...p).target[1]>1)===(z.target[1]>1))):i4aConceptData(x.q)?makeI4aConcept(avoid,i4aConceptData(x.q).mode):make(x.q.id,undefined,avoid);if(avoid.includes(q.signature)&&q.world>=0&&!z&&!c&&!d)q=make(x.q.id,-1,avoid);if(strict&&(avoid.includes(q.signature)||f&&avoid.some(k=>i5fSame(f.id,k,q.signature))||e&&avoid.some(k=>i5eSame(e.id,k,q.signature))||d&&avoid.some(k=>i5dSame(d.id,k,q.signature))))return null;return item(q)}
+function avoidFor(id,extra=[]){let r=record(id),keys=[...r.auto,...r.practiced,...(r.legacySeen||[]),...lessonSignatures(id),...(['uptarget','uptransfer'].includes(id)?(()=>{let other=id==='uptarget'?'uptransfer':'uptarget',o=record(other);return [...o.auto,...o.practiced,...(o.legacySeen||[]),...lessonSignatures(other)]})():[]),...(state.upLabSeen||[]),...(state.conversionLabSeen||[]),...(id==='between'?state.densityLabSeen||[]:[]),...linkedKeys(id,true),...i7cOtherKeys(id),...i7bOtherKeys(id),...i5bExtraKeys(id),...i5cReserved(id),...(['signadd','signsub'].includes(id)?i5dReserved(id):[]),...Object.values(state.work).flatMap(w=>w.items.filter(x=>x.q.id===id).map(x=>x.q.signature)),...extra].filter(Boolean);if(['line','place'].includes(id)){let other=id==='line'?'place':'line',o=record(other);keys.push(...o.auto,...o.practiced,...(o.legacySeen||[]),...lessonSignatures(other),...Object.values(state.work).flatMap(w=>w.items.filter(x=>x.q.id===other).map(x=>x.q.signature)))}return [...new Set(keys.flatMap(k=>[k,...(id==='routes'?smallerGrids(k):[]),...greetingAliases(k),pairAlias(k),i4cHistoryKey(id,k),i4dHistoryKey(id,k),i5aCrossKey(k),i5bHistoryKey(id,k),i5cHistoryKey(id,k),i5dHistoryKey(id,k),i5eHistoryKey(id,k),i5fHistoryKey(id,k),i6aHistoryKey(id,k),i6bHistoryKey(id,k),i6cHistoryKey(id,k),i7aHistoryKey(id,k),i7bHistoryKey(id,k)].filter(Boolean)))]}
+function replacementItem(x,strict=false){let avoid=avoidFor(x.q.id,[x.q.signature]),z=i4cData(x.q),v=i4dData(x.q),l=i5aData(x.q),b=i5bData(x.q),c=i5cData(x.q),d=i5dData(x.q),e=i5eData(x.q),f=i5fData(x.q),q=i7cData(x.q)?i7cGenerate(i5cWorld(),x.q.id,avoid,i7cData(x.q).skill,i7cData(x.q).m):i7bData(x.q)?i7bGenerate(i5cWorld(),x.q.id,avoid,i7bData(x.q).m,i7bData(x.q).law):i7aData(x.q)?i7aGenerate(i5cWorld(),x.q.id,avoid,null,i7aData(x.q).m):f?i5fGenerate(i5cWorld(),f.id,avoid,f.m):e?i5eGenerate(i5cWorld(),e.id,avoid,z=>z.skill===e.skill,e.m!=='calc'):d?i5dGenerate(i5cWorld(),d.id,avoid,z=>z.m===d.m&&z.skill===d.skill):c?i5cGenerate(i5cWorld(),x.q.id,avoid,z=>z.m===c.m&&z.skill===c.skill&&Math.sign(z.a[0])===Math.sign(c.a[0])):b?i5bGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,b.m):l?i5aGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,p=>p[0]===l.m&&i5aSpec(x.q.id,...p).group===l.group):v?i4dGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,p=>p[0]===v.m):z?i4cGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,x.q.id,avoid,p=>p[4]===z.condition&&(!z.transform||i4cSpec(z.id,...p).area===z.area&&(i4cSpec(z.id,...p).target[1]>1)===(z.target[1]>1))):i4aConceptData(x.q)?makeI4aConcept(avoid,i4aConceptData(x.q).mode):make(x.q.id,undefined,avoid);if(avoid.includes(q.signature)&&q.world>=0&&!z&&!c&&!d&&!i7aData(q)&&!i7cData(q))q=make(x.q.id,-1,avoid);if(strict&&(avoid.includes(q.signature)||f&&avoid.some(k=>i5fSame(f.id,k,q.signature))||e&&avoid.some(k=>i5eSame(e.id,k,q.signature))||d&&avoid.some(k=>i5dSame(d.id,k,q.signature))))return null;return item(q)}
 function refreshLessonThemes(id){let l=state.lessons[id];if(!l)return;if(!allowedWorld(l.item.q.world)&&!startedItem(l.item)){l.retiredExamples=[...new Set([...(l.retiredExamples||[]),l.item.q.signature])];l.item=replacementItem(l.item)}if(!allowedWorld(l.example.world)){let avoid=avoidFor(id);l.retiredExamples=[...new Set([...(l.retiredExamples||[]),l.example.signature])];l.example=make(id,undefined,avoid);if(l.example.signature===l.item.q.signature)l.example=make(id,-1,avoid)}}
-function refreshWorkThemes(s){if(!s||s.index>=s.items.length)return;let pending=s.items.slice(s.index);if(!pending.some(x=>!allowedWorld(x.q.world)&&!startedItem(x)))return;
+function refreshWorkThemes(s){return inQuestionPool(s?.mode,()=>refreshWorkThemesFromPool(s))}
+function refreshWorkThemesFromPool(s){if(!s||s.index>=s.items.length)return;let pending=s.items.slice(s.index);if(!pending.some(x=>!allowedWorld(x.q.world)&&!startedItem(x)))return;
  if(s.mode==='explore'){
   // A wholly untouched exploration can be regenerated as one coherent case.
   if(s.index===0&&!s.items.some(startedItem)){s.items=exploreItems(s.objective);return}
@@ -3610,8 +3967,37 @@ function refreshWorkThemes(s){if(!s||s.index>=s.items.length)return;let pending=
  for(let j=s.index;j<s.items.length;j++){let x=s.items[j];if(allowedWorld(x.q.world)||startedItem(x))continue;let next=replacementItem(x,s.mode==='spaced');if(next)s.items[j]=next;else{s.items.splice(j,1);j--}}
 }
 function preservedThemeNote(q,x){return !allowedWorld(q.world)&&startedItem(x)?`<p class="small" role="note">${T('Conservamos esta pregunta porque ya la habías empezado. Las siguientes se adaptan a tus gustos.','We kept this question because you had already started it. The next ones follow your interests.')}</p>`:''}
+function sawPower(q,own){
+ const target=powerIdentity(q.signature);
+ if(!target)return false;
+ const matches=(key,worked)=>{
+   const old=powerIdentity(key);
+   if(!old)return false;
+   if(old.task===target.task)return true;
+   if(worked)return old.reveals.includes(target.task)||i7cExposed(key,q.signature)||i7aSame(key,q.signature);
+   // Completing a pattern gives some previous terms in the question itself.
+   let z=i7cKeyData('pattern',key);
+   if(z?.m==='complete')for(let j=1;j<z.n;j++)if(powerCalculation(z.a,j)===target.task)return true;
+   return i7aSame(key,q.signature)||i7cSame(key,q.signature);
+ };
+ for(const id of powerFamilies){
+   const r=state.records[id],l=state.lessons[id];
+   if(r&&[...r.practiced,...r.auto,...(r.legacySeen||[])].some(k=>matches(k,true)))return true;
+   if(l&&(matches(l.example.signature,true)||l.retiredExamples?.some(k=>matches(k,true))||
+     l.item!==own&&matches(l.item.q.signature,l.item.finished)))return true;
+ }
+ return Object.values(state.work).some(s=>s.items.some(x=>x!==own&&startedItem(x)&&matches(x.q.signature,x.finished)));
+}
 function seenInHistory(q,own){
- if(i7cData(q)&&i7cOtherKeys(q.id).some(k=>i7cExposed(k,q.signature)))return true;
+ if(powerFamilies.includes(q.id)&&powerIdentity(q.signature))return sawPower(q,own);
+ if(['pairs','pairrule'].includes(q.id)){
+   const r=record(q.id),l=state.lessons[q.id];
+   const others=[...linkedKeys(q.id,false,own),...r.auto,...r.practiced,...(r.legacySeen||[])];
+   if(l)others.push(l.example.signature,...(l.retiredExamples||[]),...(l.item===own?[]:[l.item.q.signature]));
+   for(const s of Object.values(state.work))for(const x of s.items)
+     if(x!==own&&x.q.id===q.id&&startedItem(x))others.push(x.q.signature);
+   if(others.some(k=>greetingAliases(k).includes(q.signature)))return true;
+ }
  if(i7bData(q)&&i7bOtherKeys(q.id).some(k=>i7bSame(k,q.signature)))return true;
  if(i6aData(q)&&i6aReserved(q.id).includes(q.signature))return true;
  if(i5eData(q)&&q.id==='add'&&i5eSame('add',q.signature,i5eKey('add','+','calc',F(1,2),F(1,3))))return true;
@@ -3620,7 +4006,7 @@ function seenInHistory(q,own){
   let newKey=i5bHistoryKey(q.id,q.signature);if(newKey&&i5bExtraKeys(q.id).includes(newKey))return true;if(q.id==='between'&&state.densityLabSeen?.some(k=>k===newKey))return true;
   let conversionKey=i4dHistoryKey(q.id,q.signature);if(state.conversionLabSeen?.some(k=>k===q.signature||!!conversionKey&&i4dHistoryKey(q.id,k)===conversionKey))return true;
   if(state.upLabSeen?.some(k=>k===q.signature||!!i4cData(q)&&i4cHistoryKey(q.id,k)===q.signature))return true;
-  const r=record(q.id),l=state.lessons[q.id],key=q.signature,alias=pairAlias(key),same=k=>k===key||i7cExposed(k,key)||i7bSame(k,key)||i7aSame(k,key)||i6aSame(q.id,k,key)||i6bSame(q.id,k,key)||i6cSame(q.id,k,key)||i5fSame(q.id,k,key)||i5eSame(q.id,k,key)||i5dSame(q.id,k,key)||!!symKey&&i5cHistoryKey(q.id,k)===symKey||!!newKey&&i5bHistoryKey(q.id,k)===newKey||(!!alias&&k===alias)||!!i4cData(q)&&i4cHistoryKey(q.id,k)===key||!!conversionKey&&i4dHistoryKey(q.id,k)===conversionKey;
+  const r=record(q.id),l=state.lessons[q.id],key=q.signature,alias=pairAlias(key),same=k=>k===key||q.id==='routes'&&smallerGrids(k).includes(key)||i7cExposed(k,key)||i7bSame(k,key)||i7aSame(k,key)||i6aSame(q.id,k,key)||i6bSame(q.id,k,key)||i6cSame(q.id,k,key)||i5fSame(q.id,k,key)||i5eSame(q.id,k,key)||i5dSame(q.id,k,key)||!!symKey&&i5cHistoryKey(q.id,k)===symKey||!!newKey&&i5bHistoryKey(q.id,k)===newKey||(!!alias&&k===alias)||!!i4cData(q)&&i4cHistoryKey(q.id,k)===key||!!conversionKey&&i4dHistoryKey(q.id,k)===conversionKey;
   if(r.practiced.some(same)||r.auto.some(same)||r.legacySeen?.some(same))return true;
   let lineAlias=i5aCrossKey(key);if(lineAlias){let other=q.id==='line'?'place':'line',o=record(other);if([...o.auto,...o.practiced,...(o.legacySeen||[]),...lessonSignatures(other)].includes(lineAlias)||Object.values(state.work).some(s=>s.items.some(x=>x!==own&&x.q.signature===lineAlias&&startedItem(x))))return true;}
   if(i4cData(q)?.area&&['uptarget','uptransfer'].includes(q.id)){let other=q.id==='uptarget'?'uptransfer':'uptarget',o=record(other);if([...o.auto,...o.practiced,...(o.legacySeen||[]),...lessonSignatures(other)].some(same))return true;}
@@ -3634,12 +4020,75 @@ function item(q){
 function workKey(mode,i){return mode+':'+i}
 function activeSkills(i){return i===5?objectives[i][2].filter(id=>id!=='uptransfer'):objectives[i][2]}
 function objectiveQueue(i,mode){let ids=activeSkills(i);if(mode==='review'){let e=ids.filter(id=>state.errors[id]);return e.length?e:ids}if(mode==='auto'){if(i===4||i===5)return [...ids];let missing=ids.filter(id=>!record(id).auto.length);if(missing.length)return missing;return shuffle(ids).slice(0,Math.min(3,ids.length))}return [...ids]}
-function start(i,mode,id){let idOverride=!!id;let key=id?mode+':family:'+id:workKey(mode,i);if(state.work[key]&&state.work[key].index<state.work[key].items.length){go('exercise',key);return}if(i===20&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i7cRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===20&&id&&['review','practice'].includes(mode)){let z=mode==='review'?i7cKeyData(id,state.errors[id]?.sig):null;state.work[key]={mode,objective:i,items:[item(i7cGenerate(i5cWorld(),id,avoidFor(id),z?.skill,z?.skill?z.m:null))],index:0,created:Date.now()};go('exercise',key);return}if(i===19&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i7bRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===19&&id&&['review','practice'].includes(mode)){let z=mode==='review'?i7bKeyData(id,state.errors[id]?.sig):null;state.work[key]={mode,objective:i,items:[item(i7bGenerate(i5cWorld(),id,avoidFor(id),z?.m,z?.law))],index:0,created:Date.now()};go('exercise',key);return}if(i===18&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i7aRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===18&&id&&['review','practice'].includes(mode)){let z=mode==='review'?i7aKeyData(id,state.errors[id]?.sig):null;state.work[key]={mode,objective:i,items:[item(i7aGenerate(i5cWorld(),id,avoidFor(id),z?.skill))],index:0,created:Date.now()};go('exercise',key);return}if(i===17&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i6cRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===16&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i6bRound(mode),index:0,created:Date.now()};go('exercise',key);return}if((i===13||i===14||i===15)&&!id&&['auto','practice'].includes(mode)){let ids=mode==='auto'&&i5fGoal(i).missing.length?i5fGoal(i).missing:activeSkills(i);state.work[key]={mode,objective:i,items:ids.map(f=>item(make(f,undefined,avoidFor(f)))),index:0,created:Date.now()};go('exercise',key);return}if(i===12&&id&&['practice','review'].includes(mode)){let old=i5eKeyData(id,state.errors[id]?.sig),q=i5eGenerate(i5cWorld(),id,avoidFor(id),mode==='review'&&old?z=>z.skill===old.skill:null,mode==='practice');state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};go('exercise',key);return}if(i===12&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5eRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===11&&id&&['practice','review'].includes(mode)){let old=state.errors[id]?.sig,skill=null;if(mode==='review'&&i5dTagged(old)){let [_,m,a,b]=JSON.parse(old)[3];skill=i5dSpec(id,m,'ff',a,b)?.skill}let q=i5dGenerate(i5cWorld(),id,avoidFor(id),z=>!skill||z.skill===skill);state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};go('exercise',key);return}if(i===11&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5dRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===10&&id&&['practice','review'].includes(mode)){let m=mode==='review'&&state.errors[id]?i5cHistoryKey(id,state.errors[id].sig):null,kind=m?JSON.parse(m)[3][1]:null,skill=m?i5cKeySkill(id,m):null;let variant=kind==='shift'?'both':kind||pick([...new Set(i5cBank(id).map(r=>r[0]))]);let q=i5cGenerate(i5cWorld(),id,avoidFor(id),z=>z.m===variant&&(!skill||z.skill===skill)&&(mode!=='review'||variant!=='both'||z.skill==='shift'));state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};go('exercise',key);return}if(i===10&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5cRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===9&&id==='compare'&&mode==='practice'){let q=i5bGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,id,avoidFor(id),pick(['cmp','cmp','diagnose','strategy']));state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};go('exercise',key);return}if(i===9&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5bRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===8&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5aRound(mode),index:0,created:Date.now()};go('exercise',key);return}if(i===7&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i4dRound(mode),index:0,created:Date.now()};go('exercise',key);return}let ids=id?[id]:i===6&&['practice','auto'].includes(mode)?['equiv','reduce','equiv']:objectiveQueue(i,mode);if(mode==='auto'&&ids.length<3&&!id){let pool=activeSkills(i);while(ids.length<3)ids.push(pick(pool))}let seen=[];let items=ids.map((id,j)=>{let avoid=avoidFor(id,seen),q=i===6&&j===2&&!idOverride&&['practice','auto'].includes(mode)?makeI4aConcept(avoid):make(id,undefined,avoid);if(i===4&&mode==='auto'&&id==='part'&&!i4bData(q))q=make('part',-1,avoid);if(i===5&&mode==='auto'&&id==='uparea')q=i4cGenerate(q.world,id,avoid,p=>p[4]!=='area');if(i===5&&mode==='auto'&&id==='uptarget')q=i4cGenerate(q.world,id,avoid,p=>!i4cSpec(id,...p).area&&i4cSpec(id,...p).target[1]>1);seen.push(q.signature);return item(q)});state.work[key]={mode,objective:i,items,index:0,created:Date.now()};go('exercise',key)}
+function start(i,mode,id){return inQuestionPool(mode,()=>startFromPool(i,mode,id))}
+// A bounded, reproducible second search for generators that normally use random draws.
+// Each row has the same response contract as another exercise of this skill.
+function* recoveryQuestions(id,w){
+  const one=F(1),zero=F(0);
+  for(let n=2;n<=9;n++)for(let d=2;d<=8;d++){
+    const a=F(n,d),b=F(1,d),c=F(1,3);
+    if(i5fIds.includes(id)){
+      const rows={
+        brackets:['calc','f',a,b,c,0],strategy:['calc','f',a,neg(a),F(1,11),0],
+        erroradd:['correct','f',a,c,zero,0],balance:['final','f',a,neg(b),zero,0],
+        missing:['initial','f',a,b,zero,0],estimate:['compare','f',a,b,one,1]
+      };
+      if(i5fSpec(id,...rows[id]))yield i5fQuestion(w,id,...rows[id]);
+    }else if(i6aIds.includes(id)){
+      const args=['f',a,id==='signmul'?neg(b):b,one,2];
+      if(i6aSpec(id,...args))yield i6aQuestion(w,id,...args);
+    }else if(i6bIds.includes(id)){
+      const rows={inverse:['calc','f',a,one],divide:['calc','f',a,b],divzero:['quotient','f',a,zero],
+        divcontext:['measure','f',a,b],diverror:['invert','f',a,b]};
+      if(i6bSpec(id,...rows[id]))yield i6bQuestion(w,id,...rows[id]);
+    }else if(i6cIds.includes(id)){
+      const rows={mixed:['priority','f',a,b,c,one,0],fractionof:['amount','f',F(n),b,one,one,0],
+        remain:['left','f',a,b,one,one,0],model:['×','f',F(n),b,one,one,0]};
+      if(i6cSpec(id,...rows[id]))yield i6cQuestion(w,id,...rows[id]);
+    }else if(i7bIds.includes(id)){
+      const law=id==='powererror'?'samebase':id,same=['sameexp','sameexpdiv'].includes(law);
+      const args=[id==='powererror'?'choose':'direct',a,same?b:one,3,same?3:2,law,0,'f'];
+      if(i7bSpec(id,...args))yield i7bQuestion(w,id,...args);
+    }else return;
+  }
+}
+function recoveryItem(x,avoid){
+  if(!x.seenBefore)return x;
+  const blocked=new Set(avoid);
+  for(const q of recoveryQuestions(x.q.id,x.q.world)){
+    if(!blocked.has(q.signature)&&!seenInHistory(q))return item(q);
+  }
+  return x;
+}
+
+function advancesPending(i,q){
+ const g=goalDetails(i);
+ if(i===6){const e=i4aGoal();return q.id==='reduce'?!e.reduce:i4aKeyIsConcept(q.signature)?!e.concept:!e.amp}
+ if(i===5||i===4||!g.missingSkills)return !g.missing?.length||g.missing.includes(q.id);
+ return true; // Specialised rounds select by their missing skill, including transfer.
+}
+function openGeneratedRound(key){
+ const s=state.work[key];
+ if(s.mode==='auto'&&!mastered(s.objective)){
+   let seen=s.items.map(x=>x.q.signature);
+   s.items=s.items.map(x=>{const y=recoveryItem(x,avoidFor(x.q.id,seen));seen.push(y.q.signature);return y});
+   const fresh=s.items.filter(x=>!x.seenBefore);
+   if(!fresh.some(x=>advancesPending(s.objective,x.q))){
+     delete state.work[key];go('objective',s.objective);
+     app.insertAdjacentHTML('afterbegin','<section class="panel" role="status">'+T('Esta ronda no tiene ejercicios inéditos para acreditar la destreza pendiente. Puedes repasar o pedir a tu profesor una variante nueva.','This round has no unseen exercises for the pending skill. You can review or ask your teacher for a new variant.')+'</section>');
+     return;
+   }
+   s.items=fresh;
+ }
+ go('exercise',key);
+}
+function startFromPool(i,mode,id){let idOverride=!!id;let key=id?mode+':family:'+id:workKey(mode,i);if(state.work[key]&&state.work[key].index<state.work[key].items.length){go('exercise',key);return}if(i===20&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i7cRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===20&&id&&['review','practice'].includes(mode)){let z=mode==='review'?i7cKeyData(id,state.errors[id]?.sig):null;state.work[key]={mode,objective:i,items:[item(i7cGenerate(i5cWorld(),id,avoidFor(id),z?.skill,z?.skill?z.m:null))],index:0,created:Date.now()};openGeneratedRound(key);return}if(i===19&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i7bRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===19&&id&&['review','practice'].includes(mode)){let z=mode==='review'?i7bKeyData(id,state.errors[id]?.sig):null;state.work[key]={mode,objective:i,items:[item(i7bGenerate(i5cWorld(),id,avoidFor(id),z?.m,z?.law))],index:0,created:Date.now()};openGeneratedRound(key);return}if(i===18&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i7aRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===18&&id&&['review','practice'].includes(mode)){let z=mode==='review'?i7aKeyData(id,state.errors[id]?.sig):null;state.work[key]={mode,objective:i,items:[item(i7aGenerate(i5cWorld(),id,avoidFor(id),z?.skill))],index:0,created:Date.now()};openGeneratedRound(key);return}if(i===17&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i6cRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===16&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i6bRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if((i===13||i===14||i===15)&&!id&&['auto','practice'].includes(mode)){let ids=mode==='auto'&&i5fGoal(i).missing.length?i5fGoal(i).missing:activeSkills(i);state.work[key]={mode,objective:i,items:ids.map(f=>item(make(f,undefined,avoidFor(f)))),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===12&&id&&['practice','review'].includes(mode)){let old=i5eKeyData(id,state.errors[id]?.sig),q=i5eGenerate(i5cWorld(),id,avoidFor(id),mode==='review'&&old?z=>z.skill===old.skill:null,mode==='practice');state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};openGeneratedRound(key);return}if(i===12&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5eRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===11&&id&&['practice','review'].includes(mode)){let old=state.errors[id]?.sig,skill=null;if(mode==='review'&&i5dTagged(old)){let [_,m,a,b]=JSON.parse(old)[3];skill=i5dSpec(id,m,'ff',a,b)?.skill}let q=i5dGenerate(i5cWorld(),id,avoidFor(id),z=>!skill||z.skill===skill);state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};openGeneratedRound(key);return}if(i===11&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5dRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===10&&id&&['practice','review'].includes(mode)){let m=mode==='review'&&state.errors[id]?i5cHistoryKey(id,state.errors[id].sig):null,kind=m?JSON.parse(m)[3][1]:null,skill=m?i5cKeySkill(id,m):null;let variant=kind==='shift'?'both':kind||pick([...new Set(i5cBank(id).map(r=>r[0]))]);let q=i5cGenerate(i5cWorld(),id,avoidFor(id),z=>z.m===variant&&(!skill||z.skill===skill)&&(mode!=='review'||variant!=='both'||z.skill==='shift'));state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};openGeneratedRound(key);return}if(i===10&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5cRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===9&&id==='compare'&&mode==='practice'){let q=i5bGenerate(preferredWorlds().length?pick(preferredWorlds()):-1,id,avoidFor(id),pick(['cmp','cmp','diagnose','strategy']));state.work[key]={mode,objective:i,items:[item(q)],index:0,created:Date.now()};openGeneratedRound(key);return}if(i===9&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5bRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===8&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i5aRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}if(i===7&&!id&&['auto','practice'].includes(mode)){state.work[key]={mode,objective:i,items:i4dRound(mode),index:0,created:Date.now()};openGeneratedRound(key);return}let ids=id?[id]:i===6&&['practice','auto'].includes(mode)?['equiv','reduce','equiv']:objectiveQueue(i,mode);if(mode==='auto'&&ids.length<3&&!id){let pool=activeSkills(i);while(ids.length<3)ids.push(pick(pool))}let seen=[];let items=ids.map((id,j)=>{let avoid=avoidFor(id,seen),q=i===6&&j===2&&!idOverride&&['practice','auto'].includes(mode)?makeI4aConcept(avoid):make(id,undefined,avoid);if(i===4&&mode==='auto'&&id==='part'&&!i4bData(q))q=make('part',-1,avoid);if(i===5&&mode==='auto'&&id==='uparea')q=i4cGenerate(q.world,id,avoid,p=>p[4]!=='area');if(i===5&&mode==='auto'&&id==='uptarget')q=i4cGenerate(q.world,id,avoid,p=>!i4cSpec(id,...p).area&&i4cSpec(id,...p).target[1]>1);seen.push(q.signature);return item(q)});state.work[key]={mode,objective:i,items,index:0,created:Date.now()};openGeneratedRound(key)}
 const exploreMeta={3:B('Descubre el patrón de los saludos','Discover the greeting pattern'),5:B('Reconstruye una unidad','Rebuild a whole'),9:B('¿Siempre hay otro número?','Is there always another number?'),13:B('Deshacer un cambio','Undo a change'),16:B('¿Dónde se sitúan los inversos?','Where do reciprocals lie?'),20:B('Potencias que crecen o disminuyen','Powers that grow or shrink')};
 function exploreItems(i){if(i===20)return i7cExploreItems();if(i===16)return i6bExploreItems();if(i===11)return i5dExploreItems();let w=chooseTheme(allWorlds),s=scene(w),out=[],push=(id,q)=>{q={...q,id};q.signature=coreSig(q);out.push(item(q))};if(i===3){for(let n of [3,4,5])push('pairrule',greetingQ(w,n,true));push('pairrule',greetingRuleQ());push('pairrule',greetingQ(-1,12,false,true));}else if(i===5){let a=5,b=3,k=ri(2,4),given=a*k;push('upbar',Q(`Una tira para ${s[0]} tiene ${given} segmentos y mide 5/3 de la unidad. ¿Cuántos segmentos forman 1/3?`,`A strip for ${s[1]} has ${given} segments and measures 5/3 of the whole. How many segments form 1/3?`,k,`${given} ÷ 5 = ${k}.`,`${given} ÷ 5 = ${k}.`,'Divide en cinco partes iguales.','Split into five equal parts.',{mathData:[a,b,given,1,3],world:w,sim:true,visual:{kind:'strip',given,max:given+3},type:'build'}));push('upbar',Q(`Con esa misma tira, construye la unidad completa. ¿Cuántos segmentos mide?`,`Using the same strip, build the complete unit. How many segments long is it?`,3*k,`3 × ${k} = ${3*k}.`,`3 × ${k} = ${3*k}.`,'La unidad contiene tres tercios.','The whole contains three thirds.',{mathData:[a,b,given,1,1],world:w,sim:true,visual:{kind:'strip',given,max:given+3},type:'build'}));push('uptarget',Q(`Ahora representa 2/3 de la unidad. ¿Cuántos segmentos mide?`,`Now represent 2/3 of the whole. How many segments long is it?`,2*k,`2 × ${k} = ${2*k}.`,`2 × ${k} = ${2*k}.`,'Usa dos piezas de tamaño 1/3.','Use two pieces of size 1/3.',{mathData:[a,b,given,2,3],world:w,sim:true,visual:{kind:'strip',given,max:given+3},type:'build',reason:true}));}else if(i===9){let a=F(ri(-5,5),10),b=add(a,F(1,10)),mid=div(add(a,b),F(2));push('between',Q(`Encuentra un racional entre ${fs(a)} y ${fs(b)}.`,`Find a rational between ${fs(a)} and ${fs(b)}.`,mid,`Por ejemplo, su media es ${fs(mid)}.`,`For example, their mean is ${fs(mid)}.`,'Busca un número estrictamente intermedio.','Find a strictly intermediate number.',{mathData:[a,b],type:'between',lo:a,hi:b,world:-1}));let q2=Q(`Ahora encuentra otro entre ${fs(a)} y ${fs(mid)}.`,`Now find another between ${fs(a)} and ${fs(mid)}.`,div(add(a,mid),F(2)),`La media es ${fs(div(add(a,mid),F(2)))}.`,`The mean is ${fs(div(add(a,mid),F(2)))}.`,'Vuelve a utilizar la misma idea.','Use the same idea again.',{mathData:[a,mid],type:'between',lo:a,hi:mid,world:-1});push('between',q2);push('between',C('¿Podríamos seguir encontrando números intermedios?','Could we keep finding intermediate numbers?','Sí, siempre','Yes, always',[B('No, cuando haya muchos decimales','No, after many decimal places'),B('Solo si los dos son positivos','Only if both are positive')],'La media de dos racionales diferentes es otro racional entre ellos.','The mean of two distinct rationals is another rational between them.','La media funciona para cualesquiera dos racionales diferentes.','The mean works for any two distinct rationals.',{mathData:['densityRule'],world:-1,reason:true}));}else if(i===13){let a=F(ri(2,9),2),b=F(-ri(1,5),2),r=add(a,b);push('signadd',Q(`Una posición inicial es ${fs(a)}. Realiza el cambio ${fs(b)}. ¿Cuál es la posición final?`,`An initial position is ${fs(a)}. Apply the change ${fs(b)}. What is the final position?`,r,`${fs(a)} + (${fs(b)}) = ${fs(r)}.`,`${fs(a)} + (${fs(b)}) = ${fs(r)}.`,'Suma el cambio.','Add the change.',{mathData:['+',a,b],world:-1}));push('signsub',Q(`Deshaz el cambio ${fs(b)} desde ${fs(r)}. ¿A dónde vuelves?`,`Undo the change ${fs(b)} from ${fs(r)}. Where do you return?`,a,`${fs(r)} − (${fs(b)}) = ${fs(a)}.`,`${fs(r)} − (${fs(b)}) = ${fs(a)}.`,'Deshacer el cambio equivale a restarlo.','Undoing the change means subtracting it.',{mathData:['−',r,b],world:-1}));push('brackets',C('¿Cuál es la regla general al restar un negativo?','What is the general rule when subtracting a negative?','Sumar su opuesto','Add its opposite',[B('Restar su valor absoluto','Subtract its absolute value'),B('Cambiar el signo del primer número','Change the first number’s sign')],'a − (−b) = a + b.','a − (−b) = a + b.','Piensa en deshacer un desplazamiento.','Think about undoing a movement.',{mathData:['subtractRule'],world:-1,reason:true}));}else if(i===16){let a=F(1,ri(2,6)),b=F(ri(2,5));push('inverse',Q(`Encuentra el inverso de ${fs(a)}.`,`Find the reciprocal of ${fs(a)}.`,F(a[1],a[0]),`${fs(a)} × ${a[1]} = 1.`,`${fs(a)} × ${a[1]} = 1.`,'El producto debe ser 1.','The product must be 1.',{mathData:[a],world:-1}));push('inverse',Q(`Ahora encuentra el inverso de ${fs(b)}.`,`Now find the reciprocal of ${fs(b)}.`,F(b[1],b[0]),`${fs(b)} × 1/${b[0]} = 1.`,`${fs(b)} × 1/${b[0]} = 1.`,'Intercambia numerador y denominador.','Swap numerator and denominator.',{mathData:[b],world:-1}));push('inverse',C('Si 0 < a < 1, ¿dónde está su inverso?','If 0 < a < 1, where is its reciprocal?','Es mayor que 1','It is greater than 1',[B('Entre 0 y 1','Between 0 and 1'),B('Es negativo','It is negative')],'Por ejemplo 2/3 tiene inverso 3/2, que supera 1.','For example, 2/3 has reciprocal 3/2, greater than 1.','Compara numerador y denominador después de invertir.','Compare numerator and denominator after swapping.',{mathData:['reciprocalRule'],world:-1,reason:true}));}else{let a=F(1,ri(2,4));push('power',Q(`Un modelo de escala de ${s[3]} comienza con tamaño 1. Aplica dos veces el factor ${fs(a)}. ¿Qué factor acumulado queda?`,`A scale model of ${s[4]} starts at size 1. Apply factor ${fs(a)} twice. What cumulative factor remains?`,pow(a,2),`${fs(a)} × ${fs(a)} = ${fs(pow(a,2))}.`,`${fs(a)} × ${fs(a)} = ${fs(pow(a,2))}.`,'Multiplica dos veces el mismo factor.','Multiply the same factor twice.',{mathData:[a,2],world:w,sim:true}));push('power',Q(`Aplica una tercera vez el mismo factor ${fs(a)}. ¿Qué factor acumulado queda?`,`Apply the same factor ${fs(a)} a third time. What cumulative factor remains?`,pow(a,3),`(${fs(a)})^3 = ${fs(pow(a,3))}.`,`(${fs(a)})^3 = ${fs(pow(a,3))}.`,'Multiplica el resultado anterior por la base.','Multiply the previous result by the base.',{mathData:[a,3],world:w,sim:true}));push('pattern',C('Para una base positiva menor que 1, ¿qué ocurre al aumentar el exponente?','For a positive base less than 1, what happens as the exponent increases?','El resultado disminuye','The result decreases',[B('Aumenta','It increases'),B('No cambia','It stays the same')],'Cada nueva multiplicación reduce el valor anterior.','Each new multiplication reduces the previous value.','Piensa en multiplicar por una parte del resultado anterior.','Think of multiplying by a part of the previous result.',{mathData:['decreaseRule'],world:-1,reason:true}));}return out}
 function startExplore(i){if(i===11&&state.work['explore:13']&&state.work['explore:13'].index<state.work['explore:13'].items.length){go('exercise','explore:13');return}let key='explore:'+i;if(state.work[key]&&state.work[key].index<state.work[key].items.length){go('exercise',key);return}if(i===5){i4cReserveLab();go('uplab');return}if(i===7){i4dReserveLab();go('conversionlab');return}if(i===9){i5bReserveLab();go('densitylab');return}state.work[key]={mode:'explore',objective:i,items:exploreItems(i),index:0,created:Date.now()};go('exercise',key)}
 
-function startGlobal(){let key='global';if(state.work[key]&&state.work[key].index<state.work[key].items.length){go('exercise',key);return}let seen=[];let items=spaces.flatMap((s,i)=>{let ids=s[5].map(j=>pick(activeSkills(j)));ids=shuffle(ids).slice(0,3);return ids.map(id=>{let q=make(id,undefined,avoidFor(id,seen));seen.push(q.signature);return item(q)})});state.work[key]={mode:'global',objective:-1,items,index:0,created:Date.now()};go('exercise',key)}
+function startGlobal(){return inQuestionPool('global',()=>startGlobalFromPool())}
+function startGlobalFromPool(){let key='global';if(state.work[key]&&state.work[key].index<state.work[key].items.length){go('exercise',key);return}let seen=[];let items=spaces.flatMap((s,i)=>{let ids=s[5].map(j=>pick(activeSkills(j)));ids=shuffle(ids).slice(0,3);return ids.map(id=>{let q=make(id,undefined,avoidFor(id,seen));seen.push(q.signature);return item(q)})});state.work[key]={mode:'global',objective:-1,items,index:0,created:Date.now()};go('exercise',key)}
 let worldDraft=null;
 function worldSelection(){return worldDraft??={mode:state.plain?'direct':state.prefs.length?'chosen':'mixed',picks:[...state.prefs]}}
 function selectWorldMode(mode){worldSelection().mode=mode;render();app.querySelector?.(`[data-act="${mode==='mixed'?'mix':mode==='chosen'?'favorites':'plain'}"]`)?.focus({preventScroll:true})}
@@ -3652,7 +4101,8 @@ function initRouteHistory(){if(typeof history==='undefined'||!window.addEventLis
 function goalDetails(i){if(i===20)return i7cGoal();if(i===19)return i7bGoal();if(i===18)return i7aGoal();if(i===17)return i6cGoal();if(i===16)return i6bGoal();if(i===13||i===14||i===15)return i5fGoal(i);if(i===12)return i5eGoal();if(i===11)return i5dGoal();if(i===10)return i5cGoal();if(i===9){let ids=['compare','order','between'],missing=ids.filter(id=>!record(id).auto.length);return {total:3-missing.length,minimum:3,missing,remaining:missing.length,complete:!missing.length}}if(i===4)return i4bGoal();if(i===5)return i4cGoal();if(i===7)return i4dGoal();if(i===8)return i5aGoal();let ids=objectives[i][2],total=ids.reduce((n,id)=>n+record(id).auto.length,0),minimum=Math.max(3,ids.length),missing=ids.filter(id=>!record(id).auto.length);if(i===6){let g=i4aGoal(),m=[...(!g.amp?['equiv']:[]),...(!g.reduce?['reduce']:[])];return {total,minimum,missing:g.complete?[]:m,conceptMissing:!g.complete&&!g.concept,remaining:g.complete?0:Math.max(0,minimum-total,m.length+(!g.concept?1:0))}}return {total,minimum,missing,remaining:Math.max(0,minimum-total,missing.length)}}
 function goalText(i){let d=goalDetails(i);if((i===10||i===11||i===12||i===18||i===20)&&d.legacy)return T('Conservamos tu objetivo conseguido antes de esta actualización. Si quieres, practica las destrezas nuevas que aún no has demostrado.','We kept the objective you completed before this update. You can practise the new skills you have not demonstrated yet.');if(!d.remaining)return T('¡Objetivo conseguido! Puedes seguir practicando cuando quieras.','Objective complete! Keep practising whenever you like.');if(i===13||i===14||i===15||i===16||i===17)return T('Te faltan estas destrezas: ','You still need these skills: ')+d.missing.map(id=>tr((i6cNames[id]||i6bNames[id]||i6aNames[id]||i5fNames[id]))).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===20)return T('Te faltan estas destrezas: ','You still need these skills: ')+i7cSkills.filter(v=>d.missingSkills.includes(v[0])).map(v=>T(v[2],v[3])).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===19)return T('Te faltan estas destrezas: ','You still need these skills: ')+d.missing.map(id=>tr(i7bNames[id])).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===18)return T('Te faltan estas destrezas: ','You still need these skills: ')+i7aSkills.filter(v=>d.missingSkills.includes(v[0])).map(v=>T(v[2],v[3])).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===12)return T('Te faltan estas destrezas: ','You still need these skills: ')+i5eSkills().filter(v=>d.missingSkills.includes(v[0])).map(v=>T(v[2],v[3])).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===11)return T('Te faltan estas destrezas: ','You still need these skills: ')+i5dSkills().filter(v=>d.missingSkills.includes(v[0])).map(v=>T(v[2],v[3])).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===10)return T('Te faltan estas destrezas: ','You still need these skills: ')+i5cSkills().filter(v=>d.missingSkills.includes(v[0])).map(v=>T(v[2],v[3])).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===9)return T('Te faltan estas destrezas: ','You still need these skills: ')+d.missing.map(titleOf).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');if(i===8)return T('Te faltan estas destrezas: ','You still need these skills: ')+i5aSkills().filter(v=>d.missingSkills.includes(v[0])).map(v=>T(v[1],v[2])).join(' · ')+'. '+T('Consigue aciertos nuevos a la primera y sin pistas.','Get new answers right first time without hints.');if(i===7)return T('Te faltan estas destrezas: ','You still need these skills: ')+i4dSkills().filter(s=>d.missingSkills.includes(s[0])).map(s=>T(s[2],s[3])).join(' · ')+'. '+T('Consigue un acierto nuevo a la primera y sin pistas en cada una.','Get one new answer right first time without hints in each.');let text=T(`Te ${d.remaining===1?'falta':'faltan'} ${d.remaining} ${d.remaining===1?'acierto nuevo':'aciertos nuevos'} a la primera y sin pistas.`,`You need ${d.remaining} more new ${d.remaining===1?'answer':'answers'} right first time without hints.`);if(d.missing.length)text+=' '+(d.missing.length===1?T('Tipo pendiente: ','Type still to complete: '):T('Tipos pendientes: ','Types still to complete: '))+d.missing.map(titleOf).join(' · ')+'.';if(d.conceptMissing)text+=' '+T('Te falta demostrar que comprendes las equivalencias.','You still need to show that you understand equivalence.');if(i===5&&d.missing.includes('uparea')&&record('uparea').auto.length)text+=' '+T('Construye una superficie que cumpla una condición geométrica.','Build an area that meets a geometric condition.');if(i===5&&d.missing.includes('uptarget')&&record('uptarget').auto.length)text+=' '+T('Resuelve una transformación que necesite subdividir.','Solve a transformation that needs subdivision.');if(i===4&&d.missing.includes('meaning')&&record('meaning').auto.length)text+=' '+T('Necesitas una pregunta nueva en la que utilices una fracción, no solo identifiques su significado.','You need a new question in which you use a fraction, not just identify its meaning.');return text}
 function hasStartedWork(s){return s.index>0||s.items.some(startedItem)}
-function go(screen,active=null){if(state.screen!==screen&&(state.screen==='worlds'||screen==='worlds'))worldDraft=null;state.screen=screen;state.active=active;save();render();historyRoute(true);window.scrollTo(0,0);focusScreen()}
+function go(screen,active=null){
+if(state.screen!==screen&&(state.screen==='worlds'||screen==='worlds'))worldDraft=null;state.screen=screen;state.active=active;save();render();historyRoute(true);window.scrollTo(0,0);focusScreen()}
 const btn=(label,act,cls='secondary',extra='')=>`<button type="button" class="${cls}" data-act="${act}" ${extra}>${esc(label)}</button>`;
 const label=(o)=>T(o[0],o[1]);const titleOf=id=>tr(family[id].title);const nova=(s)=>`<div class="nova-note">${mascot()}<div>${s}</div></div>`;
 const bar=(n,d)=>`<div class="track" role="progressbar" aria-valuenow="${n}" aria-valuemax="${d}" aria-valuemin="0"><span style="width:${d?n/d*100:0}%"></span></div>`;
@@ -3949,7 +4399,7 @@ function factorRectExample(q){
 function routeGreetingData(q){
  if(q.countingV!==4||!Array.isArray(q.mathData))return null;
  if(q.id==='routes'){
-  let [a,b]=q.mathData;if(q.type!=='num'||q.mathData.length!==2||!integer(a,2,5)||!integer(b,2,4)||q.visual?.kind!=='routes'||q.visual.a!==a||q.visual.b!==b||!eq(q.answer,F(paths(a,b))))return null;return {a,b};
+  let [a,b]=q.mathData;if(q.type!=='num'||q.mathData.length!==2||!integer(a,2,8)||!integer(b,2,8)||a*b>30||q.visual?.kind!=='routes'||q.visual.a!==a||q.visual.b!==b||!eq(q.answer,F(paths(a,b))))return null;return {a,b};
  }
  if(q.id!=='pairrule')return null;
  if(q.mathData.length===1&&q.mathData[0]==='pairRule')return q.type==='choice'&&JSON.stringify(q.correct)===JSON.stringify(B('n × (n − 1) ÷ 2','n × (n − 1) ÷ 2'))?{rule:true}:null;
@@ -4217,7 +4667,7 @@ function i4aConceptQuestion(w,mode,n,d,k){
 function makeI4aConcept(avoid=[],preferredMode){
  const pool=[];for(let mode of preferredMode?[preferredMode]:['recognize','construct','diagnose'])for(let d=2;d<=6;d++)for(let n=1;n<d;n++)for(let k=2;k<=3;k++)if(d*k<=12)pool.push([mode,n,d,k]);
  let w=preferredWorlds().length&&ri(0,3)!==0?pick(preferredWorlds()):-1;
- let candidates=shuffle(pool).map(z=>i4aConceptQuestion(w,...z));return candidates.find(q=>!avoid.includes(q.signature))||candidates[0];
+ let candidates=shuffle(pool).map(z=>i4aConceptQuestion(w,...z));candidates=candidates.filter(q=>learningKey(q.signature));return candidates.find(q=>!avoid.includes(q.signature))||candidates[0];
 }
 function i4aConceptWorked(q){
  let {mode,n,d,k,m,e}=i4aConceptData(q);
@@ -4314,7 +4764,7 @@ function equivOtherKey(key){try{let [v,id,type,data]=JSON.parse(key);if(v==='mat
 function equivLessonQuestion(avoid=[],currentQ=null){
  let reserved=new Set(avoid.flatMap(k=>[k,equivOtherKey(k)].filter(Boolean))),bank=[];
  for(let d=2;d<=6;d++)for(let n=1;n<d;n++)for(let k=2;k<=4;k++)for(let top of [true,false])bank.push(explicitEquiv(n,d,k,top));
- let candidates=bank.filter(q=>!currentQ||!sameEquivData(q,currentQ));
+ let candidates=bank.filter(q=>learningKey(q.signature)&&(!currentQ||!sameEquivData(q,currentQ)));
  let fresh=candidates.filter(q=>!reserved.has(q.signature));
  return pick(fresh.length?fresh:candidates);
 }
@@ -4324,7 +4774,12 @@ function questionHTML(q,x,mode){if(!x.finished)x.seenBefore ||= seenInHistory(q,
 function exerciseScreen(key){let s=state.work[key];if(!s){go('home');return}refreshWorkThemes(s);if(!s.items.length&&s.mode==='spaced'){delete state.work[key];state.screen='reviews';state.active=null;reviews();app.insertAdjacentHTML('afterbegin',`<section class="panel" role="status">${T('No hay preguntas nuevas para este repaso con tus preferencias actuales. Puedes hacer un repaso libre.','No new questions are available for this review with your current interests. You can choose a free review.')}</section>`);return}if(s.index>=s.items.length){summary(s,key);return}let x=s.items[s.index],q=x.q,phase=key==='practice:i7c-estimate'?T('Estimar raíces · opcional','Estimate roots · optional'):s.mode==='explore'&&s.objective===20&&s.items.length===8?[T('Reducción · predice','Reduction · predict'),T('Reducción · comprueba','Reduction · check'),T('Crecimiento · predice','Growth · predict'),T('Crecimiento · comprueba','Growth · check'),T('Caso especial · cero','Special case · zero'),T('Caso especial · uno','Special case · one'),T('Descubre la regla','Discover the rule'),T('Aplica la idea','Apply the idea')][s.index]:s.mode==='explore'&&s.objective===16&&s.items.length===6?(s.index<5?T('Predice y comprueba','Predict and check'):T('Aplica la idea','Apply the idea')):s.mode==='auto'&&[13,14,15,16].includes(s.objective)?label(objectives[s.objective]):s.mode==='auto'&&s.objective===12?T('Fracciones y decimales','Fractions and decimals'):s.mode==='auto'&&s.objective===11?T('Signos y cambios','Signs and changes'):s.mode==='explore'&&s.objective===11?[T('Predice y comprueba','Predict and check'),T('Deshaz el cambio','Undo the change'),T('Contrasta: cambio positivo','Contrast: positive change'),T('Contrasta: cambio cero','Contrast: zero change'),T('Generaliza y aplica','Generalise and apply')][s.index]:s.mode==='explore'&&s.objective===3&&s.items.length===5?(s.index<3?T(`Experimenta: ${s.index+3} personas`,`Experiment: ${s.index+3} people`):s.index===3?T('Descubre la regla','Discover the rule'):T('Aplica la regla','Apply the rule')):(i4aConceptData(q)?T('Comprender equivalencias','Understand equivalence'):i6cData(q)?i6cTitle(q):titleOf(q.id));app.innerHTML=`<section class="panel exercise"><div class="row"><div class="grow"><div class="tag">${x.assisted&&!x.finished?T('Práctica guiada','Guided practice'):s.mode==='global'?T('Desafío global','Global challenge'):s.mode==='spaced'?T('¿Todavía lo recuerdas?','Do you still remember?'):s.mode==='auto'?T('Desafío','Challenge'):s.mode==='review'?T('Refuerzo','Review'):s.mode==='explore'?T('Explora','Explore'):T('Práctica guiada','Guided practice')}</div><h2>${esc(phase)}</h2></div><span class="pill">${s.index+1}/${s.items.length}</span></div>${bar(s.index,s.items.length)}${i7cExplorePhase(s)}${s.mode==='explore'&&s.objective===11&&s.index===4?nova(T('Has deshecho cambios negativos, positivos y cero. Restar un cambio equivale a sumar su opuesto. Aplica la idea a este caso nuevo.','You have undone negative, positive and zero changes. Subtracting a change means adding its opposite. Apply this idea to a new case.')):''}${questionHTML(q,x,s.mode)}<div class="row">${s.mode==='spaced'?btn(T('Volver a Repasar','Back to Review'),'reviews'):s.objective>=0?btn(T('Volver al objetivo: ','Back to objective: ')+label(objectives[s.mode==='explore'&&s.objective===13?11:s.objective]),'objective','secondary',`data-i="${s.mode==='explore'&&s.objective===13?11:s.objective}"`):''}</div></section>`}
 function evidence(x,mode){
   if(x.recorded)return;
-  if(i7cData(x.q)?.m==='estimate'){x.recorded=true;save();return}
+  if(i7cData(x.q)?.m==='estimate'){
+    // Keep an exposure without granting mastery or opening an error for estimation.
+    const r=record('root');
+    if(!r.practiced.includes(x.q.signature))r.practiced.push(x.q.signature);
+    x.recorded=true;save();return;
+  }
   const q=x.q,r=record(q.id);
   // Compute novelty against other activity before recording this attempt.
   x.seenBefore ||= seenInHistory(q,x);
